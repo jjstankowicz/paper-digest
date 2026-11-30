@@ -780884,5 +780884,873 @@
       }
     ],
     "hypotheses": []
+  },
+  "hf:2611.34529": {
+    "category": "LLM/Reasoning",
+    "task": "Training a large mixture-of-experts language model with reasoning and agentic capabilities",
+    "key_results": "88.7% pass@8 on IMO-AnswerBench, 82.9% pass@8 on LiveCodeBench; outperforms larger models (DeepSeek-V4-Flash-284B, Nemotron-3-120B) on Russian factual benchmarks",
+    "comments": "Comprehensive pretraining and evaluation pipeline, but held-out loss limitations suggest downstream task alignment remains an open challenge.",
+    "model_io": [
+      {
+        "model": "Mixture-of-Experts LLM (80B total, 3B active)",
+        "inputs": [
+          "text tokens",
+          "agent trajectories"
+        ],
+        "outputs": [
+          "text completions",
+          "reasoning chains"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Auxiliary loss on MoE outputs stabilizes training at predicted learning rate",
+        "result": "Training stability improved; held-out loss not reliable proxy for downstream performance"
+      },
+      {
+        "hypothesis": "Agent trajectories during pretraining improve agentic benchmark performance",
+        "result": "Confirmed; agentic performance gains observed after supervised fine-tuning"
+      }
+    ]
+  },
+  "hf:2611.37857": {
+    "category": "Agents/RL",
+    "task": "Real-time detection of harmful LLM misuse in agentic interactions",
+    "key_results": "93.1% detection of harmful chunks vs 72.7% for text monitor at 5% benign false-positive rate; 0.6% throughput reduction with SGLang integration",
+    "comments": "Activation-based monitoring offers practical efficiency gains, but dependency on specific model architecture limits generalizability.",
+    "model_io": [
+      {
+        "model": "Iris Cyber Probe (small recurrent classifier)",
+        "inputs": [
+          "model activations per token from Beam-501B-A23B"
+        ],
+        "outputs": [
+          "harmful/benign classification"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Recurrent classifier on activations detects harm more efficiently than text monitors",
+        "result": "Confirmed; 93.1% detection vs 72.7% with significantly lower latency and compute cost"
+      }
+    ]
+  },
+  "hf:2611.36611": {
+    "category": "LLM/Reasoning",
+    "task": "Scalable safety classification for logged user-AI conversations across 14 harm categories",
+    "key_results": "88.8% F1 on requests and 89.0% on responses; 78.6% harmful request catch rate and 93.2% response rate at 5% false-positive threshold; 2-14x lower compute than baselines",
+    "comments": "Pruned MoE architecture demonstrates that efficiency and safety can be jointly optimized, though single-pass scoring may miss subtle contextual harms.",
+    "model_io": [
+      {
+        "model": "Iris Content Guard (pruned MoE, 28.7B total, 3.2B active)",
+        "inputs": [
+          "user requests",
+          "assistant responses"
+        ],
+        "outputs": [
+          "continuous harm scores across 14 categories"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Continuous scoring outputs enable flexible threshold calibration matching review budgets",
+        "result": "Confirmed; outperforms all 7 baselines on ISE benchmark with 2-14x lower compute"
+      },
+      {
+        "hypothesis": "Reasoning models underperform when constrained to low false-positive rates",
+        "result": "Confirmed; prompted reasoning models' verdict probabilities cluster near 0 or 1, reducing utility"
+      }
+    ]
+  },
+  "hf:2611.35465": {
+    "category": "Vision",
+    "task": "Agentic navigation with multimodal memory for long-video question answering",
+    "key_results": "5.4% improvement over agentic baselines, 7.8% over strongest base model on aggregated benchmarks",
+    "comments": "Predictive control with uncertainty estimation is elegant, but improvements are modest and the method's scalability to even longer videos remains unclear.",
+    "model_io": [
+      {
+        "model": "VideoNPC (agentic framework with multimodal navigation)",
+        "inputs": [
+          "video frames",
+          "text captions",
+          "complex questions"
+        ],
+        "outputs": [
+          "localized evidence",
+          "answers with reasoning traces"
+        ]
+      },
+      {
+        "model": "Model predictive retrieval control (MPRC)",
+        "inputs": [
+          "candidate proposals",
+          "dynamics model predictions"
+        ],
+        "outputs": [
+          "selected action with utility estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Uncertainty-aware receding-horizon planning improves retrieval action selection over myopic strategies",
+        "result": "Confirmed; MPRC achieves relative improvements of 5.4-7.8% over direct reason-then-act approaches"
+      },
+      {
+        "hypothesis": "Locator-concept-evidence graphs enable multifaceted relation retrieval better than flat text memories",
+        "result": "Supported by experimental gains across multiple video QA benchmarks"
+      }
+    ]
+  },
+  "hf:2611.36185": {
+    "category": "Agents/RL",
+    "task": "Optimizing plasmid generation via reinforcement learning with biologically motivated rewards",
+    "key_results": "71.6% quality-control pass rate with RL vs 4.3% baseline and 11.0% SFT; RL converges to real distributions in unpredicted features (3-mer composition, free energy density)",
+    "comments": "Strong evidence that RL induces generalizable biophysical properties beyond explicit reward terms, though single-task evaluation limits claims about generalization.",
+    "model_io": [
+      {
+        "model": "PlasmidGPT foundation model + GRPO",
+        "inputs": [
+          "plasmid generation prompts",
+          "functional annotations",
+          "length/repeat constraints"
+        ],
+        "outputs": [
+          "whole-plasmid DNA sequences"
+        ]
+      },
+      {
+        "model": "Reward function (ablated components)",
+        "inputs": [
+          "generated sequences",
+          "cassette arrangement",
+          "functional properties"
+        ],
+        "outputs": [
+          "scalar reward scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Cassette arrangement bonus (promoter->CDS->terminator) is critical for plasmid quality",
+        "result": "Confirmed by reward ablation; identified as most important component"
+      },
+      {
+        "hypothesis": "RL-optimized sequences converge to natural distributions in features not explicitly rewarded",
+        "result": "Confirmed; 3-mer composition and minimum free energy density align with real plasmids despite no direct optimization"
+      },
+      {
+        "hypothesis": "Rejection sampling cannot match RL sample efficiency",
+        "result": "Confirmed; K=64 rejection sampling (54.5%) underperforms single-sample RL, requiring 16x more SFT samples to match"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-71223-9": {
+    "category": "Other",
+    "task": "Compare effects of intermittent water consumption vs. restriction on sprint performance during exercise",
+    "key_results": "Body mass change: \u22120.80% (WR) vs. +0.32% (IWC); no significant difference in peak or mean power output between conditions; hematocrit increased significantly in both",
+    "comments": "Small sample size (n=7) and lack of sprint performance difference between hydration conditions limits practical relevance; hematocrit rise despite IWC suggests fluid loss persists.",
+    "model_io": [
+      {
+        "model": "Within-subject crossover exercise protocol",
+        "inputs": [
+          "30 min submaximal exercise + 3\u00d720s sprints",
+          "Water restriction vs. intermittent consumption"
+        ],
+        "outputs": [
+          "Peak power output",
+          "Mean power output",
+          "Body mass change",
+          "Hematocrit"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Intermittent water consumption improves sprint performance vs. water restriction",
+        "result": "Rejected; no significant difference in power output metrics"
+      },
+      {
+        "hypothesis": "Water consumption prevents hematocrit elevation during exercise",
+        "result": "Rejected; both conditions showed significant hematocrit increase"
+      }
+    ]
+  },
+  "nature:10.1038/s41419-026-09454-x": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Identify upstream kinases mediating IFN-induced necroptosis independent of RIPK3 kinase activity",
+    "key_results": "PKR phosphorylates MLKL in IFN-induced necroptosis despite defective RIPK3 kinase activity; Fadd\u2212/\u2212Ripk3\u0394/\u0394 mice show postnatal lethality rescued by Ifnar/Mlkl/Ripk1 deletion but not Tnfr1/Caspase1/11 deletion; TNF-\u03b1 necroptosis remains blocked in Ripk3\u0394/\u0394 cells",
+    "comments": "Demonstrates context-dependent necroptosis mechanisms; physiological relevance of PKR-MLKL axis in wild-type settings requires clarification.",
+    "model_io": [
+      {
+        "model": "IFN-induced necroptosis in Ripk3\u0394/\u0394 cells",
+        "inputs": [
+          "interferon",
+          "PKR",
+          "RIPK1",
+          "RIPK3\u0394"
+        ],
+        "outputs": [
+          "MLKL phosphorylation",
+          "necroptosis execution"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "RIPK3 kinase activity is essential for developmental necroptosis",
+        "result": "Refuted: PKR-mediated MLKL phosphorylation triggers IFN-induced necroptosis independent of RIPK3 kinase activity"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81455-4": {
+    "category": "Epigenetics",
+    "task": "Characterize KLF4-DNMT1-MGMT regulatory axis and its role in DNA damage response",
+    "key_results": "KLF4 negatively regulates DNMT1 expression; Klf4\u2212/\u2212 cells show MGMT promoter hypermethylation and reduced MGMT protein; DNMT1 inhibition restores MGMT expression; Klf4\u2212/\u2212 MEFs exhibit greater DNA fragmentation after temozolomide",
+    "comments": "Identifies novel epigenetic regulatory axis linking transcription factor loss to DNA repair silencing; functional validation of this axis in cancer contexts needed.",
+    "model_io": [
+      {
+        "model": "KLF4-DNMT1-MGMT regulatory axis",
+        "inputs": [
+          "KLF4",
+          "DNMT1",
+          "MGMT promoter"
+        ],
+        "outputs": [
+          "DNMT1 mRNA/protein levels",
+          "MGMT promoter methylation",
+          "MGMT expression",
+          "DNA damage response"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "KLF4 positively regulates MGMT expression",
+        "result": "Confirmed indirectly: KLF4 negatively regulates DNMT1, which silences MGMT through promoter methylation"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82973-x": {
+    "category": "Cell Signaling",
+    "task": "Determine mechanisms by which PD-L1 promotes radioresistance in lung cancer stem cells",
+    "key_results": "PD-L1 knockout sensitizes LCSCs to radiation, delays DNA repair, reduces clonogenicity, suppresses Wnt/\u03b2-catenin signaling and autophagy; Wnt agonist HLY78 restores autophagy and radioresistance; xenografts with host PD-L1 deficiency show reduced growth after irradiation",
+    "comments": "Proposes PD-L1 as a non-immune checkpoint regulator of stem cell radioresistance; xenograft model cannot distinguish tumor-intrinsic from host immune effects.",
+    "model_io": [
+      {
+        "model": "PD-L1-Wnt/\u03b2-catenin-autophagy radioresistance pathway",
+        "inputs": [
+          "PD-L1",
+          "Wnt ligands",
+          "radiation"
+        ],
+        "outputs": [
+          "\u03b2-catenin activity",
+          "autophagic flux",
+          "DNA repair",
+          "clonogenicity",
+          "radiosensitivity"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "PD-L1 promotes radioresistance through immune checkpoint function",
+        "result": "Challenged: PD-L1 knockout effects persist in cell-autonomous settings, suggesting additional non-immune mechanisms"
+      },
+      {
+        "hypothesis": "PD-L1 activates Wnt/\u03b2-catenin-autophagy axis to promote radioresistance",
+        "result": "Confirmed: Wnt agonist restores both autophagy and radioresistance in PD-L1-knockout cells"
+      }
+    ]
+  },
+  "nature:10.1038/s41698-026-01832-0": {
+    "category": "Other",
+    "task": "Review mechanisms linking liquid-liquid phase separation to acute myeloid leukemia pathogenesis and therapy",
+    "key_results": "LLPS condensates regulate AML-associated oncoproteins (PML-RARA, RUNX1-ETO) and mutant epigenetic regulators; condensate dysfunction contributes to transcriptional dysregulation and therapy adaptation",
+    "comments": "Comprehensive review synthesizing emerging LLPS biology with AML; clinical translation remains limited by mechanistic complexity and assay challenges.",
+    "model_io": [
+      {
+        "model": "LLPS-driven AML pathogenesis",
+        "inputs": [
+          "PML-RARA",
+          "RUNX1-ETO",
+          "IDH1/2 mutants",
+          "DNMT3A mutants",
+          "splicing factors"
+        ],
+        "outputs": [
+          "aberrant transcriptional regulation",
+          "genome organization changes",
+          "stress adaptation",
+          "therapeutic resistance"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "nature:10.1038/s42003-026-11391-6": {
+    "category": "Cell Signaling",
+    "task": "Determine how EMC promotes IER3IP1 biogenesis and its role in secretory trafficking",
+    "key_results": "EMC facilitates IER3IP1 membrane integration and stability; IER3IP1 N-terminal transmembrane domain contains trafficking determinants; IER3IP1 supports clusterin transport from ER to Golgi",
+    "comments": "Elegant demonstration of how a general membrane protein insertion pathway contributes to specific cellular functions through a single cargo protein.",
+    "model_io": [
+      {
+        "model": "EMC-dependent protein biogenesis pathway",
+        "inputs": [
+          "IER3IP1",
+          "EMC complex"
+        ],
+        "outputs": [
+          "IER3IP1 membrane integration",
+          "IER3IP1 stability",
+          "clusterin ER-to-Golgi transport"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "EMC-dependent biogenesis governs IER3IP1 trafficking competence",
+        "result": "Confirmed: IER3IP1 N-terminal domain contains sequence-specific determinants for intramembrane interactions and trafficking"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-72053-5": {
+    "category": "Structural Prediction",
+    "task": "Comparison of iterative AlphaFold2 workflows and AlphaFold3 for GPCR structure prediction",
+    "key_results": "AF2 pLDDT/pTM increase until protein-specific saturation; convergence behavior reproducible across random seeds; iterative refinement does NOT consistently improve RMSD vs. experimental structures (71 GPCRs); AF3 provides external validation framework superior to model confidence scores alone",
+    "comments": "Critical finding: internal confidence (pLDDT) decoupled from structural accuracy; iterative AF2 workflow useful for convergence characterization but not guaranteed accuracy; AF3 comparison adds validation perspective.",
+    "model_io": [
+      {
+        "model": "Iterative AlphaFold2 (AF2)",
+        "inputs": [
+          "GPCR full-length sequences",
+          "trimmed sequences (excluding unresolved residues)",
+          "template guidance"
+        ],
+        "outputs": [
+          "pLDDT confidence scores",
+          "pTM metrics",
+          "predicted structures",
+          "iteration-wise convergence data"
+        ]
+      },
+      {
+        "model": "AlphaFold3 (AF3)",
+        "inputs": [
+          "GPCR sequences"
+        ],
+        "outputs": [
+          "predicted structures",
+          "external validation context"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Iterative AF2 refinement improves structural accuracy toward experimental structures",
+        "result": "Rejected; increased confidence does not consistently improve RMSD; AF2 convergence is internal, not necessarily predictive of accuracy"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-80075-2": {
+    "category": "Other",
+    "task": "Quality, reliability, and security assessment of Android native libraries",
+    "key_results": "LLM-based approach identifies native functionalities at macroscopic and function levels, outperforming name-only baselines; large-scale analysis of benign and malicious apps reveals disparities between developer concerns and actual library usage practices",
+    "comments": "Bridges mobile security and software engineering; relies on developer surveys and app analysis rather than controlled experiments.",
+    "model_io": [
+      {
+        "model": "LLM-based native function identifier",
+        "inputs": [
+          "library naming metadata",
+          "cross-language call-stack contexts"
+        ],
+        "outputs": [
+          "native function annotations at macro and fine-grained levels"
+        ]
+      },
+      {
+        "model": "empirical assessment framework",
+        "inputs": [
+          "Android apps (benign and malicious)",
+          "native library usage patterns"
+        ],
+        "outputs": [
+          "triggerability metrics",
+          "threat behavior profiles"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Native library misuse diminishes app reliability without adequate testing",
+        "result": "Confirmed through triggerability assessment; disparities found between developer concerns and empirical usage"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-80808-3": {
+    "category": "Genomics",
+    "task": "Effect of dietary crude protein on rumen microbiota composition and network stability",
+    "key_results": "High CP diet reduces microbial network nodes, edges, modularity, and clustering; Spirochaetes decline linearly with CP; distinct beta diversity between high and low CP; amino acid/vitamin synthesis pathways enriched differentially",
+    "comments": "Observational study with 24 animals; network disruption with high CP suggests optimization at moderate levels, though confounding effects of feed intake and substrate availability acknowledged.",
+    "model_io": [
+      {
+        "model": "16S rRNA amplicon sequencing and network analysis",
+        "inputs": [
+          "rumen samples from 24 steers",
+          "four dietary CP levels (15.0\u201318.5%)"
+        ],
+        "outputs": [
+          "microbial community composition",
+          "co-occurrence network topology",
+          "functional pathway predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Excessive dietary CP disrupts rumen microbial network organization and interactions",
+        "result": "Confirmed; highest CP reduced network complexity; moderate CP maintained optimal structure"
+      }
+    ]
+  },
+  "nature:10.1038/s41698-026-01766-7": {
+    "category": "Genomics",
+    "task": "AI-enhanced rapid detection of acute promyelocytic leukemia from peripheral blood smears",
+    "key_results": "MDA-LeukoLens trained on 113,236 expert-annotated single-cell images; validation on 317 cases across six institutions + 34 newly diagnosed APL patients; high sensitivity for circulating abnormal promyelocytes; improved diagnostics by integrating morphology and laboratory features",
+    "comments": "First APL-specific deep learning system for routine peripheral blood analysis; CellaVision default algorithm not APL-optimized; clinical deployment potential is high.",
+    "model_io": [
+      {
+        "model": "MDA-LeukoLens (deep learning morphologic + clinical integration)",
+        "inputs": [
+          "CellaVision peripheral blood smear images",
+          "laboratory parameters",
+          "single-cell morphology"
+        ],
+        "outputs": [
+          "abnormal promyelocyte detection",
+          "APL case-level screening",
+          "diagnostic confidence"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AI-based morphologic + laboratory feature integration improves APL detection from routine peripheral blood",
+        "result": "Confirmed; high sensitivity and improved diagnostic performance across multi-institutional validation"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79141-0": {
+    "category": "Other",
+    "task": "Safety framework for patchwork AGI ecosystems",
+    "key_results": "No quantitative results; proposes governance mechanisms for multi-agent AI systems including detection infrastructure, containment protocols, and accountability structures.",
+    "comments": "Conceptual framework addressing emerging risk of collective superintelligence via agent coordination; emphasizes governance over individual agent evaluation.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Patchwork AGI (collective intelligence from coordinated multi-agent systems) is plausible and poses underexplored safety risks",
+        "result": "Argued but not empirically tested"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-74453-z": {
+    "category": "ML Theory",
+    "task": "Stock market prediction using BiLSTM with hyperparameter optimization",
+    "key_results": "BiLSTM-BSFO on AAPL achieves 20.5% relative RMSE reduction vs. CNN-LSTM (optimized validation) and 10.2\u201340.0% vs. single models on test set; R\u00b2 1% higher than CNN-LSTM, 3\u20136% higher than ANN/BiLSTM/SVM; BSFO converges 30 iterations with 35\u201350% efficiency gain over BOA/GSK/WSO/GO.",
+    "comments": "Balanced Sunflower Optimization tunes BiLSTM hyperparameters balancing global exploration and local exploitation; held-out test set comparisons rigorous but limited to single stock ticker.",
+    "model_io": [
+      {
+        "model": "BiLSTM-BSFO (Balanced Sunflower Optimization hyperparameter tuning)",
+        "inputs": [
+          "AAPL historical price data"
+        ],
+        "outputs": [
+          "stock price predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Balanced hyperparameter optimization improves BiLSTM predictive performance for stock markets",
+        "result": "Confirmed: 20.5% RMSE reduction vs. CNN-LSTM, 1\u20136% R\u00b2 improvement"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-80708-6": {
+    "category": "Topology/Geometry",
+    "task": "Symmetry-aware persistent homology with homotopy groupoid persistence",
+    "key_results": "Quotient-space HGP computation agrees with classifying-space invariant; on low-noise synthetic data, classical persistent homology over-counts cycles (k copies vs. rank of quotient); at \u03c3=0.12 noise on lemniscate, quotient computation achieves 69% exact-rank accuracy vs. 41% for classical.",
+    "comments": "Directly computable quotient-space realization with explicit numerical protocol; corrects subtle antipodal vs. reflective identification error affecting homotopy type; more robust under heavy-tailed and anisotropic noise.",
+    "model_io": [
+      {
+        "model": "Homotopy Groupoid Persistence (HGP) with quotient-space computation",
+        "inputs": [
+          "filtered data groupoids with Z\u2082 or Z_k symmetry"
+        ],
+        "outputs": [
+          "persistence diagrams",
+          "quotient ranks",
+          "cycle counts"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Quotient-space HGP computation is more robust to noise than classical persistent homology and correctly accounts for symmetry-related cycles",
+        "result": "Confirmed on synthetic families with Z\u2082 and Z_k symmetry; 69% vs. 41% accuracy at \u03c3=0.12"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81856-5": {
+    "category": "ML Theory",
+    "task": "Class-incremental PCB defect detection without exemplars",
+    "key_results": "Achieves 79.3% mAP@0.5 (2+4 increments) and 76.8% under two compounding increments, 3.4% above strongest competitor; retains 90.5% of stage-1 old-class accuracy; reduces collision rates in deployment while avoiding catastrophic forgetting.",
+    "comments": "Dual-level knowledge distillation with direction-decoupled feature loss concentrates gradients on anisotropic PCB defect responses; no stored exemplars, no deployed parameter overhead.",
+    "model_io": [
+      {
+        "model": "YOLOX single-stage detector + dual-level knowledge distillation",
+        "inputs": [
+          "new defect class images",
+          "frozen teacher model",
+          "PAFPN features"
+        ],
+        "outputs": [
+          "incremental defect detection maps"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Branch-wise output distillation + direction-decoupled feature alignment mitigates catastrophic forgetting in class-incremental detection",
+        "result": "Confirmed: 79.3% mAP and 90.5% old-class retention"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82074-9": {
+    "category": "Analysis",
+    "task": "First-order imaging analysis of trapezoidal divergent GRIN lens",
+    "key_results": "Analytical model derived for coupled trapezoidal geometry and axial gradient variation; compact expressions obtained for focal positions and object-image relationships; numerical simulations show excellent agreement with theory over broad parameter range.",
+    "comments": "Novel extension incorporating both geometric and axial-gradient effects; validated via ray-tracing simulations for different boundary-medium combinations.",
+    "model_io": [
+      {
+        "model": "Paraxial ray equation with equivalent single-lens system",
+        "inputs": [
+          "trapezoidal geometry",
+          "axial gradient variation",
+          "surrounding-medium refractive indices"
+        ],
+        "outputs": [
+          "focal positions",
+          "equivalent optical distances",
+          "object-image relationships"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Coupled influence of trapezoidal geometry and axial gradient can be modeled via equivalent single-lens asymmetric spacing",
+        "result": "Confirmed by numerical ray-tracing simulations"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82464-z": {
+    "category": "ML Theory",
+    "task": "Energy-efficient routing and attack detection in WSN",
+    "key_results": "MA-HDN + EAZOA achieves 95.3% accuracy and 95.02% precision for attack detection; improved energy efficiency in optimal routing; outperforms baseline models on distinct evaluation measures.",
+    "comments": "Combines distributed data mining, attention-based hybrid deep networks (LSTM+GRU), and enhanced zebra optimization; specific energy consumption and routing efficiency metrics not quantified in abstract.",
+    "model_io": [
+      {
+        "model": "MA-HDN (Multi-scale Attention Hybrid Deep Network) + EAZOA (Enhanced American Zebra Optimization)",
+        "inputs": [
+          "sensor node data",
+          "network topology"
+        ],
+        "outputs": [
+          "attack detection labels",
+          "optimal routing paths"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-scale attention and hybrid LSTM-GRU capture temporal-contextual features for accurate attack detection",
+        "result": "Confirmed: 95.3% accuracy and 95.02% precision"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83180-4": {
+    "category": "Algorithms",
+    "task": "Multi-strategy improved Red-billed Magpie Optimization algorithm",
+    "key_results": "JRBMO achieves faster convergence and stronger optimization capability than compared algorithms on CEC2017 and CEC2022 benchmarks; stable and robust per box plots; achieves theoretical optimal values on pressure vessel and welded beam engineering problems.",
+    "comments": "Combines QR-based rotational perturbation, differential evolution operations, and adaptive hybrid mutation; Wilcoxon testing confirms advantages but specific performance gains not quantified in abstract.",
+    "model_io": [
+      {
+        "model": "JRBMO (Improved Red-billed Magpie Optimization)",
+        "inputs": [
+          "CEC2017/CEC2022 benchmark functions",
+          "engineering design problems"
+        ],
+        "outputs": [
+          "optimized solutions",
+          "convergence curves"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-strategy perturbation and adaptive mechanisms improve convergence speed and solution accuracy",
+        "result": "Confirmed on CEC benchmarks and engineering applications"
+      }
+    ]
+  },
+  "nature:10.1038/s41599-026-09638-y": {
+    "category": "Other",
+    "task": "AI-quantum probability framework for adaptive policy design in South Korea's demographic crisis",
+    "key_results": "AI\u2013QP framework using KoBERT + k-means on 5430 public comments yields ~72% preference-reversal reconstruction and 0.74 cross-validated F1 score; regional simulations through 2050 suggest gains from coordinated housing/healthcare/education/transport policy bundles.",
+    "comments": "Exploratory framework not establishing causal policy effects or quantum superiority over richer classical models; results bounded to sampled comments and specified cross-validation protocol.",
+    "model_io": [
+      {
+        "model": "KoBERT embeddings + k-means clustering + AI\u2013QP simulations",
+        "inputs": [
+          "5430 public comments on fertility policy"
+        ],
+        "outputs": [
+          "thematic states",
+          "preference reversals",
+          "regional policy simulations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Quantum probability framework better captures preference reversals in context-dependent fertility policy attitudes than classical models",
+        "result": "Supported exploratorily (~72% reconstruction) but causal validation lacking"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79538-x": {
+    "category": "Condensed Matter",
+    "task": "Engineer sin(2\u03c6) supercurrent via inhomogeneous transmission in HgTe Josephson junctions under magnetic field",
+    "key_results": "Microwave admittance spectroscopy reveals strong sin(2\u03c6) component in current-phase relation from spatial inhomogeneity; pronounced Josephson diode effect breaks symmetry; Andreev-level excitations dominate dissipation at low temperature",
+    "comments": "Demonstrates control of higher-order Josephson harmonics via engineering inhomogeneity\u2014promising for robust qubits; dissipation mechanism identification via spectroscopy is elegant.",
+    "model_io": [
+      {
+        "model": "Phase-biased HgTe Josephson junction in perpendicular magnetic field",
+        "inputs": [
+          "phase bias",
+          "magnetic field",
+          "microwave frequency"
+        ],
+        "outputs": [
+          "microwave admittance",
+          "current-phase relation harmonics",
+          "dissipation spectrum"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Spatial inhomogeneity in supercurrent transmission produces sin(2\u03c6) component",
+        "result": "Confirmed\u2014strong sin(2\u03c6) harmonic observed; mechanism traced to spatial distribution of low-energy Andreev states"
+      },
+      {
+        "hypothesis": "Broken symmetry produces Josephson diode effect",
+        "result": "Confirmed\u2014pronounced nonreciprocal response observed under phase bias"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79753-6": {
+    "category": "Condensed Matter",
+    "task": "Demonstrate non-thermal optical aging of supercooled liquids via cavity-induced synthetic pseudomagnetic modulation",
+    "key_results": "Optical cavity coupling pumps energy into fast vibrational modes at fixed temperature, achieving effective structural cooling and non-thermal aging; cavity configurational feedback (C2F) cooling reaches progressively lower structural temperatures; liquid behaves as structurally colder than thermal environment",
+    "comments": "Novel application of strong light\u2013matter coupling to control glass dynamics; mechanism\u2014energy redistribution to fast modes followed by slow-dynamics reshaping\u2014is elegant but temporal signatures require careful isolation from thermal effects.",
+    "model_io": [
+      {
+        "model": "Supercooled liquid in optical microcavity",
+        "inputs": [
+          "cavity coupling strength",
+          "cavity detuning",
+          "pump power",
+          "bath temperature"
+        ],
+        "outputs": [
+          "fast-mode activation",
+          "slow structural dynamics",
+          "effective structural temperature",
+          "aging rate"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Light-cavity coupling can induce non-thermal aging by selectively pumping fast vibrational modes",
+        "result": "Confirmed\u2014supercooled liquid exhibits structural cooling and aging acceleration without thermal quench"
+      },
+      {
+        "hypothesis": "Cavity configurational feedback (C2F) cooling enables progressive reduction in structural temperature",
+        "result": "Supported\u2014optical control of aging dynamics via iterative C2F mechanism demonstrated feasible"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-80737-1": {
+    "category": "Applied Physics",
+    "task": "Analyze bifurcation, chaos threshold, and energy harvesting in asymmetric bistable nonlinear oscillator via harmonic balance and global dynamics",
+    "key_results": "Potential asymmetry slightly enhances inter-well harvested power without altering frequency bandwidth but reduces basin sizes; widens intra-well bandwidth in deeper well; Melnikov-derived chaos threshold shifts with asymmetry; symmetric system achieves high-energy inter-well oscillations at lower excitations than asymmetric; resymmetrization via passive inclination-angle feedback restores symmetric potential at tuned \u03b8",
+    "comments": "Thorough nonlinear-dynamics investigation bridging frequency-domain (HBM) and global phase-space (basin) analysis; practical guidance for asymmetric harvester design is nuanced\u2014asymmetry trades basin robustness for modest power gain.",
+    "model_io": [
+      {
+        "model": "Asymmetric bistable energy harvester",
+        "inputs": [
+          "excitation frequency",
+          "excitation amplitude",
+          "asymmetry parameter",
+          "inclination angle \u03b8"
+        ],
+        "outputs": [
+          "harvested power",
+          "inter-well/intra-well frequency bandwidth",
+          "basin-of-attraction map",
+          "chaos threshold"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Potential asymmetry enhances inter-well harvested power without significantly altering frequency bandwidth but reduces basin size",
+        "result": "Confirmed\u2014modest power gain offset by reduced likelihood of high-energy response due to smaller basins"
+      },
+      {
+        "hypothesis": "Passive inclination-angle feedback can resymmetrize asymmetric potential via inertial-force component",
+        "result": "Confirmed\u2014appropriate \u03b8 determined by asymmetry parameter transforms asymmetric to symmetric oscillator"
+      },
+      {
+        "hypothesis": "Melnikov-derived chaos threshold shifts with asymmetry parameter",
+        "result": "Confirmed\u2014homoclinic bifurcation and chaotic onset depend sensitively on potential form"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81511-z": {
+    "category": "Applied Physics",
+    "task": "Fuse Kolmogorov-Arnold network with Physics-Informed Neural Network for battery state-of-health estimation and remaining-useful-life prediction",
+    "key_results": "PIKAN framework combines KAN feature extraction + PINN dynamics network with embedded physical constraints; transfer learning preserves dynamics across operating conditions; superior accuracy, robustness, and generalization vs. baseline approaches on cross-condition battery data",
+    "comments": "Practical hybrid data-physics approach for battery prognostics; assumption of invariant degradation dynamics across conditions is strong and warrants explicit validation.",
+    "model_io": [
+      {
+        "model": "PIKAN battery health model",
+        "inputs": [
+          "voltage signal",
+          "operating conditions (temperature, C-rate)",
+          "historical degradation data"
+        ],
+        "outputs": [
+          "state of health (SOH)",
+          "remaining useful life (RUL)",
+          "uncertainty estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Underlying degradation dynamics remain invariant across varying operating conditions; observation mapping is task-dependent",
+        "result": "Supported\u2014transfer learning strategy preserves dynamics network while updating solution network for new scenarios; superior generalization achieved"
+      },
+      {
+        "hypothesis": "Physics-informed constraints enhance model consistency, stability, and interpretability vs. purely data-driven approaches",
+        "result": "Confirmed\u2014PIKAN achieves superior accuracy and robustness on cross-condition validation"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81540-8": {
+    "category": "Applied Physics",
+    "task": "Optimize wireless power transfer efficiency via joint receiver-shield tuning under magnetic-field shielding constraints",
+    "key_results": "Quasi-Three-Phase Phasor Shielding increases field reduction from 46.9% to 49.4% while improving efficiency from 85.2% to 86.3% (simulation); experimentally: DC efficiency rises 81.76% to 83.04%, shield current decreases 32.5%, TX\u2013RX phase shifts from 85.57\u00b0 to 97.15\u00b0",
+    "comments": "Practical engineering trade-off with coupled-circuit optimization; phase-diagram analysis over load, frequency, and spacing reveals limits of fixed compensation design.",
+    "model_io": [
+      {
+        "model": "LCC-S wireless power transfer system with reactive shielding",
+        "inputs": [
+          "TX/RX capacitor values",
+          "load resistance",
+          "operating frequency",
+          "coil spacing"
+        ],
+        "outputs": [
+          "efficiency",
+          "magnetic field amplitude",
+          "TX-RX phase difference",
+          "coil losses"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Joint RX-shield capacitor adjustment reshapes TX\u2013RX phase relationship to reduce circulating current while maintaining shielding",
+        "result": "Confirmed\u2014phase shift to 97.15\u00b0 reduces shield current 32.5% while field reduction remains comparable to conventional approach"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82512-8": {
+    "category": "Applied Physics",
+    "task": "Measure moisture transport and thermal-storage benefits in solar drying of whole and halved figs",
+    "key_results": "Halving reduces drying time 14.3\u201322 h to 9\u201312.3 h (larger effect than airflow variation); thermal energy storage reduces time 14.8\u201335.4% for whole figs but 0\u20133.2% for halved figs; effective diffusivities 2.69\u20135.82 \u00d7 10\u207b\u2079 m\u00b2/s (whole) and 1.13\u20133.26 \u00d7 10\u207b\u2079 m\u00b2/s (halved); peak thermal efficiency rises ~34\u201335% to 37\u201338% with TES",
+    "comments": "Practical guidance for solar-dryer design; geometry-dependent TES benefit is counterintuitive and valuable for process selection.",
+    "model_io": [
+      {
+        "model": "Mixed-mode forced-convection solar dryer with parabolic trough and paraffin TES",
+        "inputs": [
+          "whole vs. halved sample geometry",
+          "air mass flow rate",
+          "solar irradiance",
+          "ambient conditions"
+        ],
+        "outputs": [
+          "moisture content vs. time",
+          "effective diffusivity",
+          "drying time",
+          "thermal efficiency"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Halving fruit is more effective than airflow variation for reducing drying time",
+        "result": "Confirmed\u2014halving reduces duration by ~40\u201350%, exceeding airflow effects within tested range"
+      },
+      {
+        "hypothesis": "TES benefit scales with product internal-diffusion path; more pronounced for whole fruit",
+        "result": "Confirmed\u2014TES reduces time 14.8\u201335.4% for whole but only 0\u20133.2% for halved figs"
+      }
+    ]
+  },
+  "nature:10.1038/s42005-026-02976-y": {
+    "category": "Mathematical Physics",
+    "task": "Analyze feedback-coupled percolation with dynamic microscopic rules",
+    "key_results": "Feedback coupling produces discontinuous jumps, hybrid transitions, limit-cycle oscillations, and chaotic routes absent in classical percolation theory",
+    "comments": "Elegant minimal model bridging microscopic feedback to macroscopic phase transitions; relevance to self-organizing systems needs empirical validation.",
+    "model_io": [
+      {
+        "model": "Feedback percolation on networks",
+        "inputs": [
+          "network topology",
+          "feedback function form"
+        ],
+        "outputs": [
+          "giant component size",
+          "transition type",
+          "dynamical behavior"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dynamic feedback coupling of activation probability to giant component size produces rich nonlinear phenomena",
+        "result": "Confirmed\u2014discontinuous jumps, hybrid transitions, limit cycles, and chaos observed depending on feedback functional form"
+      }
+    ]
   }
 }
