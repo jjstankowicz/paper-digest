@@ -784348,5 +784348,872 @@
         "result": "Confirmed; model validated against experimental measurements with trajectory errors 0.42\u20132.01 mm"
       }
     ]
+  },
+  "hf:2611.41506": {
+    "category": "Generative",
+    "task": "Improving VAE latent spaces for diffusion models through self-supervised guidance alignment",
+    "key_results": "gFID of 3.73 on ImageNet 256\u00d7256 without CFG (outperforming DINO-guided REPA), gFID of 1.43 with CFG; competitive performance across DiT backbone sizes",
+    "comments": "Clever use of frozen pretrained DiT features as supervision signal eliminates external encoder dependency, though scalability benefits over DINO-supervision are modest.",
+    "model_io": [
+      {
+        "model": "GuaVAE (VAE encoder + trainable DiT + frozen pretrained DiT)",
+        "inputs": [
+          "images"
+        ],
+        "outputs": [
+          "latent representations for diffusion generation"
+        ]
+      },
+      {
+        "model": "Diffusion Transformer (DiT)",
+        "inputs": [
+          "latent codes",
+          "text conditions"
+        ],
+        "outputs": [
+          "generated images"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "DiT's CFG-enhanced features can serve as effective supervision targets for VAE tuning without external encoders",
+        "result": "Confirmed; tuned VAE achieves competitive performance with DINO-supervised approaches"
+      },
+      {
+        "hypothesis": "Larger DiTs provide better supervision signals for VAE tuning",
+        "result": "Supported; VAEs tuned with larger DiTs show improved generation quality"
+      }
+    ]
+  },
+  "hf:2611.38050": {
+    "category": "Agents/RL",
+    "task": "Benchmarking coding agents on production-scale library generation from natural language",
+    "key_results": "Claude Opus 5.5 passes 87.2% of tests but achieves only 61.7% Feature Acceptance Rate (FAR); only 7/150 libraries fully accepted; other systems reach 22.5-47.1% FAR",
+    "comments": "FAR metric reveals significant gap between test coverage and complete feature correctness\u2014a critical distinction missed by aggregate test pass rates alone.",
+    "model_io": [
+      {
+        "model": "Coding agents (Claude Opus 5.5, GPT-6.1 Sol, and 2 others)",
+        "inputs": [
+          "natural language library specifications",
+          "feature dependency documents",
+          "feature specifications"
+        ],
+        "outputs": [
+          "complete library implementations across 5 programming languages"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Test pass rate alone inadequately measures production library completion quality",
+        "result": "Confirmed; Claude Opus and GPT-6.1 Sol differ by 16.2 FAR points despite 1.7-point test pass rate difference on 32 tasks"
+      },
+      {
+        "hypothesis": "Current agents can build most features but struggle with complete correctness",
+        "result": "Confirmed; strongest system achieves 61.7% FAR despite 87.2% test pass rate"
+      }
+    ]
+  },
+  "hf:2611.40240": {
+    "category": "Vision",
+    "task": "Building a compact multilingual vision-language model for image, video, and text retrieval and classification",
+    "key_results": "Strongest image/video retriever across 37 benchmarks; second-ranked on classification (behind 1.7-2\u00d7 larger models); maintains accuracy across resolutions 224-1036 px",
+    "comments": "Pushes efficiency frontier but exposes fine-detail recognition as unsolved: all models score near-chance on V*-classification benchmark for small details in native resolution images.",
+    "model_io": [
+      {
+        "model": "Clipstral (1.2B dual encoder: vision transformer + spatio-temporal encoder + text tower)",
+        "inputs": [
+          "images at native resolution/aspect ratio",
+          "video frames (variable length)",
+          "multilingual text (variable length)"
+        ],
+        "outputs": [
+          "normalized embeddings in shared semantic space"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Native-resolution vision processing with flexible aspect ratio improves retrieval and classification accuracy",
+        "result": "Supported; Clipstral leads on long-caption and multilingual retrieval; maintains accuracy across all tested resolutions"
+      },
+      {
+        "hypothesis": "Fine-grained detail recognition in high-resolution images remains an open challenge for current vision encoders",
+        "result": "Confirmed; all 14 evaluated models score within 10 percentage points of random chance on V*-classification benchmark"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79496-4": {
+    "category": "Membrane Biophysics",
+    "task": "Label-free sorting of synthetic cells by pore activity via buoyancy",
+    "key_results": "Pore-active GUVs equilibrate internal density and float; enables parallel screening of protein pores, DNA origami, and DNA tile nanopores without external markers",
+    "comments": "Elegant physical coupling of function to density, though scalability to high-throughput production remains unclear.",
+    "model_io": [
+      {
+        "model": "Giant unilamellar vesicles (GUVs) with transmembrane pores",
+        "inputs": [
+          "dense medium",
+          "solute molecules"
+        ],
+        "outputs": [
+          "buoyancy separation",
+          "pore activity readout"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Functional pores enable solute exchange, reducing internal density and causing GUVs to float",
+        "result": "Confirmed; pore-active GUVs separate from non-functional ones by buoyancy"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79671-7": {
+    "category": "Membrane Biophysics",
+    "task": "Understanding protein-induced lipid reorganization in hybrid membranes",
+    "key_results": "Hydrophobic mismatch induces membrane defects that dynamically recruit lipids and displace polymer; lipid enrichment reshapes preferential binding while preserving cardiolipin recognition",
+    "comments": "Mechanistic insight into lipid-protein interactions in biomimetic membranes, but the sufficiency of local enrichment for functional binding remains incomplete.",
+    "model_io": [
+      {
+        "model": "Hybrid membranes (block copolymers + lipids) with synthetic protein ROCKET",
+        "inputs": [
+          "polymer length",
+          "lipid weight fraction",
+          "hydrophobic mismatch"
+        ],
+        "outputs": [
+          "lipid-rich nanodomains",
+          "protein conformational state",
+          "lipid\u2013protein binding preference"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hydrophobic mismatch generates membrane defects that recruit and enrich specific lipids near proteins",
+        "result": "Confirmed; defect-driven reorganization alters local lipid availability and preferential binding"
+      }
+    ]
+  },
+  "nature:10.1038/s44182-026-00120-0": {
+    "category": "Mechanobiology",
+    "task": "Motion-based tumor detection via force-regulated adhesion with magnetic robots",
+    "key_results": "ConA-mannose binding exhibits non-monotonic force-lifetime relationship; magnetic roller shows tunable dwelling on tumor cells (HT-29) vs. normal (NCM460) with distinct trajectory signatures",
+    "comments": "Novel mechanochemical sensing strategy with proof-of-concept on cultured cells, but physiological validation in luminal environments is pending.",
+    "model_io": [
+      {
+        "model": "ConA-modified magnetic soft roller on cell substrates",
+        "inputs": [
+          "actuation frequency",
+          "shear velocity",
+          "ConA surface density",
+          "mannose presentation"
+        ],
+        "outputs": [
+          "dwelling time",
+          "trajectory",
+          "motion regimes (pinned/slipped/shear-enhanced)"
+        ]
+      },
+      {
+        "model": "Coarse-grained Langevin simulations",
+        "inputs": [
+          "force-dependent bond kinetics",
+          "shear stress"
+        ],
+        "outputs": [
+          "non-monotonic frequency-velocity response",
+          "regimes of adhesion"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Force-regulated adhesion in ConA-mannose binding translates to robot-scale motion differences between tumor and normal cells",
+        "result": "Confirmed; distinct dwelling and trajectory signatures enable spatial detection of HT-29 tumor cells on patterned interfaces"
+      }
+    ]
+  },
+  "nature:10.1038/s41419-026-09457-8": {
+    "category": "Cell Signaling",
+    "task": "Identify mechanism by which chemotherapy-induced tumor cell death reprograms stromal cells toward therapy-resistant phenotype in pancreatic cancer",
+    "key_results": "Gemcitabine-induced PDAC cell death releases extracellular ATP activating pancreatic stellate cells (PSCs) via P2X7-dependent MEK/ERK signaling; PSCs polarize toward inflammatory CAF phenotype with robust IL-6 production; therapy-educated PSCs promote PDAC proliferation, EMT, and T cell exhaustion; P2X7 inhibition reduces therapy-induced IL-6 and significantly enhances gemcitabine efficacy in vivo",
+    "comments": "Reveals paradoxical therapy-induced stromal reprogramming as adaptive resistance mechanism; P2X7 targeting offers combination strategy to restore drug sensitivity.",
+    "model_io": [
+      {
+        "model": "Co-culture: gemcitabine-treated PDAC cells + pancreatic stellate cells (PSCs)",
+        "inputs": [
+          "Extracellular ATP from dying tumor cells",
+          "P2X7 receptor signaling",
+          "P2X7 antagonist"
+        ],
+        "outputs": [
+          "MEK/ERK activation in PSCs",
+          "iCAF transcriptional signature",
+          "IL-6 family cytokine expression",
+          "PDAC proliferation",
+          "EMT and therapy resistance programs"
+        ]
+      },
+      {
+        "model": "Orthotopic PDAC mouse model with gemcitabine \u00b1 P2X7 inhibitor",
+        "inputs": [
+          "Chemotherapy treatment",
+          "P2X7 antagonist co-treatment"
+        ],
+        "outputs": [
+          "Therapy-induced IL-6 expression",
+          "Tumor growth",
+          "Drug response efficiency"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Chemotherapy-induced tumor cell death drives PSC polarization to tumor-promoting phenotype",
+        "result": "Supported\u2014therapy-educated PSCs promote proliferation, EMT, and T cell exhaustion"
+      },
+      {
+        "hypothesis": "Extracellular ATP from dying cells mediates PSC activation via P2X7 signaling",
+        "result": "Supported\u2014P2X7 blockade prevents PSC reprogramming and enhances gemcitabine efficacy in vivo"
+      },
+      {
+        "hypothesis": "P2X7-dependent IL-6 expression contributes to therapy resistance",
+        "result": "Supported\u2014P2X7 inhibition reduces therapy-induced IL-6 and significantly improves treatment response"
+      }
+    ]
+  },
+  "nature:10.1038/s41420-026-03465-5": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Identify mechanism by which EBV-transformed B cells resist lytic infection induction and maintain viral latency",
+    "key_results": "Autocrine IFN-\u03b1 expression in LCLs maintains viral latency; IFN-\u03b1 inhibition disrupts latency and induces apoptosis; IFN-\u03b1 is specifically upregulated in EBV+ LPD/DLBCL versus Burkitt lymphoma lines",
+    "comments": "Identifies IFN-\u03b1 as a novel EBV-specific survival signal distinct from general interferon responses, suggesting targeted therapeutic vulnerability.",
+    "model_io": [
+      {
+        "model": "Lymphoblastoid cell lines (LCLs) vs Burkitt lymphoma-derived cells",
+        "inputs": [
+          "B-cell receptor stimulants",
+          "DNA-hypomethylating agents",
+          "IFN-\u03b1 inhibition"
+        ],
+        "outputs": [
+          "Viral latency maintenance",
+          "Lytic infection resistance",
+          "Apoptosis induction upon IFN-\u03b1 knockdown"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LCLs and Burkitt lymphoma cells respond similarly to lytic infection induction",
+        "result": "Contradicted\u2014LCLs show greater resistance; differential IFN-\u03b1 expression identified"
+      },
+      {
+        "hypothesis": "Autocrine IFN-\u03b1 maintains EBV latency in LCLs",
+        "result": "Supported\u2014IFN-\u03b1 inhibition disrupts latency and triggers apoptosis in LCLs"
+      }
+    ]
+  },
+  "nature:10.1038/s41420-026-03494-0": {
+    "category": "Cell Signaling",
+    "task": "Determine role of SIRT5-mediated ENO1 desuccinylation in diabetic neuropathic pain pathogenesis via lactate-TRPV4 axis",
+    "key_results": "SIRT5 downregulated in DRG/spinal cord of DNP mice; SIRT5 promotes ENO1 degradation via K221 desuccinylation, reducing glycolytic flux and lactate accumulation; lactate activates TRPV4-mediated calcium influx and inflammatory cytokine release; SIRT5 overexpression reverses pathology and alleviates pain",
+    "comments": "Identifies lactate as a pain mediator through TRPV4, suggesting metabolic reprogramming as a DNP mechanism; combination therapy with electrical stimulation showed synergy.",
+    "model_io": [
+      {
+        "model": "Streptozotocin-induced diabetic neuropathic pain mouse model",
+        "inputs": [
+          "High-fat diet",
+          "STZ injection",
+          "SIRT5 expression changes"
+        ],
+        "outputs": [
+          "ENO1 succinylation status",
+          "Glycolytic enzyme expression",
+          "Lactate accumulation",
+          "TRPV4 activation",
+          "Pain-related behaviors"
+        ]
+      },
+      {
+        "model": "ND7/23 dorsal root ganglion neurons in high glucose",
+        "inputs": [
+          "High glucose",
+          "SIRT5 modulation",
+          "ENO1 K221 desuccinylation"
+        ],
+        "outputs": [
+          "Glycolytic flux",
+          "Lactate levels",
+          "TRPV4 channel activation",
+          "Calcium influx",
+          "Inflammatory cytokine release"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SIRT5 expression decreases in DNP conditions",
+        "result": "Supported\u2014SIRT5 significantly downregulated in DRG and spinal cord"
+      },
+      {
+        "hypothesis": "SIRT5-mediated ENO1 desuccinylation inhibits glycolysis and lactate-driven TRPV4 activation",
+        "result": "Supported\u2014SIRT5 overexpression reverses pathological glycolytic upregulation and alleviates pain behaviors"
+      }
+    ]
+  },
+  "nature:10.1038/s41536-026-00511-9": {
+    "category": "Development",
+    "task": "Evaluate regenerative stem cell-derived extracellular matrix for accelerating diabetic wound repair through nerve and vascular enhancement",
+    "key_results": "Single topical rECM dose significantly accelerated wound closure; dose-dependent improvement in histological healing; robust de novo peripheral nerve cluster formation; enhanced vascular maturation with increased vessel density and smooth muscle actin+ vessels; 3D model shows rECM accelerates endothelial sprouting and filopodia extension",
+    "comments": "Demonstrates multifactorial benefits (nerve, vascular, granulation tissue remodeling) in preclinical diabetic model; rapid implementation potential as cell-free therapy.",
+    "model_io": [
+      {
+        "model": "db/db diabetic mice with full-thickness dorsal skin defects",
+        "inputs": [
+          "Topical regenerative ECM",
+          "Dose escalation"
+        ],
+        "outputs": [
+          "Wound closure rate",
+          "Histological healing scores",
+          "Peripheral nerve clusters",
+          "Vascular density",
+          "Smooth muscle actin coverage"
+        ]
+      },
+      {
+        "model": "3D angiogenic sprouting assay",
+        "inputs": [
+          "Endothelial cells",
+          "Collagen matrix",
+          "rECM concentration"
+        ],
+        "outputs": [
+          "Endothelial invasion depth",
+          "Filopodia extension",
+          "Matrix contraction"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "rECM coordinates faster granulation tissue remodeling and enhances nerve/vascular formation in diabetic wounds",
+        "result": "Supported\u2014rECM drove robust de novo nerve clusters and accelerated vascular maturation with enhanced vessel size and density"
+      }
+    ]
+  },
+  "nature:10.1038/s41556-026-02133-1": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Determine role of FADDosome in lymphoproliferative disorder pathogenesis independent of caspase-8 apoptotic function",
+    "key_results": "Inactive CASP8(C362S) forms stable FADDosome complex causing bone marrow failure without lymphoproliferative syndrome; LPR arises specifically when FADDosome cannot form, independent of cell death mechanisms",
+    "comments": "Novel dissociation of inflammatory signaling from canonical apoptotic function suggests FADDosome may have evolved dual roles in immunity versus development.",
+    "model_io": [
+      {
+        "model": "Casp8CS/CS/Ripk3\u2212/\u2212 transgenic mice",
+        "inputs": [
+          "CASP8(C362S) mutation",
+          "RIPK3 deletion"
+        ],
+        "outputs": [
+          "Type 1 interferon induction",
+          "Bone marrow failure",
+          "Absence of lymphoproliferative syndrome"
+        ]
+      },
+      {
+        "model": "FADDosome complex formation assay",
+        "inputs": [
+          "RIPK1",
+          "FADD",
+          "inactive CASP8(C362S)"
+        ],
+        "outputs": [
+          "Stable RIPK1\u2013FADD\u2013CASP8 complex",
+          "Aberrant RIPK1 kinase activation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LPR develops when aberrant lymphocytes fail to undergo CASP8-mediated apoptosis",
+        "result": "Contradicted\u2014LPR arises when FADDosome cannot form, independent of apoptosis"
+      },
+      {
+        "hypothesis": "CASP8 catalytic activity prevents LPR by supporting inflammatory signaling",
+        "result": "Supported\u2014enzymatically inactive CASP8 forms stable FADDosome promoting type 1 interferon responses"
+      }
+    ]
+  },
+  "nature:10.1038/s41594-026-01949-7": {
+    "category": "Cell Division/Cycle",
+    "task": "Determine structural mechanism by which Faf2/Ubx2 cofactors hyperactivate p97/Cdc48 segregase for processing challenging ubiquitinated substrates",
+    "key_results": "Faf2/Ubx2 reshapes p97/Cdc48 function enabling processing of shorter ubiquitin chains and likely branched architectures; cryo-EM reveals Faf2/Ubx2 remodels substrate-recognition module K48-diUbProx and primes engagement with AAA+ motor p97/Cdc48\u2013Npl4\u2013Ufd1; coordinated actions establish scaffold architecture driving efficient substrate processing",
+    "comments": "Provides structural blueprint for segregase hyperactivation and reveals conserved mechanism for unlocking maximal proteostasis capacity; therapeutic targeting potential in aggregation diseases.",
+    "model_io": [
+      {
+        "model": "Chemically defined ubiquitinated substrate assays + cryo-EM structural analysis",
+        "inputs": [
+          "Polyubiquitinated substrates",
+          "p97/Cdc48",
+          "Npl4-Ufd1 cofactors",
+          "Faf2/Ubx2 cofactors",
+          "K48-diubiquitin chains"
+        ],
+        "outputs": [
+          "Substrate processing efficiency",
+          "Ubiquitin chain length dependence",
+          "Branched ubiquitin architecture processing",
+          "Cryo-EM structure of activated complex",
+          "K48-diUbProx conformational state"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Faf2/Ubx2 simply activates basal p97/Cdc48 activity",
+        "result": "Contradicted\u2014Faf2/Ubx2 reshapes function enabling shorter chain and branched architecture processing"
+      },
+      {
+        "hypothesis": "Faf2/Ubx2 remodels substrate-recognition module and primes AAA+ motor engagement",
+        "result": "Supported\u2014cryo-EM demonstrates Faf2/Ubx2-induced structural remodeling of K48-diUbProx and enhanced motor priming"
+      }
+    ]
+  },
+  "nature:10.1038/s41596-026-01474-3": {
+    "category": "Other",
+    "task": "Develop rapid immunostaining and high-resolution 3D imaging protocol for intact calcified tissues enabling single-cell analysis",
+    "key_results": "Complete protocol from tissue collection to analysis in ~4 days; collagenase digestion post-decalcification dramatically enhances antibody penetration; enables single-cell resolution light-sheet microscopy of bone, teeth, and mineralized tissues; supports quantitative 3D analysis of bone microstructure, vasculature, neural networks, and signaling molecules",
+    "comments": "Significant technical advance reducing typical processing time and enabling multicolor immunostaining without reporter mice; broadly applicable to skeletal developmental and pathological studies.",
+    "model_io": [
+      {
+        "model": "Intact calcified tissue clearing and immunostaining protocol",
+        "inputs": [
+          "Bone/teeth samples",
+          "Fixation",
+          "Decalcification",
+          "Collagenase digestion",
+          "Tissue clearing",
+          "Antibody permeabilization"
+        ],
+        "outputs": [
+          "Cleared transparent tissue",
+          "Deep comprehensive immunostaining",
+          "High-resolution 3D light-sheet images",
+          "Single-cell resolution data",
+          "Quantified bone microstructure and vascular/neural networks"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41598-026-83109-x": {
+    "category": "Epigenetics",
+    "task": "Investigate formaldehyde-induced cellular senescence and impaired nucleotide excision repair with focus on histone H2AX protective role",
+    "key_results": "Repeated FA exposure induces senescence markers (\u03b2-galactosidase activity, \u03b3-H2AX phosphorylation, oxidative stress); NER gap-filling step suppressed in senescent cells; H2AX knockdown accelerates senescence and further impairs NER; FA increases UV-induced \u03b3-H2AX formation",
+    "comments": "Demonstrates FA as an aging-associated stressor that compromises DNA repair capacity; H2AX emerges as protective factor against senescence-induced carcinogenic vulnerability.",
+    "model_io": [
+      {
+        "model": "Human skin fibroblasts (ASF-4-1) repeated FA exposure",
+        "inputs": [
+          "Formaldehyde 0.2 mM over 5 days",
+          "UV radiation",
+          "H2AX knockdown"
+        ],
+        "outputs": [
+          "Senescence markers (\u03b2-galactosidase, \u03b3-H2AX)",
+          "SASP mRNA induction (IL-1, IL-6)",
+          "NER gap-filling efficiency",
+          "UV-induced \u03b3-H2AX levels"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "FA exposure induces cellular senescence in skin fibroblasts",
+        "result": "Supported\u2014increased senescence markers and SASP expression observed"
+      },
+      {
+        "hypothesis": "H2AX protects against FA-induced senescence through NER participation",
+        "result": "Supported\u2014H2AX knockdown accelerates senescence and impairs later NER stages"
+      },
+      {
+        "hypothesis": "FA-induced senescence increases DNA damage susceptibility",
+        "result": "Supported\u2014UV-induced \u03b3-H2AX formation enhanced in senescent cells with impaired NER"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11440-0": {
+    "category": "Development",
+    "task": "Elucidate succinate-SUCNR1 signaling axis controlling exercise-induced skeletal muscle remodeling and endurance capacity",
+    "key_results": "Exercise elevates succinate and SUCNR1 expression; SUCNR1 deletion impairs oxidative fiber transformation, mitochondrial biogenesis, and endurance capacity by ~40%; SUCNR1 activates AMPK-PGC1\u03b1-KLF5-FNDC5/Irisin axis; irisin partially rescues defects",
+    "comments": "Demonstrates metabolite-to-intercellular signaling conversion via orphan GPCRs, with irisin as a downstream myokine; aging data suggest therapeutic relevance.",
+    "model_io": [
+      {
+        "model": "Myf5-Cre conditional SUCNR1 knockout mice subjected to endurance exercise",
+        "inputs": [
+          "Exercise stimulus",
+          "Succinate elevation",
+          "SUCNR1 signaling"
+        ],
+        "outputs": [
+          "Oxidative fiber transformation",
+          "Mitochondrial biogenesis",
+          "Fatty acid oxidation",
+          "PGC1\u03b1/PPAR\u03b4-mediated Fndc5 expression",
+          "Irisin secretion"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SUCNR1 is required for exercise-induced muscle adaptation",
+        "result": "Supported\u2014SUCNR1 deletion impairs oxidative remodeling and endurance capacity"
+      },
+      {
+        "hypothesis": "SUCNR1 drives adaptation through AMPK-PGC1\u03b1/PPAR\u03b4-KLF5-mediated Irisin expression",
+        "result": "Supported\u2014mechanistic pathway confirmed; exogenous irisin partially rescues deficiency phenotype"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82447-0": {
+    "category": "Other",
+    "task": "Object detection of laboratory consumables in veterinary training rooms",
+    "key_results": "mAP@0.5 of 0.792 at 74.8 FPS (9.4% improvement over YOLOv11s baseline); INT8 quantization achieves 156.7 FPS at 10.7 MB model size",
+    "comments": "Strong engineering contribution but application domain is narrow; edge deployment focus is practical but model improvements are incremental modifications to YOLOv11.",
+    "model_io": [
+      {
+        "model": "YOLOv11 with CS-DBA, CARAFE, CIoU",
+        "inputs": [
+          "Veterinary consumables images (8620 images, 15 categories)"
+        ],
+        "outputs": [
+          "Bounding box predictions",
+          "Class labels",
+          "Confidence scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "CS-DBA module enhances feature representation from channel and spatial dimensions",
+        "result": "Ablation studies confirm independent contributions of each module to overall performance gain"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82741-x": {
+    "category": "Network Biology",
+    "task": "Multi-dimensional health data fusion for exercise-medical intervention collaborative decision-making",
+    "key_results": "86.7% accuracy for exercise decisions and 85.1% for medical decisions; 83.1% and 81.4% retained on external MIMIC-IV cohort; 8.1% clinician override rate with Cohen's kappa = 0.78",
+    "comments": "Strong clinical validation with clinician feedback, but retrospective evaluation lacks prospective randomized comparison; constraint mechanisms ensuring coherence are not explicitly characterized.",
+    "model_io": [
+      {
+        "model": "Graph Convolutional Neural Network with cross-domain attention",
+        "inputs": [
+          "Physiological data",
+          "Behavioral data",
+          "Clinical data from 6,728 chronic disease patients"
+        ],
+        "outputs": [
+          "Exercise intervention recommendations",
+          "Medical intervention recommendations",
+          "Decision confidence scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-layer heterogeneous graph structure models intervention synergies better than independent predictions",
+        "result": "Outperformed baseline methods across 35 paired comparisons with Bonferroni correction; ablation confirmed complementary contributions"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82810-1": {
+    "category": "Other",
+    "task": "Automated rice leaf disease classification using graph convolution and attention networks on superpixel representations",
+    "key_results": "97.59% accuracy, 97.71% macro-precision, 97.63% macro-recall, 97.67% F1-score, 0.998 ROC-AUC on 11,790 images (9 disease classes); five-fold CV average 97.21 \u00b1 0.31%",
+    "comments": "Strong performance on public benchmark with rigorous cross-validation, but no independent external validation; superpixel+graph approach is well-motivated for disease lesion characterization.",
+    "model_io": [
+      {
+        "model": "GCN+GAT with SLIC superpixel graphs",
+        "inputs": [
+          "Rice leaf images (11,790 images, 9 disease classes)"
+        ],
+        "outputs": [
+          "Disease class predictions",
+          "Classification confidence",
+          "Feature importance maps"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Graph-based learning captures spatial structure and contextual dependencies better than CNN alone",
+        "result": "Hybrid GCN+GAT outperformed individual CNN architectures (VGG16, ResNet50, etc.) and graph-only methods"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83092-3": {
+    "category": "Statistical Methods",
+    "task": "Evaluating synthetic educational data suitability for student early-warning models",
+    "key_results": "No synthetic generator consistently preserved predictive utility, calibration, and intervention stability; CCIES baseline showed close marginal similarity coexists with high distinguishability",
+    "comments": "Rigorous framework identifying critical disconnect between statistical similarity and practical utility; membership-inference attacks were inconclusive regarding formal privacy protection.",
+    "model_io": [
+      {
+        "model": "EduTRIAD evaluation framework",
+        "inputs": [
+          "Synthetic data from Gaussian Copula, CTGAN, TVAE, CCIES",
+          "Open University Learning Analytics Dataset"
+        ],
+        "outputs": [
+          "Predictive transfer metrics",
+          "Calibration scores",
+          "Intervention-list stability",
+          "Membership-inference risk"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Generator suitability is progress-point and objective-dependent",
+        "result": "No approach consistently preserved all three dimensions; task-specific assessment required"
+      },
+      {
+        "hypothesis": "Class-conditional marginal similarity ensures feature dependence preservation",
+        "result": "CCIES demonstrates substantial loss of within-class feature dependence possible despite marginal similarity"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03483-8": {
+    "category": "Other",
+    "task": "Systematic review of blockchain and federated learning integration for health data governance",
+    "key_results": "48 studies identified (2021-2026); most used permissioned blockchains with FL; few addressed GDPR/HIPAA, none considered EU AI Act; limited real-world clinical validation",
+    "comments": "Comprehensive scoping review identifying significant regulatory and implementation gaps, but inherently observational with no novel technical contributions or empirical validation.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "BC-FL integration enables secure privacy-preserving health data governance without centralization",
+        "result": "Technical feasibility demonstrated but constrained by limited empirical validation, lack of standardization, and regulatory gaps"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-68974-w": {
+    "category": "Algorithms",
+    "task": "Automated tunnel blasting design with platform-constrained face zoning",
+    "key_results": "Web-based system successfully generated executable blasthole layout respecting platform geometry; continuous excavation contour observed in Tashan Tunnel field application",
+    "comments": "Feasibility demonstration rather than statistical comparison; single test section without controlled validation of performance superiority.",
+    "model_io": [
+      {
+        "model": "Parametric blasting design system (React, Nest, MySQL)",
+        "inputs": [
+          "Tunnel contour",
+          "Local rock-mass grades",
+          "Platform geometry",
+          "Hole-collar/bottom coordinates"
+        ],
+        "outputs": [
+          "Blasthole layout",
+          "Initiation sequence",
+          "Charge schedule"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Automated parametric design can generate platform-compatible blasting schemes",
+        "result": "Supported by single field trial; continuous excavation contour achieved"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-77647-7": {
+    "category": "ML Theory",
+    "task": "Multimodal framework for behavioral analysis and skill assessment in dance",
+    "key_results": "92.8% accuracy, 92.3% F1-score for genre recognition; RMSE for precision 0.121, rhythm 0.134, coordination 0.129, expression 0.142 (mean 0.132 vs. baseline 0.200)",
+    "comments": "Sequence-level split used; generalization to unseen performers and choreographies requires further validation; pedagogical validity of skill descriptors unestablished.",
+    "model_io": [
+      {
+        "model": "Multimodal transformer with modality-specific encoders, bidirectional temporal modeling, adaptive fusion",
+        "inputs": [
+          "Synchronized video (30 fps)",
+          "Audio (16 kHz)",
+          "3D motion (50 Hz)",
+          "AIST++ Dance Motion Dataset"
+        ],
+        "outputs": [
+          "Genre classification",
+          "Skill descriptors (precision, rhythm, coordination, expression)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multimodal fusion improves skill assessment accuracy compared to single modality",
+        "result": "Supported: 0.132 mean RMSE vs. 0.200 baseline; pedagog validation pending"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81410-3": {
+    "category": "Statistics/Probability",
+    "task": "PM2.5 and air quality index prediction during COVID-19 lockdown phases",
+    "key_results": "45.6% PM2.5 reduction during lockdown (88.80\u219248.28 \u00b5g/m\u00b3); ANN Model 6: MAE 11.47, RMSE 16.46, R 0.96 for full year; Random Forest consistently outperforms Linear Regression (RMSE reductions: 15% pre-COVID, 63% during COVID, 51% post-COVID)",
+    "comments": "RF captures non-linear emission pattern dynamics; Model 4 (limited predictors) performs poorly (R = 0.64), emphasizing gaseous pollutant importance; phase-specific performance variations reflect activity and meteorological changes.",
+    "model_io": [
+      {
+        "model": "ANN and Random Forest with meteorological and gaseous pollutant inputs",
+        "inputs": [
+          "Agra air quality data (pre-, during, post-lockdown phases)",
+          "Meteorological parameters",
+          "Gaseous pollutants (CO, etc.)",
+          "Solar radiation",
+          "Wind speed"
+        ],
+        "outputs": [
+          "PM2.5 concentration forecast",
+          "AQI estimate"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Machine learning models incorporating gaseous pollutants predict PM2.5 better than meteorology-only models",
+        "result": "Confirmed: Model 6 (R = 0.96) vs. Model 4 (R = 0.64); RF superior to LR across phases"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81416-x": {
+    "category": "Algorithms",
+    "task": "AI-based data lakehouse optimization for cloud\u2013edge analytics",
+    "key_results": "22.2\u201354.7% reduction in query latency; 19.2\u201331.7% reduction in operational cost; 60\u201363% reduction in data transfer volume vs. cloud-only execution; 270 queries/second maximum throughput",
+    "comments": "Deep Q-Network-based execution planning effectively balances latency and cost across hybrid cloud\u2013edge infrastructure.",
+    "model_io": [
+      {
+        "model": "LakehouseFusionAI (DQN-based)",
+        "inputs": [
+          "Workload characteristics",
+          "Resource availability",
+          "Network conditions",
+          "Data locality",
+          "SLA requirements"
+        ],
+        "outputs": [
+          "Execution strategy selection",
+          "Query latency",
+          "Operational cost",
+          "Data transfer volume"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AI-driven execution planning outperforms static hybrid strategies",
+        "result": "Confirmed: 22.2\u201354.7% latency reduction and 19.2\u201331.7% cost reduction achieved"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82265-4": {
+    "category": "ML Theory",
+    "task": "Federated temporal attention graph neural network for smart-grid load forecasting",
+    "key_results": "FedProx-TAGNN: MAE 2.31 kW, RMSE 3.18 kW, MAPE 3.82%, R\u00b2 0.972; GNNExplainer and Integrated Gradients identify influential structures and features; federated learning preserves privacy without raw data transfer",
+    "comments": "Explainability integrated via two interpretation methods; heterogeneous client distribution handled by FedProx; temporal attention captures 24-observation windows.",
+    "model_io": [
+      {
+        "model": "FedProx-TAGNN (dynamic GCN + temporal attention + GNNExplainer + Integrated Gradients)",
+        "inputs": [
+          "Smart-grid real-time monitoring dataset (50k+ observations, 15-min intervals)"
+        ],
+        "outputs": [
+          "Load forecast",
+          "Feature importance",
+          "Graph structure importance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dynamic graph + temporal attention + federated optimization improves forecasting under heterogeneous data",
+        "result": "Confirmed: R\u00b2 0.972 achieved; explainability validated"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82837-4": {
+    "category": "Algorithms",
+    "task": "Few-shot learning for secure and energy-efficient routing in cyber-physical sensor networks",
+    "key_results": "FSecure-WSN: 44.4% average energy consumption reduction vs. EESM (1.0 J vs. 1.8 J); improved packet delivery ratio, network lifetime, end-to-end delay, malicious-node detection accuracy",
+    "comments": "Meta-learning enables rapid adaptation to new WSN conditions; numerical results summary provided but original run-level provenance missing.",
+    "model_io": [
+      {
+        "model": "FSecure-WSN (few-shot learning + meta-learning + trust-aware routing)",
+        "inputs": [
+          "CPS-enabled WSN topology",
+          "Energy constraints",
+          "Threat models"
+        ],
+        "outputs": [
+          "Routing path",
+          "Energy consumption",
+          "Packet delivery ratio",
+          "Malicious-node detection"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Few-shot adaptation improves energy and security efficiency vs. conventional routing",
+        "result": "Supported: 44.4% energy reduction achieved; source-level validation records missing"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82979-5": {
+    "category": "ML Theory",
+    "task": "Parameterized quantum circuit for Bayes correlated equilibrium in Bayesian games",
+    "key_results": "PQC (O(nL) parameters, 48 angles at n=8, L=2) achieves higher mean welfare than smaller AR MLP at n=2,8; all 40 classical AR MLP runs satisfy \u03b5_max \u2264 10\u207b\u00b3; PQC satisfies in 4\u20135 of 5 runs; PQC welfare below LP optimum with widening gap as n increases",
+    "comments": "Compact PQC representation demonstrates viability; classical simulation limits restrict comparison to n\u22648 within budget; quantum advantage unestablished.",
+    "model_io": [
+      {
+        "model": "Parameterized quantum circuit (PQC) vs. classical autoregressive MLP",
+        "inputs": [
+          "Bayesian game type-action space",
+          "Binary-action binary-type benchmark"
+        ],
+        "outputs": [
+          "Joint action distributions",
+          "Social welfare",
+          "BCE violation penalty"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "PQC provides compact representation of BCE with welfare comparable to classical methods",
+        "result": "Partially confirmed: higher welfare at n=2,8 but classical advantage at n=4; gap to optimum widens with n"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83101-5": {
+    "category": "Algorithms",
+    "task": "Small object detection in low-light UAV imagery",
+    "key_results": "NightUAV-YOLO-s: 68.2% mAP\u2085\u2080, 42.3% mAP\u2085\u2080:\u2089\u2085 at 7.8 M params, 19.1 GFLOPs; 2.1% and 1.9% improvement vs. YOLOv11s while reducing params by 17.9% and GFLOPs by 7.7%; background false positives reduced 52.8%, duplicates reduced 43.8%",
+    "comments": "TIDE error analysis validates design choices; lightweight deployment suitable for edge platforms.",
+    "model_io": [
+      {
+        "model": "YOLOv11 with SDD, DAGM, LFR, BAR, C3k2-SNC",
+        "inputs": [
+          "DroneVehicle-Night dataset",
+          "COCO dataset"
+        ],
+        "outputs": [
+          "Bounding boxes",
+          "Class predictions",
+          "Confidence scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Structure-Detail Downsampling and Dual-Branch Adaptive Gated Modulation improve low-light detection",
+        "result": "Confirmed: 2.1% mAP\u2085\u2080 improvement with 17.9% parameter reduction"
+      }
+    ]
   }
 }
