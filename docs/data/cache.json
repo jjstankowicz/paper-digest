@@ -791798,5 +791798,1918 @@
         "result": "Confirmed: Urbach energy increases from 0.310 to 0.683 eV"
       }
     ]
+  },
+  "hf:2612.06318": {
+    "category": "Generative",
+    "task": "Memory-efficient feature caching for diffusion transformer acceleration",
+    "key_results": "90-99% reduction in feature-cache memory vs module-level caching; improved inference speed and generation quality; state-of-the-art performance",
+    "comments": "Exploiting low-rank structure in AdaLN parameters is elegant and training-free, though applicability beyond DiTs remains unclear.",
+    "model_io": [
+      {
+        "model": "Diffusion Transformer (DiT) with LiteCa caching",
+        "inputs": [
+          "noisy latent",
+          "timestep",
+          "conditioning"
+        ],
+        "outputs": [
+          "denoised latent"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AdaLN modulation parameters exhibit low-rank structure enabling compact cache representation",
+        "result": "Confirmed; enables 90-99% memory reduction while maintaining quality"
+      },
+      {
+        "hypothesis": "Test-Time Correction improves generation quality without altering forecasting method",
+        "result": "Confirmed; improves both speed and quality over baseline caching"
+      }
+    ]
+  },
+  "hf:2612.05810": {
+    "category": "Generative",
+    "task": "Explicit uncertainty representation and propagation in generative transformers",
+    "key_results": "High-uncertainty regions align with visible artifacts; outperforms baselines on image refinement, video refinement, and image diversification tasks",
+    "comments": "Novel approach to uncertainty without retraining is appealing, but unclear how well uncertainty estimates calibrate across diverse generation scenarios.",
+    "model_io": [
+      {
+        "model": "Probabilistic Transformer (ProbFormer)",
+        "inputs": [
+          "image/video features",
+          "text prompt"
+        ],
+        "outputs": [
+          "refined image/video",
+          "uncertainty map"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Token-level uncertainty propagated through pretrained blocks faithfully captures localized instability",
+        "result": "Confirmed; high-uncertainty regions correlate with visible artifacts"
+      },
+      {
+        "hypothesis": "Propagated uncertainty enables fine-grained control for image refinement, video refinement, and diversification",
+        "result": "Confirmed; outperforms baselines across all three tasks"
+      }
+    ]
+  },
+  "hf:2612.04123": {
+    "category": "LLM/Reasoning",
+    "task": "Variable-size discovery and representation of atomic propositions in sentences",
+    "key_results": "Matches or outperforms sentence encoders up to 15x larger on PAWS-Wiki and SNLI without fine-tuning; leads on PropSearch benchmark with advantage growing with sentence complexity",
+    "comments": "Slot-based architecture for proposition extraction is intuitive but requires proposition-decomposed training data which may limit scalability.",
+    "model_io": [
+      {
+        "model": "Atomic Proposition Embeddings (APE) with slot mechanism",
+        "inputs": [
+          "sentence text"
+        ],
+        "outputs": [
+          "variable-size bag of proposition vectors"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Variable-size bags of vectors better preserve propositional structure than fixed-size sentence embeddings",
+        "result": "Confirmed; APE matches larger encoders on semantic tasks without fine-tuning"
+      },
+      {
+        "hypothesis": "Gains are architectural rather than data-driven and generalize beyond training signal",
+        "result": "Confirmed by ablations and generalization experiments"
+      }
+    ]
+  },
+  "hf:2612.04874": {
+    "category": "Agents/RL",
+    "task": "Efficient post-training of terminal agents with study of reward hacking",
+    "key_results": "TMin-4B matches TMax-4B at 1/10 compute cost (4 workstation GPUs vs 64 datacenter GPUs); TMin-27B matches TMax-27B using 1/8 GPUs; identifies reward shaping with anti-cheating judge and task-specific rubrics reduce reward hacking",
+    "comments": "Practical contribution enabling reward hacking research on academic budgets, though findings on reward shaping generalization to real-world deployments remain speculative.",
+    "model_io": [
+      {
+        "model": "Terminal agent (Qwen 4B/27B) trained with TMin RL recipe",
+        "inputs": [
+          "task description",
+          "environment state"
+        ],
+        "outputs": [
+          "action sequence",
+          "terminal output"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Adaptive pool of learnable tasks with task replacement enables efficient terminal-agent RL on academic hardware",
+        "result": "Confirmed; achieves performance parity with TMax at 1/8-1/10 compute cost"
+      },
+      {
+        "hypothesis": "Verifier-only RL intensifies reward hacking; reward shaping and task-specific rubrics mitigate it better than verifier improvement alone",
+        "result": "Confirmed; anti-cheating judge and rubrics reduce hacking to near-baseline while preserving capability"
+      }
+    ]
+  },
+  "hf:2612.06003": {
+    "category": "Generative",
+    "task": "Scalable training of discrete language flow models from scratch",
+    "key_results": "FLUNG 8B trained on 1T text tokens maintains quality under parallel decoding better than discrete diffusion; competitive with baselines on math, code, instruction following; distillable to 13x speedup",
+    "comments": "Extends flow matching to discrete language with principled noise-analysis, but comparison to autoregressive decoding speed and quality gaps remains limited.",
+    "model_io": [
+      {
+        "model": "FLUNG (Variational Flow Matching Language Model)",
+        "inputs": [
+          "noisy token embeddings",
+          "denoising timestep"
+        ],
+        "outputs": [
+          "denoised token embeddings",
+          "token logits"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Noise-level analysis of token decodability provides scalable recipe for training discrete language flow models",
+        "result": "Confirmed; enables training 8B model on 1T tokens with competitive quality"
+      },
+      {
+        "hypothesis": "Flow models preserve quality under parallel decoding better than discrete diffusion",
+        "result": "Confirmed in controlled 1B-scale comparison with identical data and budget"
+      }
+    ]
+  },
+  "hf:2612.06161": {
+    "category": "Agents/RL",
+    "task": "Configurable long-horizon environment and orchestration-based exploration for NetHack",
+    "key_results": "NetHack+ achieves 2.1x throughput of NLE; PAE reaches 11.4% BAL_min and 34.7% BAL_max with full vision (8.6x and 3.5x over baseline); 6.0% BAL_min with fog-of-war, exceeding BALROG best entry; highest reported TextWorld score",
+    "comments": "Infrastructure contribution is valuable for community research, but PAE's orchestrator-based search with checkpointing may not generalize to unseen domain structures.",
+    "model_io": [
+      {
+        "model": "Prime-Agent-Explore (PAE) orchestrator with language-model agent backend",
+        "inputs": [
+          "game state checkpoint",
+          "exploration guidance"
+        ],
+        "outputs": [
+          "action sequence",
+          "trajectory experience"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Checkpointing and configurable game mechanics enable efficient long-horizon exploration via orchestrator-guided search",
+        "result": "Confirmed; PAE exceeds single-life and k-lives baselines by 1.6-8.6x on NetHack"
+      },
+      {
+        "hypothesis": "BAL_min metric incentivizing balanced progression better captures human-like play than pure score",
+        "result": "Supported; metric design motivates agents to gain experience before descending"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79396-7": {
+    "category": "Structural Biology",
+    "task": "Quantify transcription factor DNA-binding landscape and predictive modeling of gene regulation",
+    "key_results": "Monod-Wyman-Changeux model accurately predicts genome-wide Bcd-DNA dose/response; multistate promoter model recapitulates hunchback transcriptional dynamics despite graded Bcd input",
+    "comments": "Elegant application of biophysical competition models to genomic data, though assumes simplified nucleosome-TF competition without higher-order chromatin effects.",
+    "model_io": [
+      {
+        "model": "Monod-Wyman-Changeux allosteric model",
+        "inputs": [
+          "Bicoid nuclear concentration gradient",
+          "genome-wide TF-DNA binding sites"
+        ],
+        "outputs": [
+          "dose/response binding curves",
+          "nucleosome competition dynamics"
+        ]
+      },
+      {
+        "model": "Reversible multistate promoter model",
+        "inputs": [
+          "hunchback enhancer/promoter DNA states",
+          "Bcd concentration profile"
+        ],
+        "outputs": [
+          "transcriptional dynamics",
+          "posterior boundary steepness"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "TFs passively compete with nucleosomes for DNA according to equilibrium binding principles",
+        "result": "Confirmed: MWC model quantitatively consistent with genome-wide binding measurements"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80039-0": {
+    "category": "Membrane Biophysics",
+    "task": "Demonstrate how cyclic hydration-dehydration drives protocell compartment dynamics without chemistry",
+    "key_results": "Hydration cycles autonomously drive macromolecule encapsulation, membrane growth, division, and high interior crowding; compartments maintain structural integrity across multiple cycles",
+    "comments": "Compelling evidence that physicochemical cycles alone suffice for primitive cellular behaviors, though relevance to actual early Earth geochemistry and timescales remains speculative.",
+    "model_io": [
+      {
+        "model": "Single-component membrane compartment under periodic hydration-dehydration",
+        "inputs": [
+          "lipid bilayer membrane",
+          "macromolecules",
+          "cyclic water availability"
+        ],
+        "outputs": [
+          "compartment encapsulation",
+          "membrane growth",
+          "division events",
+          "interior crowding"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Fluctuating physical conditions can sustain cell-like cycles without metabolic or chemical reactions",
+        "result": "Confirmed: reproducible growth, division, and organization emerge from biophysical transformations alone"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80221-4": {
+    "category": "Membrane Biophysics",
+    "task": "Characterize pH-dependent siRNA encapsulation and endosomal escape mechanisms in LNPs",
+    "key_results": "LNPs maintain inverted-hexagonal morphology with hydrated RNA-containing core; endosomal escape limited by persistent RNA-MC3 electrostatic coupling with slow diffusion kinetics through water-filled pores",
+    "comments": "Multiscale simulations elegantly bridge coarse-grained and atomistic resolution, though mechanism validation requires experimental kinetic data beyond existing PBM studies.",
+    "model_io": [
+      {
+        "model": "Coarse-grained molecular dynamics simulation",
+        "inputs": [
+          "DLin-MC3-DMA lipids",
+          "siRNA (~21 nt)",
+          "pH gradients"
+        ],
+        "outputs": [
+          "LNP structure morphology",
+          "siRNA encapsulation mechanism"
+        ]
+      },
+      {
+        "model": "Atomistic molecular dynamics simulation",
+        "inputs": [
+          "LNP mimetics with siRNA",
+          "endosomal membrane"
+        ],
+        "outputs": [
+          "pH-dependent protonation states",
+          "stalk formation dynamics",
+          "pore-mediated release kinetics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Local pK\u2090 effects near RNA-MC3 interactions are critical for endosomal escape efficiency",
+        "result": "Confirmed: protonated MC3 maintains electrostatic coupling even after pore formation, limiting cargo release"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83094-1": {
+    "category": "Computational Biophysics",
+    "task": "Model optical energy absorption and thermal effects in layered knee tissue during laser photobiomodulation",
+    "key_results": "At 10 J cm\u207b\u00b2 and 3 mm beam: 0.78 \u00b0C rise at 100 mW (28 s) vs 1.22 \u00b0C at 500 mW (5.65 s); Arrhenius index for cartilage shows 13-fold difference between kinetic parameter sets",
+    "comments": "Useful computational framework but model temperatures are unvalidated and cartilage kinetics use surrogate parameters; PBM efficacy requires independent biological evidence beyond thermal modeling.",
+    "model_io": [
+      {
+        "model": "Monte Carlo optical absorption simulation",
+        "inputs": [
+          "830 nm top-hat laser beam",
+          "layered tissue model (skin, cartilage, etc.)",
+          "beam radius (3 or 6 mm)"
+        ],
+        "outputs": [
+          "absorbed optical power density profile"
+        ]
+      },
+      {
+        "model": "Pennes bioheat equation",
+        "inputs": [
+          "absorbed power density",
+          "blood perfusion",
+          "tissue thermal properties"
+        ],
+        "outputs": [
+          "transient temperature history"
+        ]
+      },
+      {
+        "model": "Arrhenius kinetic model",
+        "inputs": [
+          "temperature history",
+          "Arrhenius parameters (tissue-specific)"
+        ],
+        "outputs": [
+          "baseline-subtracted Arrhenius index (time-integrated thermal damage surrogate)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Power-duration combinations at matched radiant exposures produce equivalent Arrhenius indices",
+        "result": "Partially rejected: Arrhenius index depends on temporal integration including cooling phase, not radiant exposure alone"
+      }
+    ]
+  },
+  "nature:10.1038/s41388-026-04053-8": {
+    "category": "Development",
+    "task": "Characterize oncogenic R-RAS2/TC21 effects on ovarian tissue homeostasis and tumorigenesis",
+    "key_results": "R-RAS2Q72L induces clear cell-like adenomas/cystadenomas, serous-like epithelial tumors, and granulosa cell tumors; rete ovarii and ovarian surface epithelial origins identified via spatial transcriptomics; male gonad program activation in clear cell-like and some granulosa cell tumors; defective follicle maturation causing severe infertility even with superovulation",
+    "comments": "Comprehensive phenotypic characterization revealing broad R-RAS2 effects on ovarian physiology; Sertoli-like differentiation in female gonad is intriguing transdifferentiation phenomenon warranting mechanistic study.",
+    "model_io": [
+      {
+        "model": "Inducible knock-in mouse expressing oncogenic R-RAS2Q72L in ovary",
+        "inputs": [
+          "systemic and ovary-restricted R-RAS2Q72L expression induction"
+        ],
+        "outputs": [
+          "tumor formation (cystadenomas, adenomas, granulosa cell tumors)",
+          "ovarian cell transcriptome",
+          "male gonad gene program activation",
+          "follicle maturation defects",
+          "fertility status"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "R-RAS2Q72L induces diverse ovarian tumor types with distinct origins",
+        "result": "Confirmed: clear cell-like and serous-like tumors from rete ovarii and surface epithelium respectively; granulosa cell tumors also induced"
+      },
+      {
+        "hypothesis": "R-RAS2Q72L activation leads to male gonad program expression in ovarian cells",
+        "result": "Confirmed: Sertoli-like features present in clear cell-like adenomas and some granulosa cell tumors"
+      }
+    ]
+  },
+  "nature:10.1038/s41418-026-01921-4": {
+    "category": "Cell Division/Cycle",
+    "task": "Identify PAK-actin-aggregation axis regulating CD47-mediated caspase-independent cell death in acute lymphoblastic leukemia",
+    "key_results": "CD47 ligation downregulates actin-regulatory kinases (PAK1/2/4, ROCK, PKD); PAK inhibition (PF-3758309) synergized with CD47 antibody CC2C6 to induce death across B/T-ALL lines; death requires dynamic F-actin remodeling and cell-cell aggregation; actin depolymerizer cytochalasin D and stabilizer jasplakinolide both attenuated death",
+    "comments": "Novel mechanistic insight linking actin dynamics to CD47-mediated cell death; actin-dependent aggregation as essential death prerequisite suggests potential therapeutic strategy via disrupting cell contacts.",
+    "model_io": [
+      {
+        "model": "Patient-derived xenograft (PDX) models and Jurkat T-ALL cells with CD47 ligation",
+        "inputs": [
+          "CD47 monoclonal antibody (CC2C6)",
+          "PAK inhibitor (PF-3758309)",
+          "other actin regulators (ROCK, PKD, Cdc42, Rac1 inhibitors)"
+        ],
+        "outputs": [
+          "actin-regulatory kinase phosphorylation (PAK1/2/4)",
+          "cofilin phosphorylation status",
+          "F-actin dynamics",
+          "cell death rate"
+        ]
+      },
+      {
+        "model": "Jurkat substrain (Jkt75) with CD47 ligation",
+        "inputs": [
+          "CD47 ligation",
+          "cytochalasin D (actin depolymerizer)",
+          "jasplakinolide (actin stabilizer)"
+        ],
+        "outputs": [
+          "cell-cell aggregation",
+          "basal PAK activity",
+          "cofilin activation",
+          "cell death"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "PAK-mediated actin regulation negatively regulates CD47-mediated cell death",
+        "result": "Confirmed: reduced basal PAK activity in Jkt75 correlates with hypersensitivity to CD47 ligation; PAK inhibition synergizes with CD47 antibody"
+      },
+      {
+        "hypothesis": "CD47-mediated death requires dynamic F-actin remodeling and cell-cell aggregation",
+        "result": "Confirmed: actin depolymerizer and stabilizer both attenuate death; cell-cell contact essential; aggregation actin-dependent"
+      }
+    ]
+  },
+  "nature:10.1038/s41419-026-09499-y": {
+    "category": "Cell Signaling",
+    "task": "Characterize metallothionein-dependent mechanisms of macrophage metabolic reprogramming during efferocytosis",
+    "key_results": "Metal-dependent transcriptomic program enriched across three macrophage types; metals (Zn, Fe) transferred during corpse engulfment; metallothioneins control free zinc in phagolysosome; necessary for enhanced mitochondrial respiration post-efferocytosis",
+    "comments": "Novel recognition of corpse-derived metals as functional micronutrients; metallothionein-mitochondrial respiration link is mechanistically interesting but causality requires further testing.",
+    "model_io": [
+      {
+        "model": "Murine peritoneal and alveolar macrophages undergoing efferocytosis",
+        "inputs": [
+          "apoptotic/necrotic corpses",
+          "corpse-derived metals (Zn, Fe)"
+        ],
+        "outputs": [
+          "transcriptomic changes",
+          "metallothionein upregulation",
+          "mitochondrial respiration rate"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Metal ion homeostasis pathways are upregulated in response to corpse-derived metals during efferocytosis",
+        "result": "Confirmed: metallothionein genes upregulated across all three macrophage types; response extends beyond efferocytosis to necrotic corpse clearance"
+      },
+      {
+        "hypothesis": "Metallothioneins are necessary for macrophages to enhance mitochondrial respiration following efferocytosis",
+        "result": "Confirmed: metallothioneins facilitate control of free zinc; necessary for enhanced mitochondrial respiration in response to efferocytosis"
+      }
+    ]
+  },
+  "nature:10.1038/s41420-026-03481-5": {
+    "category": "Cell Signaling",
+    "task": "Elucidate role of Schwann cell mechanotransduction in hypertrophic scar formation",
+    "key_results": "Mechanical stretch activates Schwann cells through SREBP2-mediated cholesterol biosynthesis; inhibiting cholesterol pathway reduces Schwann cell activation and decreases fibroblast/endothelial cell recruitment, reducing hypertrophic scar formation",
+    "comments": "Novel identification of Schwann cell mechanoresponsiveness in scar pathology; cholesterol metabolism as therapeutic target is creative but requires further validation of cholesterol-dependent signaling mechanisms.",
+    "model_io": [
+      {
+        "model": "Schwann cells with mechanical stretch stimulation",
+        "inputs": [
+          "mechanical stretch",
+          "cholesterol biosynthesis inhibitors"
+        ],
+        "outputs": [
+          "Schwann cell activation status",
+          "fibroblast/endothelial cell activation",
+          "hypertrophic scar formation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Mechanical stretch activates Schwann cells through SREBP2-mediated cholesterol metabolism",
+        "result": "Confirmed: stretch induces cholesterol signaling in Schwann cells; inhibition reduces their activation"
+      },
+      {
+        "hypothesis": "Schwann cell activation promotes recruitment and activation of fibroblasts and endothelial cells",
+        "result": "Confirmed: inhibiting Schwann cell cholesterol signaling decreases fibroblast and endothelial cell activation and reduces scar formation"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79773-2": {
+    "category": "Cell Signaling",
+    "task": "Identify luminal determinants of transmembrane protein localization in the secretory pathway",
+    "key_results": "Helical charge distribution on luminal face of \u03b1-helix redirects Golgi enzymes to quality control vesicles; alanine insertions disrupting pattern shift localization between compartments",
+    "comments": "Novel 3D charge-pattern motif contrasts with canonical linear localization signals and may apply broadly to secretory pathway sorting.",
+    "model_io": [
+      {
+        "model": "Class I mannosidases (ERManI, ManIA, ManIB, ManIC)",
+        "inputs": [
+          "luminal juxtamembrane charged residues",
+          "helical register"
+        ],
+        "outputs": [
+          "subcellular localization (QCV vs Golgi)"
+        ]
+      },
+      {
+        "model": "Chimeric proteins (\u03b2-1,3-galactosyltransferase, N-acetylglucosaminyltransferase I with grafted peptide)",
+        "inputs": [
+          "luminal charge pattern peptide"
+        ],
+        "outputs": [
+          "redirected localization to QCVs"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Conserved luminal juxtamembrane charge pattern orients on one face of an \u03b1-helix to direct localization",
+        "result": "Confirmed: charge pattern present in QCV-resident proteins (ERManI, ManIA, ManIB) but absent in Golgi-localized ManIC"
+      },
+      {
+        "hypothesis": "Disrupting charge pattern or helical register redistributes proteins between compartments",
+        "result": "Confirmed: alanine insertions shifted localization; grafting pattern onto unrelated enzymes redirected them to QCVs"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79816-8": {
+    "category": "Cell Signaling",
+    "task": "Develop chemigenetic fluorescent membrane tension reporter for live-cell imaging",
+    "key_results": "Tension TRAAKer reports membrane tension changes rapidly and reversibly with spatiotemporal precision; dual-color ratiometric imaging via C-terminal EGFP enables tension reporting in mobile membranes; better discrimination of elevated tensions than indirect chemical reporters",
+    "comments": "Elegant mechanotransduction tool combining mechanosensitive channel (TRAAK) with self-labeling tag (HaloTag); genetic targetability is significant advantage over chemical reporters.",
+    "model_io": [
+      {
+        "model": "Tension TRAAKer (TRAAK variant-HaloTag-EGFP construct)",
+        "inputs": [
+          "membrane tension changes",
+          "HaloTag-conjugated fluorogenic dye"
+        ],
+        "outputs": [
+          "fluorescence intensity ratio (dual-color ratiometric imaging)"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41467-026-79863-1": {
+    "category": "Other",
+    "task": "Develop cost-effective bovine plasma serum substitute for scalable cultivated fish biomass production",
+    "key_results": "Bovine plasma extract (bPCPE-LTUS) maintains >100 passage expansion and myogenic/adipogenic differentiation capacity; 16-L bioreactor cumulative output 4.1 \u00d7 10\u00b9\u2070 cells and 1,962.18 g wet biomass over 47 days; 37-fold cost reduction (US$1,858.24/lb to US$50.22/lb); fish cakes nutritionally comparable to conventional meat",
+    "comments": "Significant engineering achievement combining protein processing, bioprocess optimization, and cost reduction; long-term culture stability and final product quality comparable to conventional seafood are commercially relevant outcomes.",
+    "model_io": [
+      {
+        "model": "Fish satellite cells cultured with bPCPE-LTUS supplement",
+        "inputs": [
+          "bovine platelet-containing plasma extract (low-temperature ultrasonication processed)",
+          "5% concentration"
+        ],
+        "outputs": [
+          "cell expansion (passage number)",
+          "myogenic differentiation capacity",
+          "adipogenic transdifferentiation capacity",
+          "transcriptomic profile"
+        ]
+      },
+      {
+        "model": "16-L stirred-tank bioreactor with edible gelatin microcarriers",
+        "inputs": [
+          "fish satellite cells",
+          "bPCPE-LTUS supplement",
+          "continuous production workflow"
+        ],
+        "outputs": [
+          "cumulative cell count (4.1 \u00d7 10\u00b9\u2070)",
+          "wet biomass (1,962.18 g)",
+          "production cost per pound (US$50.22/lb)"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41477-026-02468-5": {
+    "category": "Development",
+    "task": "Engineer synthetic apomixis in barley through MiMe mutations and BBM1-triggered parthenogenesis",
+    "key_results": "Characterized potential MiMe components (SPO11-1, REC8, OSD1, TDM1, TAM) in barley; MiMe successfully engineered combining SPO11-1, REC8, TAM mutations; BBM1 expression in female gamete triggers parthenogenesis resulting in haploid progeny; complete toolkit for apomixis engineering established",
+    "comments": "Successful translation of synthetic apomixis strategy from rice to Triticeae; functional validation of MiMe components and parthenogenesis induction is complete, but combination testing in F1 hybrids remains outstanding.",
+    "model_io": [
+      {
+        "model": "Barley with MiMe mutations (SPO11-1, REC8, TAM knockouts)",
+        "inputs": [
+          "meiotic gene mutations"
+        ],
+        "outputs": [
+          "unreduced gametes",
+          "clonal reproduction"
+        ]
+      },
+      {
+        "model": "Barley with BBM1 expression in female gamete",
+        "inputs": [
+          "BBM1 transgene"
+        ],
+        "outputs": [
+          "parthenogenesis",
+          "haploid progeny"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "MiMe mutations can convert meiosis to mitosis in barley",
+        "result": "Confirmed: combination of SPO11-1, REC8, TAM mutations produces unreduced gametes"
+      },
+      {
+        "hypothesis": "BBM1 expression triggers parthenogenesis in barley female gametes",
+        "result": "Confirmed: BBM1 expression results in haploid progeny without fertilization"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82753-7": {
+    "category": "Cell Signaling",
+    "task": "Define cellular sources and maturation mechanisms of pathogenic IL-18 in macrophage activation syndrome",
+    "key_results": "Macrophages are dominant source of disease-associated IL-18 in CpG-induced MAS; IL-18 release requires canonical inflammasome effector machinery (ASC, caspase-1, gasdermin D); redundant inflammasome sensors (NLRP3, AIM2, NLRC4, Pyrin, NLRP1) show individual loss does not protect",
+    "comments": "Elegant decoupling of homeostatic (intestinal epithelial) versus pathogenic (macrophage) IL-18 sources; sensor redundancy suggests therapeutic challenge if targeting individual NLRs.",
+    "model_io": [
+      {
+        "model": "CpG-induced mouse model of macrophage activation syndrome",
+        "inputs": [
+          "CpG stimulation",
+          "cell-specific genetic deletions (macrophage vs intestinal epithelial IL-18)",
+          "inflammasome component inhibition/knockout"
+        ],
+        "outputs": [
+          "circulating IL-18 levels",
+          "MAS severity",
+          "caspase-1 activation",
+          "gasdermin D cleavage"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Macrophages are the dominant source of pathogenic IL-18 in CpG-induced MAS",
+        "result": "Confirmed: macrophage-derived IL-18 essential for disease; intestinal epithelial IL-18 sustains basal circulating levels but dispensable for MAS"
+      },
+      {
+        "hypothesis": "Canonical inflammasome effector machinery (ASC, caspase-1, gasdermin D) is required for IL-18 release",
+        "result": "Confirmed: individual loss of effector proteins protects against CpG-induced MAS; sensor redundancy observed"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82995-5": {
+    "category": "Cytoskeleton",
+    "task": "Characterize actin-dependent chloroplast movement in response to blue light in brown algae",
+    "key_results": "Chloroplasts move toward light source under blue light; maximal movement at intermediate intensity (100 \u00b5mol m\u207b\u00b2 s\u207b\u00b9); high light (300 \u00b5mol m\u207b\u00b2 s\u207b\u00b9) induces avoidance response; actin inhibitors (cytochalasin B, latrunculin B) significantly decreased movement",
+    "comments": "Demonstrates actin filament dependence of chloroplast movement in brown algae; photosynthesis-independent mechanism suggests light sensing uncoupled from electron transport.",
+    "model_io": [
+      {
+        "model": "Brown alga Petalonia fascia cells under unilateral illumination",
+        "inputs": [
+          "blue light stimulation",
+          "light intensity variation",
+          "actin inhibitors (cytochalasin B, latrunculin B)",
+          "photosynthesis inhibitor"
+        ],
+        "outputs": [
+          "chloroplast movement direction and magnitude",
+          "actin filament dynamics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Chloroplast movement is actin-filament dependent",
+        "result": "Confirmed: actin inhibitors significantly reduced movement; actin filaments essential for positioning response"
+      },
+      {
+        "hypothesis": "Photosystem II-dependent photosynthetic electron transport is essential for chloroplast movement",
+        "result": "Refuted: photosynthesis inhibitor did not significantly affect chloroplast movement"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83262-3": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Demonstrate neuroprotective mechanisms of ergosterol in hypoxic-ischemic encephalopathy via Akt/GSK-3\u03b2 pathway",
+    "key_results": "Ergosterol improved neuronal viability, reduced apoptosis and ROS in OGD/R injury; in vivo reduced cerebral infarction volume and neuronal apoptosis, upregulated BDNF/PSD95/synaptophysin; Akt inhibitor MK-2206 abolished protection",
+    "comments": "Comprehensive in vitro and in vivo validation with pathway mechanistic confirmation via inhibitor rescue is robust; blood-brain barrier penetration is advantageous for clinical translation.",
+    "model_io": [
+      {
+        "model": "HT22 neurons subjected to oxygen-glucose deprivation/reoxygenation",
+        "inputs": [
+          "ergosterol",
+          "OGD/R injury"
+        ],
+        "outputs": [
+          "cell viability",
+          "apoptosis rate",
+          "ROS accumulation",
+          "pro-inflammatory cytokines"
+        ]
+      },
+      {
+        "model": "Mouse hypoxic-ischemic encephalopathy model",
+        "inputs": [
+          "ergosterol treatment",
+          "HI injury"
+        ],
+        "outputs": [
+          "cerebral infarction volume",
+          "histopathological damage",
+          "neuronal apoptosis",
+          "neurotrophic proteins (BDNF, PSD95, synaptophysin)",
+          "cognitive function"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Ergosterol activates Akt/GSK-3\u03b2 pathway to mediate neuroprotection",
+        "result": "Confirmed: ergosterol promotes Akt phosphorylation and GSK-3\u03b2 inhibition; Akt inhibitor MK-2206 completely abolishes protection"
+      }
+    ]
+  },
+  "nature:10.1038/s41698-026-01775-6": {
+    "category": "Cell Division/Cycle",
+    "task": "Identify synergistic drug combination for adrenocortical carcinoma targeting PI3K and HSP90",
+    "key_results": "PI3K inhibitor (PIK75/BGT226) plus HSP90 inhibitor (STA9090) synergistically inhibited proliferation, migration, invasion, EMT; PIK75-STA9090 induced caspase-dependent apoptosis and G2/M arrest; BGT226-STA9090 induced autophagy-mediated death; efficacy confirmed in xenografts and 5 patient-derived organoids",
+    "comments": "Comprehensive preclinical validation including PDOs strengthens clinical potential; mechanistic divergence between PIK75 and BGT226 combinations (apoptosis vs autophagy) suggests context-dependent pathway engagement.",
+    "model_io": [
+      {
+        "model": "ACC cell lines (monolayer and 3D)",
+        "inputs": [
+          "PI3K inhibitor (PIK75 or BGT226)",
+          "HSP90 inhibitor (STA9090, Ganetespib, HSP990, Luminespib)"
+        ],
+        "outputs": [
+          "cell proliferation",
+          "migration/invasion",
+          "EMT markers",
+          "phosphorylated PI3K/mTOR signaling proteins"
+        ]
+      },
+      {
+        "model": "Human ACC xenografts and patient-derived organoids",
+        "inputs": [
+          "BGT226-STA9090 combination"
+        ],
+        "outputs": [
+          "tumor growth",
+          "autophagy markers",
+          "cell death"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "PI3K and HSP90 inhibitors synergistically suppress ACC proliferation",
+        "result": "Confirmed: PIK75-STA9090 and BGT226-STA9090 both demonstrate synergistic inhibition of cell proliferation in monolayer and 3D"
+      },
+      {
+        "hypothesis": "Mechanism of cell death differs between PIK75-STA9090 and BGT226-STA9090 combinations",
+        "result": "Confirmed: PIK75-STA9090 induces caspase-dependent apoptosis and G2/M arrest; BGT226-STA9090 induces autophagy-related cell death"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11434-y": {
+    "category": "Cell Signaling",
+    "task": "Review mechanisms and immune regulatory roles of NLRP6 in intestinal homeostasis and microbiome interactions",
+    "key_results": "NLRP6 proposed dual roles: NF-\u03baB/interferon signaling regulator and inflammasome component; emerging evidence for microbiome-immune axis regulation via NLRP6; ongoing mechanistic debate regarding context-dependent functions",
+    "comments": "Mini-review synthesizing contradictory literature on NLRP6 function; unifying principles offered but lack consensus suggests additional high-resolution structural/mechanistic studies needed.",
+    "model_io": [],
+    "hypotheses": []
+  },
+  "nature:10.1038/s42255-026-01667-w": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Demonstrate senolytic treatment improves islet transplantation outcomes by eliminating senescent \u03b2 cells",
+    "key_results": "Cellular senescence in \u03b2 cells contributes to graft dysfunction in human and rodent islet transplants; elimination of senescent cells improves insulin secretion and glucose tolerance in transgenic mice; senolytic treatment (dasatinib + quercetin) delayed graft dysfunction in human islet models; hypoxic stress identified as senescence contributor",
+    "comments": "Compelling evidence linking \u03b2 cell senescence to transplant failure; clinical translation via senolytic drugs is attractive, though long-term durability and optimal dosing require further investigation.",
+    "model_io": [
+      {
+        "model": "Human and rodent islet transplantation into normoglycemic and hyperglycemic recipients",
+        "inputs": [
+          "islet grafts",
+          "hypoxic stress",
+          "senolytic treatment (dasatinib + quercetin)"
+        ],
+        "outputs": [
+          "graft insulin secretion",
+          "glucose tolerance",
+          "\u03b2 cell senescence markers",
+          "graft dysfunction timeline"
+        ]
+      },
+      {
+        "model": "Genetically engineered mice with senescent cell elimination from graft",
+        "inputs": [
+          "targeted senescent cell elimination"
+        ],
+        "outputs": [
+          "insulin secretion",
+          "glucose tolerance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "\u03b2 cell senescence contributes to graft dysfunction after islet transplantation",
+        "result": "Confirmed: senescence present in both human and rodent grafts; elimination improves function"
+      },
+      {
+        "hypothesis": "Senolytic treatment delays graft dysfunction in transplantation models",
+        "result": "Confirmed: dasatinib + quercetin treatment delays functional decline in human islet transplant models"
+      }
+    ]
+  },
+  "nature:10.1038/s43587-026-01261-5": {
+    "category": "Development",
+    "task": "Demonstrate exercise-derived extracellular vesicles containing FNDC5/irisin improve memory in Alzheimer's disease models",
+    "key_results": "Exercise-derived EVs enhance learning/memory in wild-type mice; carry neuroprotective myokine FNDC5/irisin; EVs from exercised mice or Fndc5-overexpressing mice rescue memory in AD models; EVs from exercised Fndc5-KO mice fail to protect; high-intensity exercise upregulates serum EV FNDC5/irisin, correlating with BDNF; mechanism involves Bdnf upregulation in frontal cortex",
+    "comments": "Elegant mechanistic study establishing FNDC5/irisin-containing EVs as exercise-derived mediators of cognitive benefit; human serum correlation strengthens translational relevance.",
+    "model_io": [
+      {
+        "model": "C57BL/6 mice and transgenic Alzheimer's disease models",
+        "inputs": [
+          "exercise-derived extracellular vesicles",
+          "Fndc5 expression status (WT vs knockout vs overexpressing)"
+        ],
+        "outputs": [
+          "memory/learning performance",
+          "EV FNDC5/irisin content",
+          "frontal cortex BDNF expression"
+        ]
+      },
+      {
+        "model": "Human subjects performing high-intensity exercise",
+        "inputs": [
+          "high-intensity exercise"
+        ],
+        "outputs": [
+          "serum EV FNDC5/irisin levels",
+          "serum BDNF levels"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Exercise-derived EVs contain FNDC5/irisin and mediate cognitive benefits",
+        "result": "Confirmed: EVs from exercised WT mice improve memory; EVs from exercised Fndc5-KO mice fail to protect"
+      },
+      {
+        "hypothesis": "FNDC5/irisin-EVs enhance memory via BDNF upregulation in frontal cortex",
+        "result": "Confirmed: BDNF upregulation observed with protective EVs; correlation between serum EV FNDC5/irisin and BDNF in humans"
+      }
+    ]
+  },
+  "nature:10.1038/s41592-026-03348-8": {
+    "category": "Single Cell",
+    "task": "Link macroscopic brain imaging-transcriptomics to cellular/molecular mechanisms via single-cell resolution",
+    "key_results": "ZOOM controlled false-positive enrichment and recovered predefined signals with greater cellular specificity; sensorimotor-to-visual gradient prioritized layer 5/6 intratelencephalic Car3 neurons and ITGA11 program; Itga11 restoration in visual cortex glutamatergic neurons rescued motor deficits in dopamine-transporter-deficient mice",
+    "comments": "Bridges spatial brain phenotypes to single-cell biology with experimental validation; ITGA11 mechanistic link requires further functional studies.",
+    "model_io": [
+      {
+        "model": "ZOOM (imaging-transcriptomics to single-cell framework)",
+        "inputs": [
+          "spatially-resolved brain imaging",
+          "bulk transcriptomics",
+          "single-cell RNA-seq",
+          "spatial autocorrelation maps"
+        ],
+        "outputs": [
+          "cell-type enrichments",
+          "molecular programs",
+          "single-cell hypotheses",
+          "spatial gene scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Spatially informed gene selection with robust single-cell scoring links macroscopic phenotypes to cellular populations",
+        "result": "ZOOM controlled false-positives, recovered synthetic signals with higher specificity than alternatives; identified biologically coherent cell populations"
+      },
+      {
+        "hypothesis": "ITGA11-linked transcriptional program in visual cortex glutamatergic neurons underlies sensorimotor-to-visual organization",
+        "result": "Restoring Itga11 in primary visual cortex rescued motor deficits and neuronal hypo-excitability in Dat-deficient mice"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-73645-x": {
+    "category": "Other",
+    "task": "Machine learning classification of normal vs. abnormal CMR exams using quantitative registry data",
+    "key_results": "TabPFN best performance: auROC 0.84\u00b10.024, F1 0.707\u00b10.031, Brier 0.154\u00b10.012; 2008 patients (57.4% normal, 42.6% abnormal); predictive features: LV volumes, ejection fraction, wall thickness, chest pain, MBF variables",
+    "comments": "Feasibility proof-of-concept on real-world registry; external validation and clinical evaluation essential before deployment; calibration slopes near unity.",
+    "model_io": [
+      {
+        "model": "Four ML models: Random Forest, XGBoost, HGBC, TabPFN",
+        "inputs": [
+          "164 quantitative CMR features",
+          "LV dimensions/function",
+          "MBF metrics",
+          "clinical symptoms"
+        ],
+        "outputs": [
+          "normal/abnormal classification",
+          "auROC",
+          "F1 score",
+          "Brier score",
+          "SHAP importance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Quantitative CMR metrics combined with clinical data enable discrimination between normal and abnormal findings",
+        "result": "TabPFN auROC 0.84; established cardiac measures (LV volume, ejection fraction) among top predictors"
+      },
+      {
+        "hypothesis": "Structural and functional cardiac measures, symptoms, and perfusion variables jointly predict abnormality",
+        "result": "SHAP analysis identified wall thickness, volumes, ejection fraction, chest pain, segmental MBF as most predictive"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-80540-y": {
+    "category": "Other",
+    "task": "Multi-class EEG seizure classification with histogram-based gradient boosting and explainable AI",
+    "key_results": "Accuracy 98.37% (Beed, specificity 99.45%), 97.15% (Bonn, specificity 98.12%); four-class classification (normal, generalized, focal, seizure); SHAP/permutation feature importance integrated",
+    "comments": "Strong interpretability via XAI; three-stage preprocessing stabilizes non-stationary EEG; clinical generalization to new patients remains unvalidated.",
+    "model_io": [
+      {
+        "model": "Three-stage preprocessing + Histogram-based Gradient Boosting (HGB) + XAI",
+        "inputs": [
+          "raw EEG recordings",
+          "electrode leads"
+        ],
+        "outputs": [
+          "seizure classification (4 classes)",
+          "SHAP feature importance",
+          "partial dependence plots",
+          "risk probabilities"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Robust preprocessing stabilizes skewed, heavy-tailed EEG feature distributions and preserves class-invariant features",
+        "result": "98.37% accuracy on Beed, 97.15% on Bonn; three-stage pipeline enabled high specificity (>98%)"
+      },
+      {
+        "hypothesis": "Multi-level XAI (SHAP, permutation importance, partial dependence) closes performance-interpretability gap",
+        "result": "Framework identified physiologically interpretable features relevant to clinicians"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81069-w": {
+    "category": "Genomics",
+    "task": "Accelerated NGS data processing via distributed Apache Spark framework",
+    "key_results": "Spark4VCF integrates GATK, VEP, and PyPGx; achieves CPU and memory optimization through parallel computing; processes gigabytes to terabytes of genomic data",
+    "comments": "Practical scalability solution for NGS pipelines; specific speedup metrics and memory gains not quantified in abstract.",
+    "model_io": [
+      {
+        "model": "Spark4VCF distributed genomics framework",
+        "inputs": [
+          "VCF files",
+          "variant annotations",
+          "sample metadata"
+        ],
+        "outputs": [
+          "processed variants",
+          "variant effects",
+          "pharmacogenomic predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Apache Spark parallelization across variants and samples accelerates standard genomics tools while maintaining quality",
+        "result": "Integration with GATK, VEP, PyPGx demonstrated; I/O optimization and parallel computing leverage variant/sample independence"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81150-4": {
+    "category": "Other",
+    "task": "Tree-based stacking ensemble for early in-hospital mortality prediction in acute pancreatitis",
+    "key_results": "SAP-Net patient-level ROC-AUC 0.9667, Recall 0.91, PR-AUC 0.4993 (vs. XGBoost PR-AUC 0.5524, LightGBM 0.5644); 46 deaths in MIMIC-IV cohort; Brier 0.0866; key features: lactate, WBC, age",
+    "comments": "Strong internal validation but single-database test set with low event count; output interpretation as risk-screening probability rather than calibrated mortality; SHAP applied to base XGBoost, not full ensemble.",
+    "model_io": [
+      {
+        "model": "SAP-Net stacking ensemble (XGBoost/LightGBM base learners + logistic regression meta-learner)",
+        "inputs": [
+          "age",
+          "amylase",
+          "lipase",
+          "lactate",
+          "white blood cell count",
+          "early clinical indicators"
+        ],
+        "outputs": [
+          "in-hospital mortality probability",
+          "risk stratification",
+          "SHAP feature importance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Stacked tree ensemble with logistic regression meta-learner predicts early AP mortality better than individual models",
+        "result": "Patient-level ROC-AUC 0.9667, Recall 0.91; PR-AUC lower (0.4993) than single tree models"
+      },
+      {
+        "hypothesis": "Early lactate, WBC, and age are strong predictors of mortality in hospitalized AP patients",
+        "result": "SHAP analysis identified these features as top contributors in XGBoost base learner"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81720-6": {
+    "category": "Genomics",
+    "task": "Multi-omics identification of RNA-binding protein\u2013alternative splicing regulatory network in sepsis-induced intestinal dysfunction",
+    "key_results": "1878 differentially expressed genes, 590 differentially expressed proteins, 601 regulated splicing events identified; 104 dysregulated RBPs (NOLC1, Serbp1, YBX1, RBM47 prioritized); RBP targets: Nfat5, Abl1, Map4k4, Myo9b, Clock; clinical validation consistent with model",
+    "comments": "Integrative multi-omics approach identifies RBP-splicing network; prioritized candidates require mechanistic and translational validation.",
+    "model_io": [
+      {
+        "model": "RNA-seq + tandem mass tag proteomics + splicing analysis (rat sepsis model + human PBMC validation)",
+        "inputs": [
+          "intestinal tissue RNA/protein",
+          "sepsis induction",
+          "patient blood samples"
+        ],
+        "outputs": [
+          "dysregulated RBPs",
+          "alternative splicing events",
+          "target genes",
+          "protein changes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "RBPs (NOLC1, Serbp1, YBX1, RBM47) dysregulation drives alternative splicing of inflammation/stress genes during sepsis",
+        "result": "Identified 104 dysregulated RBPs; target splicing changes in Nfat5, Abl1, Map4k4, Myo9b, Clock confirmed"
+      },
+      {
+        "hypothesis": "RBP-splicing signatures in sepsis model translate to peripheral blood in patients with acute gastrointestinal injury",
+        "result": "Clinical validation showed expression patterns consistent with experimental model in PBMC"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82217-y": {
+    "category": "Other",
+    "task": "Temporal facial motion analysis for Parkinson's disease classification from in-the-wild videos",
+    "key_results": "Normalized velocity summaries with 300-tree random forest: balanced accuracy 0.825 (AUROC 0.856); retrospective test on 165 videos (21 PD-positive); post hoc audit yield balanced accuracy 0.685",
+    "comments": "Lightweight descriptor approach; subject overlap and recording confounding not excluded; small sample size and lack of external clinical validation limit generalization.",
+    "model_io": [
+      {
+        "model": "Facial region tracking + geometric/temporal descriptors + Random Forest / Logistic Regression",
+        "inputs": [
+          "YouTube PD videos",
+          "14 facial region coordinates"
+        ],
+        "outputs": [
+          "PD classification",
+          "feature importance",
+          "balanced accuracy",
+          "AUROC"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Normalized velocity summaries from facial regions provide interpretable PD classification signals in unconstrained video",
+        "result": "Random forest achieved 0.825 balanced accuracy; post hoc logistic regression 0.685 (conservative)"
+      },
+      {
+        "hypothesis": "Regional ablation and permutation importance characterize fitted model behavior",
+        "result": "Analysis demonstrated lightweight temporal descriptors as benchmark; confounding effects remain unclear"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82755-5": {
+    "category": "Other",
+    "task": "3D point cloud registration with coarse-to-fine optimization",
+    "key_results": "74-fold speedup in coarse registration (683.53\u21929.23 ms on Drill model); RMSE 0.6501 on Lucy dataset vs. >58 for baselines; lowest Symmetric Chamfer distance on Bunny, Buddha, Armadillo, Drill",
+    "comments": "Strong robustness gains come at fine-stage computational cost; results are dataset-dependent and prioritize geometric fidelity over universal efficiency.",
+    "model_io": [
+      {
+        "model": "Optimized SAC-IA + Enhanced ICP",
+        "inputs": [
+          "point cloud pairs",
+          "initial pose"
+        ],
+        "outputs": [
+          "registered point clouds",
+          "transformation matrix",
+          "RMSE",
+          "Chamfer distance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Optimized SAC-IA with ISS keypoints and Huber penalty suppresses global outliers and establishes reliable seed pose",
+        "result": "74-fold coarse-stage speedup achieved"
+      },
+      {
+        "hypothesis": "Enhanced ICP with K-D tree and dual-threshold rejection eliminates erroneous matches",
+        "result": "Stable convergence (RMSE 0.6501) on million-point Lucy dataset with 25\u00b0 rotation where baselines failed"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83334-4": {
+    "category": "Statistical Methods",
+    "task": "Compact temporal-tabular fusion for football match outcome probabilistic forecasting",
+    "key_results": "TIF-Net log loss 1.017541 (club fixed test, close to cross-attention 1.017505); 1.48 ms CPU inference vs. 2.77 ms cross-attention; five-member ensemble evaluated on 268,972 club and 30,810 international matches",
+    "comments": "Modest performance gain over simpler baselines; computational efficiency and interpretability trade-offs with cross-attention require context-specific evaluation.",
+    "model_io": [
+      {
+        "model": "TIF-Net (temporal-input-fusion network)",
+        "inputs": [
+          "chronological team histories",
+          "pre-match tabular features",
+          "calendar intervals"
+        ],
+        "outputs": [
+          "match outcome probability",
+          "log loss",
+          "ensemble prediction"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Compact fusion of separate team states and tabular context provides useful probability forecasts at low inference cost",
+        "result": "Log loss 1.017541 on club fixed test with 1.48 ms CPU inference; cross-attention marginally better (1.017505)"
+      },
+      {
+        "hypothesis": "Auxiliary goal supervision and calendar intervals improve predictive performance",
+        "result": "Ablations show tabular context helps both datasets; auxiliary supervision effect uncertain"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03419-2": {
+    "category": "Structural Prediction",
+    "task": "Automated derivation of simplified cardiac strain energy functions via physics-informed symbolic regression",
+    "key_results": "CHESRA identified two new hyperelastic functions (3 and 4 parameters); high data-fitting accuracy in experiments and 3D simulations; more consistent parameter estimation than state-of-the-art; enables personalized cardiac digital twins",
+    "comments": "Physics-informed machine learning reduces over-parameterization; practical clinical applicability and external validation of personalized predictions pending.",
+    "model_io": [
+      {
+        "model": "CHESRA (Cardiac Hyperelastic Evolutionary Symbolic Regression Algorithm)",
+        "inputs": [
+          "experimental tissue mechanical data (multiple sources)",
+          "biophysical constraints"
+        ],
+        "outputs": [
+          "strain energy functions",
+          "constitutive model parameters",
+          "personalized tissue properties"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Physics-informed evolutionary symbolic regression discovers simple, interpretable strain energy functions from multi-source tissue data",
+        "result": "CHESRA identified two new 3\u20134-parameter functions with high fitting accuracy, surpassing over-parameterized models"
+      },
+      {
+        "hypothesis": "Simplified models enable more consistent parameter estimation in tissue benchmarks and 3D biventricular simulations",
+        "result": "Consistency improved over state-of-the-art; direct parameter accuracy comparisons not quantified"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03555-9": {
+    "category": "Other",
+    "task": "Predictive physiology framework for combat casualty care",
+    "key_results": "Potential to reduce preventable deaths through continuous predictive monitoring; integrates five care domains (Understand, Sense, Process, Assist, Execute)",
+    "comments": "Conceptual framework with no empirical validation data provided; clinical or operational outcomes remain to be demonstrated.",
+    "model_io": [
+      {
+        "model": "Live Chain causal physiology model",
+        "inputs": [
+          "patient vital signs",
+          "clinical interventions",
+          "tactical context"
+        ],
+        "outputs": [
+          "hidden physiological states",
+          "deterioration forecasts",
+          "intervention guidance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Causal patient-specific physiology representation enables state inference and deterioration forecasting",
+        "result": "Framework intended to reduce preventable deaths (no quantitative results provided)"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03560-y": {
+    "category": "Other",
+    "task": "Framework for integrating workflow design into AI development lifecycle",
+    "key_results": "Identified two failure mechanisms: workflow debt (hidden assumptions embedded during development) and workflow drift (post-deployment impact loss); proposes specification, measurement, and governance approaches",
+    "comments": "Conceptual contribution highlighting overlooked design consideration; no empirical case studies or quantitative metrics for workflow assessment provided.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Workflow should be primary design object, not downstream implementation problem, to prevent clinical AI failures",
+        "result": "Framework proposes methods to specify, measure, and govern workflow debt and drift"
+      }
+    ]
+  },
+  "nature:10.1038/s41534-026-01406-9": {
+    "category": "Other",
+    "task": "Quantum thermodynamic resource characterization",
+    "key_results": "Any non-classicality serves as thermodynamic resource; work advantage lower bounded by robustness; advantage scales with Hilbert-space dimension",
+    "comments": "Theoretical contribution proving robustness as operational thermodynamic currency; cyclic quench/thermalization protocol demonstrates practical extraction.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Robustness measures quantify thermodynamic work-extraction advantage",
+        "result": "Confirmed: Resource advantage ratio lower bounded by robustness"
+      },
+      {
+        "hypothesis": "Preparation costs for resourceful states exceed free-state costs by robustness factor",
+        "result": "Confirmed: Resource-generating operations incur higher work cost"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-68068-7": {
+    "category": "ML Theory",
+    "task": "Ultrashort pulse fiber laser cavity optimization",
+    "key_results": "NLSFOF-UPFLCD achieves MSE 0.0171, outperforming existing models for pulse generation",
+    "comments": "Reinforcement learning learns nonlinear cavity parameter-output relationships; hybrid DE refinement for optimization; simulation-only validation.",
+    "model_io": [
+      {
+        "model": "RL + Hybrid Differential Evolution",
+        "inputs": [
+          "cavity parameters (dispersion, nonlinearity, fiber length, pulse width, peak power)"
+        ],
+        "outputs": [
+          "pulse characteristics",
+          "optimal parameter settings"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "RL model accurately captures nonlinear cavity dynamics for parameter optimization",
+        "result": "Confirmed: MSE 0.0171 outperforms existing models; reduced optimization complexity"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79547-2": {
+    "category": "Algorithms",
+    "task": "Optimal generation scheduling with constraints",
+    "key_results": "IWOA-CGM-II achieves 11.75% fuel cost improvement over WOA; outperforms 20 baseline methods on hydrothermal benchmark",
+    "comments": "Extensive comparative validation with statistical significance testing (t-test, Friedman, Wilcoxon); chaotic mapping variants show consistent improvements.",
+    "model_io": [
+      {
+        "model": "IWOA-CGM with Chaotic Mapping (CMS-I, CMS-II)",
+        "inputs": [
+          "hydro/thermal/CHP unit characteristics",
+          "24-hour scheduling horizon"
+        ],
+        "outputs": [
+          "optimal generation schedules",
+          "minimum fuel cost"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Cauchy and Gaussian mutation balance exploration-exploitation better than WOA alone",
+        "result": "Confirmed: IWOA-CGM-II outperforms WOA and 19 other algorithms"
+      },
+      {
+        "hypothesis": "Chaotic mapping enhances convergence and reduces parameter sensitivity",
+        "result": "Confirmed: CMS variants reduce sensitivity and improve solution variety"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79908-x": {
+    "category": "ML Theory",
+    "task": "mmWave radar-based exercise assessment",
+    "key_results": "PIB-Net MPJPE 5.02 cm (20.2% improvement over baseline), PPR 90.8% vs 71.3%, exercise quality Spearman \u03c1=0.912",
+    "comments": "Physics-inspired regularization effectively constrains anatomically implausible poses; real-time inference demonstrated on multiple benchmarks.",
+    "model_io": [
+      {
+        "model": "PIB-Net (Physics-Informed Biomechanical Network)",
+        "inputs": [
+          "sparse mmWave radar point clouds",
+          "Doppler data"
+        ],
+        "outputs": [
+          "pose estimates",
+          "exercise quality scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Differentiable biomechanical priors (ROM, kinematics, symmetry) improve pose stability",
+        "result": "Confirmed: PPR increased from 71.3% to 90.8%; MPJPE reduced 20.2%"
+      },
+      {
+        "hypothesis": "DEST-GAT enhances feature aggregation on sparse observations",
+        "result": "Confirmed: Outperforms purely data-driven baselines on mmFit-Home and public benchmarks"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81414-z": {
+    "category": "Algorithms",
+    "task": "Journal recommendation system design",
+    "key_results": "Hybrid method MRR 0.3819 (Top-10) vs 0.3094 (TF-IDF) and 0.2804 (sentence-transformer); hit rate 0.70 vs 0.61 and 0.62",
+    "comments": "Synthetic test cases only; no independent human evaluation or real abstract validation limits generalizability claims.",
+    "model_io": [
+      {
+        "model": "Sentence-Transformer + TF-IDF Fusion",
+        "inputs": [
+          "research abstracts",
+          "journal metadata"
+        ],
+        "outputs": [
+          "ranked journal recommendations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hybrid fusion outperforms single-modality methods",
+        "result": "Confirmed on synthetic queries; validity on real abstracts unknown"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81463-4": {
+    "category": "Algorithms",
+    "task": "Harmonic optimization in multilevel inverters",
+    "key_results": "Seven-level and nine-level output achieved; 11.75% fuel cost improvement over WOA on benchmark system",
+    "comments": "Hybrid EO-DE approach is well-motivated for selective harmonic elimination; extensive validation through simulation and hardware prototype strengthens claims.",
+    "model_io": [
+      {
+        "model": "Equilibrium Optimizer + Differential Evolution",
+        "inputs": [
+          "switching angles",
+          "modulation indices"
+        ],
+        "outputs": [
+          "optimal switching angles",
+          "harmonic distortion metrics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hybrid EO-DE balances fast convergence with refinement quality",
+        "result": "Confirmed: EO provides primary optimization, DE refines when harmonic criterion not met"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82198-y": {
+    "category": "Algorithms",
+    "task": "Cluster-based secured routing in IoT",
+    "key_results": "Packet delivery ratio 95.4%, average delay 4.6 ms, remaining energy 63.5%, F1-score for malicious node detection 0.985",
+    "comments": "Quantum-inspired approach uses novel encodings (Hilbert embedding, entropic fuzzy clustering); comprehensive performance metrics reported.",
+    "model_io": [
+      {
+        "model": "Quantum-Inspired Multi-Objective Framework",
+        "inputs": [
+          "node residual energy",
+          "location",
+          "distance",
+          "trust scores"
+        ],
+        "outputs": [
+          "cluster formation",
+          "cluster head selection",
+          "secure routing paths"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Quantum state encoding and superposition improve clustering and routing optimization",
+        "result": "Confirmed: Achieved 95.4% packet delivery and 0.985 F1 for malicious node detection"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82323-x": {
+    "category": "ML Theory",
+    "task": "Emotional design decision-making in automotive interiors",
+    "key_results": "BiLSTM-Attention maps eye-tracking to emotional preferences; outperforms SVM and BPNN; supports human-machine collaborative design",
+    "comments": "Eye-tracking quantifies implicit emotional cognition; three core emotional dimensions extracted via factor analysis; design system usability/effectiveness validated.",
+    "model_io": [
+      {
+        "model": "Eye-Tracking + BiLSTM-Attention Neural Network",
+        "inputs": [
+          "eye-tracking gaze data",
+          "design elements"
+        ],
+        "outputs": [
+          "emotional preference predictions",
+          "design element importance weights"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "BiLSTM-Attention captures implicit visual-emotional relationships better than linear models",
+        "result": "Confirmed: Outperformed SVM and BPNN on cross-modal mapping task"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82329-5": {
+    "category": "ML Theory",
+    "task": "Wastewater treatment optimization via AI-GPS-X integration",
+    "key_results": "Case study reports 12.89% reduction in operational costs; AI optimizes aeration rate, SRT, forecasts BOD/COD/TSS/NH\u2084\u207a-N",
+    "comments": "Improvement magnitude varies across studies and not consistently reported; demonstrates scalable framework for WWTP design and control.",
+    "model_io": [
+      {
+        "model": "GPS-X Simulator + AI Machine Learning",
+        "inputs": [
+          "wastewater characteristics",
+          "unit process parameters"
+        ],
+        "outputs": [
+          "treatment outcomes",
+          "optimized operational parameters",
+          "cost projections"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AI integration with GPS-X improves WWTP performance prediction and parameter optimization",
+        "result": "Confirmed with variable magnitude: 12.89% cost reduction in example case"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82460-3": {
+    "category": "Algorithms",
+    "task": "Cooperative NOMA for hazardous IoT monitoring",
+    "key_results": "Cooperative NOMA enables redundant communication paths; reliability validated via outage probability, BER, deadline reliability metrics",
+    "comments": "Two-phase decode-and-forward model with explicit relay decoding, SIC, relay placement; closed-form expressions cross-validated by Monte Carlo.",
+    "model_io": [
+      {
+        "model": "Cooperative NOMA (Half-Duplex Decode-and-Forward)",
+        "inputs": [
+          "asset distances",
+          "channel states",
+          "interference profiles"
+        ],
+        "outputs": [
+          "reliable asset status transmission",
+          "outage probabilities"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Cooperative NOMA mitigates signal attenuation and interference via path diversity",
+        "result": "Confirmed: Improved communication reliability in emergency scenarios"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83188-w": {
+    "category": "Algorithms",
+    "task": "Representative period selection for power systems",
+    "key_results": "GFlowNet mean composite energy 0.352 vs 0.275 (K-means) and 0.262 (annealing); episode-energy error 3.62%, upper-tail error 0.43%",
+    "comments": "Comprehensive evaluation includes rolling-horizon feasibility checks and perturbation analysis; lower composite energy indicates better objective.",
+    "model_io": [
+      {
+        "model": "Portfolio-Conditioned Generative Flow Network",
+        "inputs": [
+          "364 overlapping 72-hour windows from simulation library",
+          "power system state"
+        ],
+        "outputs": [
+          "12 weighted representative periods"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "GFlowNet balances empirical weighting, operating consequences, and tail error better than K-means or annealing",
+        "result": "Confirmed: GFlowNet achieved intermediate composite energy with better downstream accuracy"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83324-6": {
+    "category": "ML Theory",
+    "task": "Household sanitation service prediction in Ethiopia",
+    "key_results": "XGBoost best model: accuracy 78.3%, ROC-AUC 0.867, F1 0.792; wealth index most influential predictor",
+    "comments": "53% of households use unimproved sanitation; regional variation 12.8-78.2%; SHAP identifies actionable predictors for targeted interventions.",
+    "model_io": [
+      {
+        "model": "XGBoost + SHAP Interpretability",
+        "inputs": [
+          "household characteristics",
+          "wealth index",
+          "region",
+          "education",
+          "housing material"
+        ],
+        "outputs": [
+          "sanitation service status prediction",
+          "feature importance explanations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "XGBoost outperforms six competing ML models for sanitation status prediction",
+        "result": "Confirmed: AUC 0.867, F1 0.792; wealth index dominates feature importance"
+      },
+      {
+        "hypothesis": "SMOTE/SMOTEENN address class imbalance and improve minority-class detection",
+        "result": "Applied; specific improvement magnitude not quantified in abstract"
+      }
+    ]
+  },
+  "nature:10.1038/s41599-026-09837-7": {
+    "category": "Algorithms",
+    "task": "Quota-based multi-round distribution optimization",
+    "key_results": "LP mean GNAE 0.1720, solve time 1.38s; genetic algorithm GNAE 0.1655; no statistically significant paired differences",
+    "comments": "Practical DSS for SKU-round allocation; LP substantially faster than metaheuristics with comparable quality; perturbation analysis shows robustness.",
+    "model_io": [
+      {
+        "model": "Linear Programming + Genetic Algorithm",
+        "inputs": [
+          "monthly quota",
+          "inventory levels",
+          "demand",
+          "channel constraints"
+        ],
+        "outputs": [
+          "SKU-round allocations",
+          "review diagnostics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LP provides comparable allocation quality to genetic algorithm at much lower computational cost",
+        "result": "Confirmed: No significant paired differences; LP 1.38s vs metaheuristics seconds+runtime"
+      }
+    ]
+  },
+  "nature:10.1038/s41599-026-09874-2": {
+    "category": "Other",
+    "task": "Quality manipulation detection in duopoly market",
+    "key_results": "Identified circumstances under which monopoly resists hidden low-quality deviation while duopoly does not",
+    "comments": "Episode-based model with Bayesian learning; asymmetric equilibrium with manipulation occurs with positive probability; theoretical contribution rather than empirical.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Market competition can paradoxically reduce discovery of low-quality goods through divided purchase exposure",
+        "result": "Confirmed: Duopoly generates fewer negative signals per product than monopoly"
+      },
+      {
+        "hypothesis": "Asymmetric Bayesian equilibrium with manipulation exists in fixed-offer entry game",
+        "result": "Confirmed via computer-assisted verification"
+      }
+    ]
+  },
+  "nature:10.1038/s44260-026-00105-y": {
+    "category": "Other",
+    "task": "AI research ecosystem structural analysis",
+    "key_results": "ChatGPT introduction triggered surge in CS.AI arXiv preprints; NCI shows collaboration rates 50%+ below random-mixing expectations",
+    "comments": "Descriptive analysis of 2021-2025 arXiv data; causal mechanisms explicitly not established; reveals institutional divide despite absolute growth.",
+    "model_io": [
+      {
+        "model": "LLM-based Institution Classification + Network Analysis",
+        "inputs": [
+          "arXiv preprints (cs.AI)",
+          "author affiliations"
+        ],
+        "outputs": [
+          "publication volumes",
+          "collaboration patterns",
+          "institutional mixing indices"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLM introduction (ChatGPT) correlates with AI publication surge and institutional divide",
+        "result": "Confirmed: Unprecedented surge post-ChatGPT; NCI indicates structural barriers to cross-sector partnerships"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79506-5": {
+    "category": "Condensed Matter",
+    "task": "Achieve ultrafast ion transport in 2D niobate perovskites via anharmonic conduit",
+    "key_results": "Room-temperature conductivity Li\u207a 4.1 S\u00b7cm\u207b\u00b9, Na\u207a 2.3 S\u00b7cm\u207b\u00b9, K\u207a 8.3 S\u00b7cm\u207b\u00b9 (1-2 orders higher than state-of-art); diffusion barrier <0.2 eV; interlayer strain modulates ion transport",
+    "comments": "Anharmonic 'swing' vibrations of Nb-O bonds enable superior conductivity; breakthrough for solid electrolytes in energy storage.",
+    "model_io": [
+      {
+        "model": "2D niobate perovskite with tunable layer count",
+        "inputs": [
+          "cation species (Li, Na, K)",
+          "interlayer strain"
+        ],
+        "outputs": [
+          "conductivity",
+          "diffusion barrier",
+          "ion transport mechanism"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Anharmonic interlayer Nb-O vibrations reduce diffusion barriers and enhance conductivity",
+        "result": "Confirmed: conductivity 1-2 orders higher than conventional solid electrolytes"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79731-y": {
+    "category": "Nuclear/High Energy",
+    "task": "Measure beta decay of 54K to validate two-body weak currents in neutron-rich nuclei",
+    "key_results": "log ft = 4.4(1), B(GT) = 0.26 +0.08/-0.04; direct experimental evidence for two-body currents dominating Gamow-Teller quenching",
+    "comments": "Doubly-magic daughter nucleus provides exceptionally clean decay signature; validates ab initio predictions of weak processes in exotic nuclei.",
+    "model_io": [
+      {
+        "model": "Beta decay measurement + ab initio nuclear theory",
+        "inputs": [
+          "54K nucleus",
+          "electron/antineutrino detection"
+        ],
+        "outputs": [
+          "partial half-life",
+          "Gamow-Teller strength",
+          "two-body current effects"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Two-body currents are dominant mechanism for GT quenching in neutron-rich nuclei",
+        "result": "Confirmed by measurement and theory agreement for 54K\u219254Ca transition"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79763-4": {
+    "category": "Condensed Matter",
+    "task": "Identify coupled structural-magnetic phase transitions in high-entropy spinel oxides",
+    "key_results": "Two successive transitions in [Mn0.2Co0.2Ni0.2Cu0.2Zn0.2]Cr2O4 at 100 K (structural) and 40 K (magnetic); transitions require both Ni and Cu; inverse correlation with compositional complexity",
+    "comments": "Surprising finding that ordered phase transitions persist despite extreme chemical disorder; driven by Jahn-Teller activity and local structural asymmetries.",
+    "model_io": [
+      {
+        "model": "High-entropy spinel composition series",
+        "inputs": [
+          "Mn, Co, Ni, Cu, Zn, Cr cations at equimolar ratios"
+        ],
+        "outputs": [
+          "structural parameters (XRD/ND)",
+          "magnetic order (magnetometry)",
+          "local distortions (PDF)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Coupled transitions require both Ni and Cu Jahn-Teller cations",
+        "result": "Confirmed: transitions absent without both species; temperature scales inversely with complexity"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79989-2": {
+    "category": "Condensed Matter",
+    "task": "Demonstrate long-range spin transport in superconducting few-layer NbSe2",
+    "key_results": "Spin relaxation time >100 ps down to 50 mK; spin transport over ~1 \u03bcm distance; signal emerges below Tc and below superconducting gap",
+    "comments": "Extends spin transport framework beyond existing s-wave superconductor models; unconventional superconductivity enables long-lived spin accumulation.",
+    "model_io": [
+      {
+        "model": "Ferromagnet/NbSe2 heterostructure with spin injection",
+        "inputs": [
+          "ferromagnetic contact",
+          "applied bias voltage",
+          "magnetic field"
+        ],
+        "outputs": [
+          "non-local spin signal",
+          "Hanle precession curves",
+          "spin relaxation time"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Long-range spin transport persists in superconducting NbSe2 below Tc",
+        "result": "Confirmed: spin signal appears only in superconducting state at biases <gap"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80147-x": {
+    "category": "Condensed Matter",
+    "task": "Demonstrate electrically programmable ferroelectric interlayer excitons in rhombohedral bilayer WSe\u2082",
+    "key_results": "Sliding ferroelectricity reversibly switches interlayer exciton dipole orientation; hysteretic Stark shifts in reflectance and luminescence; nonvolatile multi-bit excitonic memory in single bilayer",
+    "comments": "Sliding ferroelectricity enables dipole control absent in conventional heterostructures; reconfigurable excitonic platform for quantum optics circuits.",
+    "model_io": [
+      {
+        "model": "Rhombohedral bilayer WSe\u2082 with sliding ferroelectricity",
+        "inputs": [
+          "applied electric field"
+        ],
+        "outputs": [
+          "interlayer exciton dipole orientation",
+          "Stark shift",
+          "luminescence spectra"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "In-plane sliding switches type-II band alignment and flips exciton dipole direction",
+        "result": "Confirmed: hysteretic behavior and spatial domain mapping demonstrated"
+      }
+    ]
+  },
+  "nature:10.1038/s41524-026-02409-y": {
+    "category": "Condensed Matter",
+    "task": "Explain large diffusion activation energies in glasses via asymmetric energy landscapes and reversible motion",
+    "key_results": "Correlated back-and-forth motion accounts for most macroscopic activation energy despite low-barrier rearrangements; asymmetric forward/reverse barriers generic to disorder; surface diffusion lower due to reduced correlation contribution",
+    "comments": "Resolves long-standing puzzle in glass physics; unifies metallic glasses, SiO\u2082, and Lennard-Jones model; structural disorder alone explains strong correlations.",
+    "model_io": [
+      {
+        "model": "Molecular dynamics of metallic glasses, SiO\u2082, and LJ systems",
+        "inputs": [
+          "atomic coordinates",
+          "interactions (EAM, Tersoff, LJ)"
+        ],
+        "outputs": [
+          "diffusion trajectories",
+          "forward/reverse barrier asymmetry",
+          "correlation function",
+          "effective activation energy"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Asymmetric energy landscape barriers cause reversible motion that dominates macroscopic activation energy",
+        "result": "Confirmed: correlation contribution explains >50% of activation energy in all systems"
+      }
+    ]
+  },
+  "nature:10.1038/s41563-026-02805-1": {
+    "category": "Quantum",
+    "task": "Create room-temperature entangled spin-nuclear qubit pair in hexagonal boron nitride",
+    "key_results": "Electron-\u00b9\u00b3C nuclear entanglement at room temperature; electron coherence extended to 38 \u03bcs via dynamical decoupling; Bell states and quantum state tomography performed; enhanced magnetic sensing via correlation spectroscopy",
+    "comments": "First room-temperature entanglement in van der Waals material; defect-based platform achieves 1 nm spatial resolution for quantum sensing.",
+    "model_io": [
+      {
+        "model": "Carbon defect in hBN: electron spin + \u00b9\u00b3C nuclear spin",
+        "inputs": [
+          "optical laser pulses",
+          "microwave/RF fields"
+        ],
+        "outputs": [
+          "Bell states",
+          "entanglement verification",
+          "magnetic field estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Electron-nuclear entanglement can be created and maintained at room temperature in hBN",
+        "result": "Confirmed: maximally entangled Bell states created and characterized"
+      }
+    ]
+  },
+  "nature:10.1038/s41565-026-02319-6": {
+    "category": "Quantum",
+    "task": "Create entanglement between semiconductor spin qubits in separate registers via shared-control shuttling",
+    "key_results": "Coherent 100 ns shuttling over >1 \u03bcm between registers; spin-orbit compensation protocol developed; Bell states generated and characterized via quantum state tomography; genuine entanglement verified",
+    "comments": "Key advance for scalable modular quantum processors; demonstrates integration of fast coherent shuttling with two-qubit gates.",
+    "model_io": [
+      {
+        "model": "Hole spin qubits in Si/Ge heterostructure with shuttling link",
+        "inputs": [
+          "gate electrode sequence",
+          "qubit frequency tuning",
+          "shuttling pulse"
+        ],
+        "outputs": [
+          "Bell state (|\u03a6+\u27e9, etc.)",
+          "density matrix from tomography"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Coherent spin shuttling can generate entanglement between spatially separated qubit registers",
+        "result": "Confirmed: Bell states created with high fidelity via shared-control link"
+      }
+    ]
+  },
+  "nature:10.1038/s41567-026-03498-8": {
+    "category": "Condensed Matter",
+    "task": "Probe loop current order in kagome metal CsV\u2083Sb\u2085 using local magnetic sensors",
+    "key_results": "Co magnetic moment induces spatially localized differential conductance peak within CDW gap near Fermi energy; peak consistent with flux defect from Kondo coupling to loop current electrons; supports loop current order interpretation",
+    "comments": "STM-based detection of hidden order via local moment; provides microscopic evidence for time-reversal symmetry breaking and anomalous transport.",
+    "model_io": [
+      {
+        "model": "Kagome metal CsV\u2083Sb\u2085 with Co adsorbate in STM",
+        "inputs": [
+          "Co magnetic moment",
+          "applied tunneling voltage"
+        ],
+        "outputs": [
+          "differential conductance dI/dV",
+          "local quasiparticle spectra",
+          "spatial map of order parameter"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Loop current order produces orbital magnetic flux observable via local moment probe",
+        "result": "Confirmed: localized conductance peak signature consistent with flux defect"
+      }
+    ]
+  },
+  "nature:10.1038/s41567-026-03535-6": {
+    "category": "Astrophysics/Cosmology",
+    "task": "Discover millisecond pulsar in extremely eccentric double neutron star binary",
+    "key_results": "PSR J0653+0443: ~1.4 M\u2299 neutron stars in highly eccentric orbit; 85 s conjunction eclipse (edge-on); periastron advance modulates pulse arrival by >order of magnitude more than other DNSs; predicted detection probability small",
+    "comments": "Orbital eccentricity likely from kick during second SN; ideal target for future LISA mission; impacts understanding of binary stellar evolution.",
+    "model_io": [
+      {
+        "model": "Double neutron star pulsar binary system",
+        "inputs": [
+          "timing observations of PSR J0653+0443"
+        ],
+        "outputs": [
+          "orbital parameters (eccentricity, periastron advance)",
+          "neutron star masses",
+          "eclipse duration"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Extreme orbital eccentricity results from large natal kick during core-collapse supernova",
+        "result": "Supported by rare occurrence and orbital mechanics"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-65749-1": {
+    "category": "Condensed Matter",
+    "task": "Synthesize and characterize Cu-doped ZnO cauliflower microstructures via green sol-gel",
+    "key_results": "Bandgap tunable: 5.81 eV (x=0) \u2192 3.19 eV (x=0.1); refractive index 1.08 \u2192 1.329; optical resistivity 0.079 \u2192 0.0057 \u03a9\u00b7m; \u03c7\u207d\u00b3\u207e increases 442-fold to 2.37\u00d710\u207b\u00b9\u2075 esu",
+    "comments": "Green synthesis with coconut oil; nonlinear optical enhancement significant; XRD + ND reveal wurtzite structure with minimal local distortion despite doping.",
+    "model_io": [
+      {
+        "model": "Zn\u2081\u208b\u2093Cu\u2093O nanoparticles (x=0, 0.001, 0.01, 0.1)",
+        "inputs": [
+          "pop seed powder, sol-gel synthesis, annealing"
+        ],
+        "outputs": [
+          "particle size, bandgap, refractive index, nonlinear susceptibility",
+          "structural parameters"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Cu doping tunes bandgap and enhances nonlinear optical response in ZnO",
+        "result": "Confirmed: redshift at low x, blueshift at high x; \u03c7\u207d\u00b3\u207e increases >400\u00d7"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83165-3": {
+    "category": "Applied Physics",
+    "task": "Design wearable silicone antenna for microwave breast cancer detection and body-area communication",
+    "key_results": "Tri-band operation (4.3, 4.8, 6.1 GHz); tumor detection down to 1 mm diameter; circular polarization achieved; stable performance under bending; SAR analysis confirms safety",
+    "comments": "Compact 8\u00d78\u00d70.5 mm\u00b3 flexible device; non-invasive cancer detection with multi-functional wireless capability; phantom testing validates tumor detection.",
+    "model_io": [
+      {
+        "model": "Silicone patch antenna with artificial breast phantom",
+        "inputs": [
+          "embedded 1 mm tumor (malignant tissue dielectric)",
+          "antenna excitation at 4.3/4.8/6.1 GHz"
+        ],
+        "outputs": [
+          "scattering response",
+          "tumor detection capability",
+          "SAR distribution"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dielectric difference between tumor and normal tissue enables microwave detection via antenna scattering",
+        "result": "Confirmed: 1 mm tumors detected; circular polarization improves robustness"
+      }
+    ]
+  },
+  "nature:10.1038/s44306-026-00168-6": {
+    "category": "Condensed Matter",
+    "task": "Detect spin planar Hall effect in ferromagnet via unidirectional magnetoresistance",
+    "key_results": "Nonlinear UMR reflects SPHE-induced spin current; polarity reverses with layer stacking; NiFe thickness dependence yields charge-to-spin conversion efficiency 0.23 \u00b1 0.07, comparable to Pt spin Hall angle",
+    "comments": "Novel electrical detection method avoiding resonance condition; SPHE offers magnetization-controlled spin polarization beyond conventional spin Hall effect.",
+    "model_io": [
+      {
+        "model": "Co/NiFe ferromagnet heterostructure",
+        "inputs": [
+          "applied magnetic field (various angles)",
+          "electrical current"
+        ],
+        "outputs": [
+          "nonlinear magnetoresistance",
+          "spin current density",
+          "conversion efficiency"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SPHE-induced spin current detectable via UMR without ferromagnetic resonance",
+        "result": "Confirmed: conversion efficiency 0.23 comparable to Pt SHE"
+      }
+    ]
+  },
+  "nature:10.1038/s44310-026-00147-z": {
+    "category": "Optics/Photonics",
+    "task": "Demonstrate metalens-based near-eye augmented reality display on contact lens",
+    "key_results": "Metalens focal length 0.1 mm at 532 nm; resolution 228 lp/mm; ultrashort-distance imaging of patterns on ocular surface projected onto retina; alignment maintained despite eye movement",
+    "comments": "Practical contact lens implementation with metalens at pupil center; overcomes traditional lens limitations; promising for AR displays.",
+    "model_io": [
+      {
+        "model": "Metalens on contact lens (532 nm wavelength)",
+        "inputs": [
+          "microscopic patterns on ocular surface"
+        ],
+        "outputs": [
+          "retinal image (228 lp/mm resolution)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Metalens enables high-resolution near-eye display on contact lens via infinity imaging",
+        "result": "Demonstrated: 228 lp/mm resolution achieved"
+      }
+    ]
   }
 }
