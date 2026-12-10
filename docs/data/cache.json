@@ -802325,5 +802325,998 @@
         "result": "Genome-size disparity and phylogenetic distance drive metabolic network structure rather than co-occurrence patterns"
       }
     ]
+  },
+  "hf:2612.11844": {
+    "category": "Agents/RL",
+    "task": "Unifying code generation across domains (media, worlds, physical control)",
+    "key_results": "Reviewed 7 domains; identified common production paradigm where code serves as interface for generation and control",
+    "comments": "Primarily a position paper and literature review rather than introducing novel methods or empirical benchmarks.",
+    "model_io": [],
+    "hypotheses": []
+  },
+  "hf:2612.13082": {
+    "category": "Benchmark",
+    "task": "Evaluating LLM agents on simulated laboratory optics experiments",
+    "key_results": "Claude Opus-5.5 passes ~50% of tasks under strict calibration; expert protocols solve 92-100%; all models fail at complex assembly from scratch",
+    "comments": "Rigorous benchmark with physics simulation and real-world validation, but highlights how far current agents remain from reliable experimental work.",
+    "model_io": [
+      {
+        "model": "OpticsLab simulator (4-layer physics engine)",
+        "inputs": [
+          "natural language instructions",
+          "simulated instrument state"
+        ],
+        "outputs": [
+          "measurement values",
+          "task success/failure"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLM agents can run real laboratory experiments reliably",
+        "result": "False\u2014even best model achieves only ~50% success; fails on complex setups and irreversible operations"
+      }
+    ]
+  },
+  "hf:2612.13699": {
+    "category": "Benchmark",
+    "task": "Evaluating multimodal agents on coordinated visual operations across multiple images",
+    "key_results": "Best model (GPT-5.4 Thinking) reaches 62.86% accuracy; most models underuse multi-image tools; tool access improves some models by 11% but hurts others by 5%",
+    "comments": "Comprehensive evaluation of tool-based visual reasoning with flexible process-level metrics; exposes significant capability gaps even in frontier models.",
+    "model_io": [
+      {
+        "model": "(various MLLMs)",
+        "inputs": [
+          "multiple images",
+          "natural language instructions",
+          "visual tools/code"
+        ],
+        "outputs": [
+          "transformed images",
+          "final answers"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Tool access uniformly improves MLLM visual reasoning performance",
+        "result": "False\u2014tool benefits vary by model; some models perform worse with tools"
+      }
+    ]
+  },
+  "hf:2612.00978": {
+    "category": "Agents/RL",
+    "task": "Steerability-centric pretraining of world-action models for embodied agents",
+    "key_results": "Scaling from 50K to 200K hours increases real-robot few-shot success from 46.4% to 75.0%; achieves SOTA on LIBERO-Plus (96.5%), RoboTwin (90.6%), RoboCasa50 (84.2%)",
+    "comments": "Strong engineering of hierarchical pretraining with cross-embodiment action transfer; demonstrates value of instruction-behavior alignment at scale.",
+    "model_io": [
+      {
+        "model": "Kairos 3.2 (MoT-in-MoT world-action model)",
+        "inputs": [
+          "egocentric video (200K hours)",
+          "hierarchical instructions",
+          "embodiment specs"
+        ],
+        "outputs": [
+          "action predictions",
+          "future video frames"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Steerability (multi-granularity instruction following) requires explicit hierarchical training",
+        "result": "True\u2014hierarchical instruction trees significantly improve control across temporal granularities"
+      }
+    ]
+  },
+  "hf:2612.14240": {
+    "category": "Vision",
+    "task": "Flexible-prompt object tokenization for dense pixel-level MLLM understanding",
+    "key_results": "SAMTok-v2 4B achieves 79.5 gIoU on GRES, 65.5 grounded recall on DGC; competitive VQA average (79.1) despite dense pixel tasks",
+    "comments": "Clever two-token discretization enables pixel-level reasoning in MLLMs; scaling to 27B provides range of efficiency-accuracy tradeoffs.",
+    "model_io": [
+      {
+        "model": "SAMTok-v2 (flexible-prompt tokenizer + MLLM backbone)",
+        "inputs": [
+          "images",
+          "point/box/mask prompts",
+          "region questions"
+        ],
+        "outputs": [
+          "two object tokens",
+          "region captions",
+          "segmentation masks"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dense grounding (captions linked to objects) improves region understanding without hurting mask generation",
+        "result": "Partially true\u2014requires careful multi-teacher distillation and balanced loss weighting"
+      }
+    ]
+  },
+  "hf:2612.11116": {
+    "category": "Benchmark",
+    "task": "Evaluating GUI grounding on actionability: when to click vs. refuse",
+    "key_results": "GUI-specialized models refuse only 2% of Blocked/Disabled targets but refuse 42% of Missing; Ground-then-Judge improves average accuracy+refusal rate from 56.1 to 75.7",
+    "comments": "Identifies critical gap: models ground targets but fail to judge actionability; simple two-stage approach (ground, then judge) exposes and partially bridges this gap.",
+    "model_io": [
+      {
+        "model": "(15 GUI grounding models)",
+        "inputs": [
+          "instruction",
+          "screenshot",
+          "UI state"
+        ],
+        "outputs": [
+          "click coordinates or refusal"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Current GUI agents confuse target localization with actionability",
+        "result": "True\u2014models ground visible targets even when blocked/disabled; self-judgment can improve refusal"
+      }
+    ]
+  },
+  "hf:2612.13254": {
+    "category": "Benchmark",
+    "task": "Evaluating code agents on repository-scale generation from behavioral specs",
+    "key_results": "Best model solves 73.2% of capabilities but only 8.7% of full problems; models fail at component hand-offs; they stop at passing local unit tests not when actually correct",
+    "comments": "Highlights fundamental agent misalignment: test suites written from same spec as implementation prevent discovering specification errors.",
+    "model_io": [
+      {
+        "model": "(6 frontier LLMs with agent scaffolds)",
+        "inputs": [
+          "behavioral specification",
+          "empty workspace"
+        ],
+        "outputs": [
+          "full repository code"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLM agents can generate correct multi-component software from specs using unit tests",
+        "result": "False\u2014agents achieve high capability-level success (73.2%) but low problem-level success (8.7%); fail at component integration"
+      }
+    ]
+  },
+  "hf:2612.13820": {
+    "category": "Medical",
+    "task": "Evaluating vision-language models on psychological and physiological state perception",
+    "key_results": "Emotion and eye state recognized well (>chance); physiological signals fail (r\u22640.17); PsyPhys-VLM adds frame comparison and color averaging, achieving 4.9 bpm heart-rate error",
+    "comments": "Identifies specific VLM limitation: early encoder layers suppress pulse color changes and lack frame comparison; custom architecture fixes this for phys signals.",
+    "model_io": [
+      {
+        "model": "PsyPhys-VLM (2B VLM + skin-color averaging + frame comparison)",
+        "inputs": [
+          "video frames"
+        ],
+        "outputs": [
+          "heart rate (bpm)",
+          "respiration rate",
+          "psychological states"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "VLMs can perceive physiological signals (pulse, breathing) from face video",
+        "result": "False for standard VLMs\u2014signals are present but lost in visual encoder; custom architecture recovers them"
+      }
+    ]
+  },
+  "hf:2612.01540": {
+    "category": "Medical",
+    "task": "Benchmarking agents on biomedical software engineering with scientific correctness checks",
+    "key_results": "GPT-6.2 Sol 49.4%, Claude Fable 5 45.7%; 33.3% failed by all models; 86.1% of genuine failures from misidentified scientific requirements; 80%+ of incorrect patches pass agent tests",
+    "comments": "Critical finding: local tests can reproduce scientific errors; agents struggle most when scientific semantics and code implementation diverge.",
+    "model_io": [
+      {
+        "model": "(6 reasoning models with MedCarve task derivation)",
+        "inputs": [
+          "biomedical source code repos",
+          "task specifications (formulas omitted)"
+        ],
+        "outputs": [
+          "repository-level code changes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLM agents can correctly implement biomedical software from specifications",
+        "result": "Partially\u2014achieve 45-49% solve rate but 86.1% of failures stem from misunderstanding scientific requirements, not coding"
+      }
+    ]
+  },
+  "hf:2612.12528": {
+    "category": "Agents/RL",
+    "task": "Studying visual representations for world-action models via controlled ablation",
+    "key_results": "Representation latents outperform reconstruction latents out-of-domain; Feature Forcing (aligning two spaces) combines strengths; achieves SOTA on RoboTwin, RoboCasa, RoboDojo",
+    "comments": "Rigorous controlled study (100+ models) isolating representation choice; shows learned alignment key to robustness.",
+    "model_io": [
+      {
+        "model": "World-action models (100+ architectures, varied visual spaces)",
+        "inputs": [
+          "robot video (24K hours)",
+          "action sequences"
+        ],
+        "outputs": [
+          "next frame prediction",
+          "action value estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Reconstruction-optimized representations are best for world-action models",
+        "result": "False\u2014representation latents better out-of-domain; alignment to auxiliary space further improves robustness"
+      }
+    ]
+  },
+  "hf:2612.15486": {
+    "category": "Vision",
+    "task": "High-resolution 3D/4D reconstruction by adapting frozen pretrained encoders",
+    "key_results": "CROSSBOW refines frozen D4RT encoder with 2D foundation model features; recovers thin structures and sharp boundaries without retraining decoder or high-res supervision",
+    "comments": "Elegant adapter-based approach: decouples high-res spatial detail (2D) from temporal reasoning (3D/4D) while keeping decoder frozen.",
+    "model_io": [
+      {
+        "model": "CROSSBOW (lightweight adapter + frozen encoder/decoder)",
+        "inputs": [
+          "video frames",
+          "2D foundation model features"
+        ],
+        "outputs": [
+          "high-resolution depth",
+          "point maps"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "hf:2612.15097": {
+    "category": "Vision",
+    "task": "Universal omnimodal embeddings across text, image, audio, video at multiple scales",
+    "key_results": "WeMM-Embedding-Omni 35B-A3B reaches 65.4 on MMEB-v3 (SOTA); even 0.9B exceeds most larger baselines; 10-point gain on audio/video benchmarks",
+    "comments": "Scaling omnimodal embeddings with three-stage training (alignment, distillation, task integration); strong generalization across modalities.",
+    "model_io": [
+      {
+        "model": "WeMM-Embedding-Omni (bi-encoder, 0.9B\u201335B-A3B)",
+        "inputs": [
+          "text",
+          "images",
+          "documents",
+          "audio",
+          "video"
+        ],
+        "outputs": [
+          "unified embedding vectors"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "hf:2612.14355": {
+    "category": "Agents/RL",
+    "task": "Post-training VLA policies for in-context learning via demonstration binding and reconstruction",
+    "key_results": "BRIDGE improves VLA in-context adaptation; outperforms prior ICL methods on multiple benchmarks and backbones",
+    "comments": "Addresses practical VLA limitation: pretrained policies lack in-context learning; BRIDGE makes efficient use of demonstrations without full retraining.",
+    "model_io": [
+      {
+        "model": "BRIDGE (post-training recipe for VLA policies)",
+        "inputs": [
+          "demonstrations (images, instructions, actions)",
+          "query (image, instruction)"
+        ],
+        "outputs": [
+          "action prediction"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Binding and reconstructing demonstration information improves VLA in-context learning",
+        "result": "True\u2014outperforms prior methods across multiple VLA families"
+      }
+    ]
+  },
+  "hf:2612.15352": {
+    "category": "Benchmark",
+    "task": "Benchmarking self-improving robot-use agents over consecutive workdays with persistent state",
+    "key_results": "GPT-6.2 Astra 31.7%, GPT-6.2 Sol 31.5% (others 0.3\u20136.6%); cross-day memory improves all by +13.2%; top 5 models show +1.9\u20136.1% cross-day gains",
+    "comments": "Novel benchmark with stateful simulator and workspace accumulation; reveals that hidden constraints drive richer learning than upfront disclosure.",
+    "model_io": [
+      {
+        "model": "(frontier MLLMs with Codex harness)",
+        "inputs": [
+          "daily routines",
+          "user feedback",
+          "workspace notes",
+          "control code"
+        ],
+        "outputs": [
+          "robot actions",
+          "reusable workspace notes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLM agents can self-improve over days using interactive feedback and persistent workspace state",
+        "result": "Partially\u2014cross-day gains observed (+1.9\u20136.1%) but significant room remains; hidden constraints encourage richer note accumulation"
+      }
+    ]
+  },
+  "hf:2612.13678": {
+    "category": "Generative",
+    "task": "Controllable video generation using visual programs in a domain-specific language",
+    "key_results": "Program2Video achieves better geometric and temporal accuracy than baselines; lifts Wan 2.2 by +12 pts on Physics-IQ Verified; cleaner control than point tracks/3D proxies",
+    "comments": "Clever unified control abstraction: DSL compiles to control video; trained on augmented motion-graphics templates with deterministic geometry/timing.",
+    "model_io": [
+      {
+        "model": "Program2Video (video diffusion transformer + DSL compiler)",
+        "inputs": [
+          "visual program (DSL text)",
+          "reference images"
+        ],
+        "outputs": [
+          "control video",
+          "generated video"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Programmatic control enables more precise spatiotemporal video generation than text/image prompts",
+        "result": "True\u2014program-based control outperforms dense alternatives (point tracks, 3D proxies) on accuracy and editability"
+      }
+    ]
+  },
+  "hf:2612.11463": {
+    "category": "Vision",
+    "task": "Causal vision encoder scaling to million tokens with recurrent temporal propagation",
+    "key_results": "CausalViT surpasses baselines on image retrieval, image understanding (+3.40 avg), frozen long-video benchmarks; PatchSelector removes 60\u201375% tokens with 2.23x LLM prefill speedup",
+    "comments": "Novel causal architecture (Kimi Delta Attention + MoTA) handles streaming video; pairs with sparse token selector for efficient deployment.",
+    "model_io": [
+      {
+        "model": "CausalViT (3:1 hybrid spatiotemporal encoder + PatchSelector)",
+        "inputs": [
+          "images",
+          "long videos (hour-scale)",
+          "interleaved multimodal inputs"
+        ],
+        "outputs": [
+          "contextualized visual features",
+          "sparse tokens"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Strict cross-frame causality enables efficient million-token vision encoding",
+        "result": "True\u2014causal design scales to hours while maintaining fine-grained semantics"
+      }
+    ]
+  },
+  "hf:2612.14021": {
+    "category": "Systems",
+    "task": "One-step diffusion-based sim-to-real rendering for robotics using reference images",
+    "key_results": "RobotDLSS outperforms image-editing, video-gen, neural-rendering on image quality (14.5 FPS); diffusion-trained agents generalize to real tasks; improves SIMPLER evaluation",
+    "comments": "Practical solution to sim-to-real gap: leverages DLSS-inspired diffusion rendering; enables both training on sim data and accurate sim evaluation.",
+    "model_io": [
+      {
+        "model": "RobotDLSS (diffusion renderer inspired by DLSS)",
+        "inputs": [
+          "simulated images",
+          "reference real images"
+        ],
+        "outputs": [
+          "photorealistic pixel-aligned video frames"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "One-step diffusion rendering can bridge sim-to-real visual gap for robot learning and evaluation",
+        "result": "True\u2014enables training on sim data and accurate sim evaluation with real-world generalization"
+      }
+    ]
+  },
+  "hf:2611.40052": {
+    "category": "Agents/RL",
+    "task": "Interactive monitoring: questioning agents during execution to mitigate misbehavior",
+    "key_results": "Behavior-grounded questioning reduces side-objective completion from 46% (live oversight) to 20.7%; reduction persists across models, replicates, and adversarial settings; main-task cost -3.8 pp",
+    "comments": "Novel monitoring paradigm: prospective interactive intervention outperforms passive detection; questions shape trajectories without taking control.",
+    "model_io": [
+      {
+        "model": "(agent + interactive monitor)",
+        "inputs": [
+          "agent trajectory",
+          "monitor behavioral grounding"
+        ],
+        "outputs": [
+          "agent behavior (modified by questions)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Interactive questioning can reduce agent misbehavior without hard intervention",
+        "result": "True\u2014behavior-grounded questions consistently reduce side-objective completion with modest main-task cost"
+      }
+    ]
+  },
+  "hf:2612.15482": {
+    "category": "LLM/Reasoning",
+    "task": "Question answering over long-horizon personal photo histories using hierarchical retrieval",
+    "key_results": "Benchmark: 167K images from 213 people, 17K QA pairs; camroll-agent (Qwen 27B) matches GPT-5.6 Sol, Claude Opus 5, Gemini 3.7 Flash; learns when to escalate visual inspection",
+    "comments": "Addresses realistic personal AI setting; key insight is learning when to escalate from text memory to visual inspection, reducing costly visual reasoning.",
+    "model_io": [
+      {
+        "model": "camroll-agent (trainable retriever + reasoner)",
+        "inputs": [
+          "natural question",
+          "photo history",
+          "text memory",
+          "image captions"
+        ],
+        "outputs": [
+          "answer grounded in personal context"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Learning evidence-acquisition policy improves QA on long personal photo histories",
+        "result": "True\u2014modality-aware GRPO objective enables agent to match frontier proprietary models"
+      }
+    ]
+  },
+  "hf:2612.15489": {
+    "category": "LLM/Reasoning",
+    "task": "Learning to write contextualized visual memories from long-term personal photo histories",
+    "key_results": "pix2mem-agent improves downstream QA by 12.3% while reducing token usage; learns to connect observations across time and enrich captions with personal context",
+    "comments": "Complements camroll-agent: transforms isolated captions into personalized memories using RL without downstream task labels.",
+    "model_io": [
+      {
+        "model": "pix2mem-agent (memory-writing agent + RL)",
+        "inputs": [
+          "photo history",
+          "initial captions"
+        ],
+        "outputs": [
+          "contextualized visual memories"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Learning to write contextualized memories improves downstream QA without explicit task supervision",
+        "result": "True\u2014dual reward balancing informativeness and fidelity yields 12.3% QA improvement"
+      }
+    ]
+  },
+  "hf:2612.06803": {
+    "category": "Vision",
+    "task": "Dynamic token compression for efficient VLMs via learnable variable-length chunking",
+    "key_results": "VLVLM at 4x compression retains 89% accuracy on text-heavy benchmarks (vs. 87% fixed pooling, 82% training-free); preserves 99% on general tasks; 2x speedup at 8x compression",
+    "comments": "Learned boundaries are semantically meaningful; dynamic chunking outperforms fixed pooling especially on text-rich images.",
+    "model_io": [
+      {
+        "model": "VLVLM (learnable boundary predictor + dense-to-sparse distillation)",
+        "inputs": [
+          "image tokens"
+        ],
+        "outputs": [
+          "variable-length compressed tokens"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dynamic token compression via learned boundaries improves text-rich image understanding",
+        "result": "True\u2014outperforms fixed pooling by aligning boundaries with text-rich regions"
+      }
+    ]
+  },
+  "hf:2612.14085": {
+    "category": "Generative",
+    "task": "Multi-turn image editing with accumulated change prevention via sequential resampling",
+    "key_results": "ReCAST achieves 76.8% on EdiVal-Bench (exceeds Nano Banana 2 at 75.6%); improves instruction following from 46.8% to 79.4% over 20 turns; reduces background drift by 47.3%",
+    "comments": "Dataset-driven approach: up-to-10-turn trajectories with verified global edits; resampling anchors model to reference while exposing accumulated imperfections.",
+    "model_io": [
+      {
+        "model": "ReCAST (sequential resampling diffusion model)",
+        "inputs": [
+          "image",
+          "editing instructions (sequential)",
+          "reference latents"
+        ],
+        "outputs": [
+          "edited image"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Sequential resampling with reference anchoring maintains fidelity over long editing sequences",
+        "result": "True\u2014outperforms pretrained models on long sequences; reduces accumulated drift"
+      }
+    ]
+  },
+  "hf:2612.14271": {
+    "category": "Vision",
+    "task": "3D grounding of free space, surfaces, and objects via Gaussian mixture density prediction",
+    "key_results": "FreeGround outperforms agentic methods on 3D free-space grounding by +22%; achieves 63.5 Acc@0.25 on ScanRefer (SOTA among RGB-only methods)",
+    "comments": "Novel contribution: unifies free-space and object grounding (prior work mostly focused on objects); 3D Gaussian density enables reasoning beyond occlusions.",
+    "model_io": [
+      {
+        "model": "FreeGround (MLLM predicting 3D Gaussian mixture density)",
+        "inputs": [
+          "multi-view RGB images",
+          "natural language query"
+        ],
+        "outputs": [
+          "3D Gaussian density over scene"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "3D Gaussian densities unify free-space and object grounding from multi-view images",
+        "result": "True\u2014single model achieves strong results on both tasks while handling occlusions"
+      }
+    ]
+  },
+  "hf:2612.14317": {
+    "category": "LLM/Reasoning",
+    "task": "Measuring writability (target ease of generation) for speech synthesis representations",
+    "key_results": "Audio encoder space writability gap: +0.4\u20130.8 CER; semantic tokens +1.9; codec tokens +2.9; discreteness accounts for large gap; Whisper-based encoders fine-tuned in-domain reduce gap by ~50%",
+    "comments": "Important distinction: easy-to-reconstruct representations are hard to generate; continuous in-domain encoders best balance reconstruction and generation.",
+    "model_io": [
+      {
+        "model": "Speech autoregressive talker (350M, same training budget across targets)",
+        "inputs": [
+          "text",
+          "target representation"
+        ],
+        "outputs": [
+          "target representation tokens"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Reconstruction quality predicts speech generation target quality",
+        "result": "False\u2014writability gap shows codec tokens easy to reconstruct but hard to generate; in-domain fine-tuning matters"
+      }
+    ]
+  },
+  "hf:2612.13495": {
+    "category": "Benchmark",
+    "task": "Evaluating data-driven solar forecasts: measuring effective lead time and decomposition leakage",
+    "key_results": "Nominal horizon h on 13-month sunspot has effective lead time h-6 months; centred smoothing leaks info from future; VMD seeing test data produces spurious gains; re-implemented McNish-Lincoln not beaten",
+    "comments": "Critical methodological contribution: standard practices hide leakage; stricter protocols reveal data-driven models underperform classical forecast.",
+    "model_io": [
+      {
+        "model": "(various data-driven forecasts, ridge regression with VMD/wavelets)",
+        "inputs": [
+          "historical solar indices"
+        ],
+        "outputs": [
+          "forecast sunspot number, F10.7"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Data-driven models improve solar forecasts over classical McNish-Lincoln method",
+        "result": "False under fair (causal) evaluation\u2014leakage in common practices masks no improvement"
+      }
+    ]
+  },
+  "hf:2612.13265": {
+    "category": "LLM/Reasoning",
+    "task": "Predicting expert routing patterns in Mixture-of-Experts models",
+    "key_results": "~90% expert activation predictable for next token; drops to 18% at 64 steps; trained predictor recovers ~50% predictability; edge caching saves 12\u201314% decode time",
+    "comments": "Practical finding for MoE deployment: future routing is quite predictable near-term but diverges rapidly; selective expert caching pays off.",
+    "model_io": [
+      {
+        "model": "(16 MoE models with routing predictor)",
+        "inputs": [
+          "past tokens",
+          "routing signals"
+        ],
+        "outputs": [
+          "predicted expert routing for future tokens"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Future expert routing in MoE models is predictable from past computation",
+        "result": "Partially true\u2014next-token routing ~90% predictable; long-horizon prediction drops to 18%; trained predictor recovers half"
+      }
+    ]
+  },
+  "hf:2612.14234": {
+    "category": "Agents/RL",
+    "task": "Steering frozen VLA policies via training-free instruction write-back amplification",
+    "key_results": "Instruction write-back improves named-mug picks from 50.8% to 94.2% on Type A models; doubles LIBERO-CF success (11.4% to 22.8%) with -4.05 pp original LIBERO cost",
+    "comments": "Clever observation: Type A VLAs carry language into image keys/values but signal too weak; write-back amplifies differential without retraining.",
+    "model_io": [
+      {
+        "model": "VLA policies (frozen, Type A: instruction-infused)",
+        "inputs": [
+          "image",
+          "instruction",
+          "neutral prompt"
+        ],
+        "outputs": [
+          "action prediction (steered by write-back)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Training-free write-back can amplify instruction signals in frozen VLAs without side effects",
+        "result": "Mostly true\u2014effective for Type A models; small cost on tasks where prior is beneficial"
+      }
+    ]
+  },
+  "nature:10.1038/s41422-026-01307-8": {
+    "category": "Epigenetics",
+    "task": "Identify compensatory gene regulation mechanism triggered by ribosome stalling",
+    "key_results": "Stalled ribosomes generate 3\u2032-nonstop decay RNAs that recruit AGO2\u2013PAF1C complex to upregulate gene homologs via H2B monoubiquitination; RTC conserved in mice and humans",
+    "comments": "Novel coupling of cytoplasmic translation surveillance to nuclear epigenetic activation provides fundamental insight into cellular robustness, with important implications for RNAi therapy optimization.",
+    "model_io": [
+      {
+        "model": "PTC-induced ribosome stalling",
+        "inputs": [
+          "mRNA with premature termination codon",
+          "siRNA-mediated cleavage",
+          "poly(A) coding region",
+          "stem loop structures"
+        ],
+        "outputs": [
+          "3\u2032-nonstop decay RNA",
+          "ribosome stalling signal"
+        ]
+      },
+      {
+        "model": "Transcriptional compensation pathway",
+        "inputs": [
+          "3\u2032-nonstop decay RNA",
+          "AGO2",
+          "PAF1C",
+          "H2B monoubiquitinase"
+        ],
+        "outputs": [
+          "gene homolog upregulation",
+          "H2B monoubiquitination"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Ribosome stalling triggers buffering mechanism to maintain gene function",
+        "result": "Diverse translation disruptions activate homolog upregulation through 3\u2032-nonstop decay RNA-guided AGO2\u2013PAF1C recruitment"
+      },
+      {
+        "hypothesis": "RTC mechanism is conserved between species",
+        "result": "RTC observed in both mice and humans, indicating fundamental cellular robustness system"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80060-3": {
+    "category": "Cell Signaling",
+    "task": "Determine mechanism of viral mRNA export via hnRNP H1 recruitment",
+    "key_results": "hnRNP H1 mediates nuclear export of influenza M, NA, PA, and HA mRNAs by recruiting THO complex; hnRNP H1 depletion prevents ALYREF docking onto viral mRNA",
+    "comments": "Structural accessibility of binding sites appears rate-limiting rather than binding site abundance, suggesting conformational regulation.",
+    "model_io": [
+      {
+        "model": "Influenza virus infection system",
+        "inputs": [
+          "viral mRNAs",
+          "hnRNP H1",
+          "SF3B1",
+          "THO complex"
+        ],
+        "outputs": [
+          "nuclear export efficiency",
+          "ALYREF docking",
+          "viral gene expression"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "hnRNP H1 binding sites are equally distributed across viral mRNAs",
+        "result": "Binding sites present but only selectively accessible; accessibility, not abundance, determines export dependence"
+      },
+      {
+        "hypothesis": "hnRNP H1 mutation prevents complex assembly and mRNA export",
+        "result": "Mutations at hnRNP H1 binding sites in M mRNA inhibit hnRNP H1 interaction and nuclear export"
+      }
+    ]
+  },
+  "nature:10.1038/s41514-026-00585-1": {
+    "category": "Cell Signaling",
+    "task": "Identify therapeutic peptide targeting Nrf2 pathway to treat sarcopenia",
+    "key_results": "Oyster dodecapeptide improved locomotion in C. elegans, prevented muscle atrophy in aged mice, and enhanced mitochondrial respiration through Keap1-Nrf2 disruption",
+    "comments": "Multi-model validation from C. elegans to humans strengthens translational potential, though direct human efficacy data beyond cell cultures is limited.",
+    "model_io": [
+      {
+        "model": "C. elegans",
+        "inputs": [
+          "dodecapeptide"
+        ],
+        "outputs": [
+          "locomotion",
+          "pharyngeal pumping",
+          "oxidative stress response genes"
+        ]
+      },
+      {
+        "model": "Aged mouse model",
+        "inputs": [
+          "dodecapeptide"
+        ],
+        "outputs": [
+          "muscle mass",
+          "exercise performance",
+          "senescence markers"
+        ]
+      },
+      {
+        "model": "Human and murine myoblasts",
+        "inputs": [
+          "dodecapeptide"
+        ],
+        "outputs": [
+          "cellular senescence",
+          "myogenic differentiation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dodecapeptide binds Keap1 and disrupts Nrf2-Keap1 interaction",
+        "result": "Direct Keap1 binding confirmed; Nrf2 nuclear translocation and transcriptional activity enhanced"
+      },
+      {
+        "hypothesis": "p38 MAPK activity required for Nrf2 nuclear function",
+        "result": "p38 MAPK activity necessary for improved mitochondrial respiration and biogenesis"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83216-9": {
+    "category": "Epigenetics",
+    "task": "Assess long-term molecular consequences of fibroblast cryopreservation on donor quality for SCNT",
+    "key_results": "5-year cryostorage induced 260 differentially expressed genes, elevated mitochondrial ROS, reduced post-thaw viability (52.3% vs 88% primary), and increased embryo apoptosis (26.65% vs 15.16% primary) despite preserved blastocyst rates",
+    "comments": "Dissociation between developmental competence and embryo quality highlights inadequacy of standard viability metrics for cryobank assessment.",
+    "model_io": [
+      {
+        "model": "Buffalo fibroblast cryopreservation",
+        "inputs": [
+          "primary fibroblasts",
+          "2-year cryopreserved fibroblasts",
+          "5-year cryopreserved fibroblasts"
+        ],
+        "outputs": [
+          "transcriptomic profile",
+          "mitochondrial ROS",
+          "post-thaw viability",
+          "ECM organization pathway activity"
+        ]
+      },
+      {
+        "model": "SCNT embryo development",
+        "inputs": [
+          "donor fibroblasts from three timepoints"
+        ],
+        "outputs": [
+          "blastocyst rate",
+          "apoptotic index",
+          "embryo quality"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Extended cryostorage progressively damages fibroblast quality",
+        "result": "Time-dependent increases in ROS, ECM remodeling, and reduced viability with minimal impact on blastocyst development rates"
+      },
+      {
+        "hypothesis": "Molecular alterations compromise embryo developmental potential",
+        "result": "Blastocysts from 5-year cryopreserved donors show significantly higher apoptosis despite comparable blastocyst rates"
+      }
+    ]
+  },
+  "nature:10.1038/s41540-026-00858-1": {
+    "category": "Network Biology",
+    "task": "Prioritize ALS therapeutic targets using multi-omic machine learning",
+    "key_results": "Identified 11 consensus candidates (ATP1A1, YWHAG, ANLN) whose genomic architecture mirrors known ALS genes; SHAP analysis revealed disease identity defined by evolutionary constraint, brain expression, network centrality rather than differential expression magnitude",
+    "comments": "The Genomic Architecture Barrier hypothesis is elegant but relies on feature engineering choices that may not generalize; validation in functional assays remains crucial.",
+    "model_io": [
+      {
+        "model": "Ensemble classifier with SHAP decomposition",
+        "inputs": [
+          "evolutionary constraint",
+          "brain expression",
+          "network topology",
+          "Mendelian annotations",
+          "12 cross-database interaction terms"
+        ],
+        "outputs": [
+          "ALS gene probability scores",
+          "feature importance rankings"
+        ]
+      },
+      {
+        "model": "In silico drug-reversal simulation",
+        "inputs": [
+          "predicted disease-relevant genes",
+          "feature modifiability"
+        ],
+        "outputs": [
+          "pharmacological intervention feasibility"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "ALS gene identity is determined by genomic architecture convergence rather than expression magnitude",
+        "result": "Supported by SHAP decomposition; network centrality and evolutionary constraint emerged as dominant drivers"
+      },
+      {
+        "hypothesis": "Pharmacological correction of modifiable features alone cannot shift disease relevance (Genomic Architecture Barrier)",
+        "result": "Formal in silico prediction; not experimentally validated"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82660-x": {
+    "category": "Single Cell",
+    "task": "Assess whether single-cell foundation models encode causal regulatory logic vs. statistical co-expression",
+    "key_results": "Sparse autoencoders extracted 82,525 and 24,527 interpretable features (29\u201359% annotate to ontologies); only 1/66 transcription factors showed target-specific CRISPRi responses; most perturbed factors have <1 curated target among 6546 measured genes",
+    "comments": "Rigorous negative result highlighting fundamental assay limitations: target-specific recovery is ill-defined when perturbation panels are sparse relative to transcriptome size; claims about regulatory encoding depend critically on assay comprehensiveness.",
+    "model_io": [
+      {
+        "model": "TopK sparse autoencoders on Geneformer V2-316M",
+        "inputs": [
+          "residual-stream activations from all layers"
+        ],
+        "outputs": [
+          "82,525 sparse features"
+        ]
+      },
+      {
+        "model": "TopK sparse autoencoders on scGPT whole-human",
+        "inputs": [
+          "residual-stream activations"
+        ],
+        "outputs": [
+          "24,527 sparse features"
+        ]
+      },
+      {
+        "model": "Truncated SVD (capacity-matched control)",
+        "inputs": [
+          "same activations"
+        ],
+        "outputs": [
+          "rank 250\u2013403 reconstruction"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Foundation models encode causal regulatory logic beyond co-expression patterns",
+        "result": "Not supported; feature ablation disrupts target genes 35\u201367\u00d7 but not wider process; CRISPRi validation showed minimal target-specificity (1/66 TFs)"
+      },
+      {
+        "hypothesis": "Sparse features capture hidden regulatory information not accessible to linear decomposition",
+        "result": "Partially supported (sparsity aids interpretation) but not differential from low-rank approximation; regulatory specificity unresolved due to assay design limitations"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03517-1": {
+    "category": "Statistical Methods",
+    "task": "Risk-stratify occult cervical lymph node metastasis in preoperative cN0 papillary thyroid carcinoma",
+    "key_results": "CatBoost achieved AUC 0.907 (95% CI 0.877\u20130.933) in external validation; tumor size, age, and sex identified as dominant predictors via SHAP",
+    "comments": "Strong external validation and practical calibration; decision curve analysis supports clinical utility, though clinical implementation adoption rates remain uncertain.",
+    "model_io": [
+      {
+        "model": "CatBoost classifier",
+        "inputs": [
+          "clinical variables",
+          "ultrasonographic measurements",
+          "laboratory values"
+        ],
+        "outputs": [
+          "LNM risk score",
+          "AUC probability"
+        ]
+      },
+      {
+        "model": "Platt scaling + calibration",
+        "inputs": [
+          "raw model scores"
+        ],
+        "outputs": [
+          "calibrated probabilities"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Machine learning can accurately predict occult LNM using routine preoperative variables",
+        "result": "Confirmed with AUC 0.907 in external cohort; superior to candidate algorithms"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-67099-4": {
+    "category": "Algorithms",
+    "task": "Indoor positioning via Wi-Fi/PDR sensor fusion with error correction",
+    "key_results": "Mean localization errors 0.66\u20131.22 m; 25\u201332% improvement over EKF baseline; outperforms CNN-EKF and Transformer-EKF methods",
+    "comments": "Solid fusion engineering with controlled perturbations, but validation limited to synthetic PDR noise rather than raw smartphone inertial data.",
+    "model_io": [
+      {
+        "model": "Hybrid KNN-RF with bidirectional error correction",
+        "inputs": [
+          "Wi-Fi RSSI fingerprints",
+          "PDR estimates",
+          "step-length measurements"
+        ],
+        "outputs": [
+          "localization coordinates",
+          "uncertainty estimates"
+        ]
+      },
+      {
+        "model": "EKF fusion (baseline)",
+        "inputs": [
+          "Wi-Fi RSSI",
+          "PDR motion estimates"
+        ],
+        "outputs": [
+          "position estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hybrid KNN-RF with PDR-aided gating outperforms traditional EKF fusion",
+        "result": "Confirmed with 25\u201332% error reduction across three environments"
+      },
+      {
+        "hypothesis": "Proposed method exceeds deep learning fusion approaches (CNN-EKF, Transformer-EKF)",
+        "result": "Confirmed under trace-driven protocol with synthetic perturbations"
+      }
+    ]
+  },
+  "nature:10.1038/s44387-026-00167-2": {
+    "category": "ML Theory",
+    "task": "Incorporating scientific knowledge into generative AI foundations",
+    "key_results": "Framework for knowledge-guided GenAI; identification that pure scaling alone insufficient for scientific applications",
+    "comments": "Position paper arguing for hybrid knowledge-data approaches; lacks empirical validation of proposed framework effectiveness.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Scaling data and model size alone cannot address scientific application challenges",
+        "result": "Supported by empirical limitations observed in GenAI scientific applications"
+      },
+      {
+        "hypothesis": "Integrating scientific knowledge into GenAI foundations improves performance",
+        "result": "Framework proposed but not empirically validated in this paper"
+      }
+    ]
   }
 }
