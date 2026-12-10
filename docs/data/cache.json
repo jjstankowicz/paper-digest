@@ -803318,5 +803318,486 @@
         "result": "Framework proposed but not empirically validated in this paper"
       }
     ]
+  },
+  "hf:2612.15485": {
+    "category": "Vision",
+    "task": "Distractor-free 3D scene reconstruction from casual images",
+    "key_results": "Recovers occluded static content in presence of transient distractors; constructs Distract3D paired dataset for evaluation",
+    "comments": "Novel framing as feature completion in foundation model space elegantly sidesteps explicit distractor masking, though scalability to very dense distractors unclear.",
+    "model_io": [
+      {
+        "model": "DiFF3R (flow-matching + 3D foundation model)",
+        "inputs": [
+          "multi-view RGB images",
+          "distractor-corrupted tokens"
+        ],
+        "outputs": [
+          "distractor-free 3D reconstruction",
+          "novel view synthesis"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "3D foundation model representation space inherently supports identifying distractors and retrieving occluded content",
+        "result": "Confirmed: flow-matching in this space enables cross-view completion without inference-time distractor masks"
+      }
+    ]
+  },
+  "hf:2612.07627": {
+    "category": "Vision",
+    "task": "Object-centric world modeling with explicit geometry",
+    "key_results": "Reduces trajectory error vs. baselines; improves foreground mask overlap; higher accuracy on physical reasoning benchmarks",
+    "comments": "Using frozen segmentation masks and explicit 5D geometry is refreshingly simple yet effective, trading learned representations for interpretability.",
+    "model_io": [
+      {
+        "model": "MaskWM (causal tracker + Transformer dynamics predictor)",
+        "inputs": [
+          "video frames",
+          "frozen segmentation masks",
+          "frozen visual encoder features"
+        ],
+        "outputs": [
+          "per-object geometry (center, size, orientation, elongation)",
+          "per-object appearance features",
+          "future frame predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Mask-derived explicit geometry substantially reduces trajectory error compared to implicit geometric representations",
+        "result": "Confirmed: ablations show mask-derived geometry reduces error and complements appearance in physical reasoning"
+      }
+    ]
+  },
+  "hf:2612.10052": {
+    "category": "Systems",
+    "task": "Long-context training via adaptive memory refresh",
+    "key_results": "RefMem fits 3\u00d7 more context in training; serves 6\u00d7 more requests on inference; maintains accuracy on 160k-token sequences",
+    "comments": "Learning refresh policy via self-distillation then task rewards is elegant, but cross-task generalization of learned policy warrants investigation.",
+    "model_io": [
+      {
+        "model": "RefMem (recurrent KV-cache with learnable refresh policy)",
+        "inputs": [
+          "sequences up to 160k tokens",
+          "query vectors per layer/head"
+        ],
+        "outputs": [
+          "adapted KV cache",
+          "language model completions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Per-token re-assessment against latest query at window boundaries maintains accuracy while enabling sub-linear memory",
+        "result": "Confirmed: accuracy indistinguishable from full memory on six benchmarks with 3\u00d7 throughput gains"
+      }
+    ]
+  },
+  "hf:2612.14375": {
+    "category": "Generative",
+    "task": "Circumvent aesthetic censorship in text-to-image models",
+    "key_results": "A\u00b2-R1 achieves highest anti-aesthetic dimension score (4.124) and lowest HPSv3 (7.898); generalizes to unseen styles without unsafe generation",
+    "comments": "DAPO-trained prompt rewriting is pragmatic for frozen models, though the broader tension between safety and aesthetic pluralism remains.",
+    "model_io": [
+      {
+        "model": "A\u00b2-R1 (RL-trained prompt rewriter via DAPO)",
+        "inputs": [
+          "user text requests for anti-aesthetic images"
+        ],
+        "outputs": [
+          "positive-only prompts for frozen T2I generator"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Reinforcement learning can train a prompt rewriter to convert user requests into positive-only prompts that bypass aesthetic censorship",
+        "result": "Confirmed: outperforms base rewriters and negative guidance; transfers across generators; no spontaneous unsafe generation"
+      }
+    ]
+  },
+  "hf:2612.15467": {
+    "category": "LLM/Reasoning",
+    "task": "Mixed-depth serving of looped language models",
+    "key_results": "2.36\u00d7 throughput improvement over state-of-the-art; heterogeneous compute budgets accommodated; theory bounds approximation and optimization errors",
+    "comments": "Depth-specific low-rank adaptation elegantly exploits recurrence-depth trade-offs, though training overhead per depth tier needs clarification.",
+    "model_io": [
+      {
+        "model": "MixLoop (looped LM with depth-specific LoRA + loop-level scheduler)",
+        "inputs": [
+          "queries with heterogeneous user-specified compute budgets"
+        ],
+        "outputs": [
+          "language model completions at target recurrence depths"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Depth-specific adaptation enables independent tuning at each recurrence depth while sharing a recurrent backbone",
+        "result": "Confirmed: achieves higher throughput and lower latency for heterogeneous workloads; theoretical guarantees on cross-entropy reduction"
+      }
+    ]
+  },
+  "hf:2612.03679": {
+    "category": "LLM/Reasoning",
+    "task": "Lightweight context compression for retrieval-augmented generation",
+    "key_results": "Competitive RAG performance; high compression rates; extremely low latency; discriminates evidence from distractors in noise-intensive settings",
+    "comments": "Goal-aligned RL via answer quality and compression rate as unified signal is well-motivated; evidence-level analysis validates the approach.",
+    "model_io": [
+      {
+        "model": "LEAN (lightweight compressor with goal-aligned RL policy)",
+        "inputs": [
+          "retrieved documents",
+          "question prompts"
+        ],
+        "outputs": [
+          "compressed evidence-aware context"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Goal-aligned RL balances evidence preservation, compression rate, and latency better than heuristic or LLM-based approaches",
+        "result": "Confirmed: achieves competitive RAG with high compression and low latency; benefits increase at higher retrieval depth"
+      }
+    ]
+  },
+  "hf:2612.05870": {
+    "category": "LLM/Reasoning",
+    "task": "Distinguish hidden from erased knowledge in unlearning",
+    "key_results": "Relearning cost reveals facts are hidden, not removed; 15/24 clean-forget configurations relearn faster than invented facts; TOFU relearning at 16-31% original learning steps",
+    "comments": "Erasure Index provides a clever proxy for distinguishing removal from suppression, though relearning experiments assume forgetting is reversible.",
+    "model_io": [
+      {
+        "model": "Various unlearning methods (6 methods across 4B-8B models)",
+        "inputs": [
+          "forget/retain facts via fine-tuning",
+          "factual QA queries"
+        ],
+        "outputs": [
+          "unlearned model weights",
+          "relearning trajectory"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Relearning cost (steps to restore vs. steps to learn invented facts) distinguishes removed from hidden knowledge",
+        "result": "Confirmed on TOFU: facts relearn much faster than invented facts, indicating hiding not removal; on RWKU, all erasure-like cases show broken generation"
+      }
+    ]
+  },
+  "hf:2609.27461": {
+    "category": "Security",
+    "task": "Motion-based CAPTCHA defense against GUI agents",
+    "key_results": "Human accuracy 99.6% vs. best GUI agent 16.8% (near chance level); substantial human-agent gap; dynamic background camouflage is key difficulty",
+    "comments": "Motion as a temporal segregation problem is a clever architectural choice for hardness, though long-term robustness against improved temporal models uncertain.",
+    "model_io": [
+      {
+        "model": "MVCAP (hierarchical motion-defined CAPTCHA framework)",
+        "inputs": [
+          "video streams with dynamic backgrounds",
+          "three progressive motion levels (coherent, structural, biological)"
+        ],
+        "outputs": [
+          "target semantics encoded as motion-defined foreground structures"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Motion-defined foreground separated from dynamic background is recoverable only via temporal segregation, not static appearance",
+        "result": "Confirmed: human-agent gap 82.8%; foreground-only control shows dynamic camouflage (not format or interaction) is key difficulty"
+      }
+    ]
+  },
+  "hf:2612.14415": {
+    "category": "LLM/Reasoning",
+    "task": "Preserve complete evidence chains in KV-cache compression for multi-hop QA",
+    "key_results": "46.0% questions keep complete gold chain at 512 tokens (vs. 27.0% independent ranking); +13.32 F1 over same-scorer baseline; 1.16-1.84\u00d7 faster end-to-end serving",
+    "comments": "Composing chains via small scorer then prefilling decoder is a clean separation; reusable index amortizes indexing cost well.",
+    "model_io": [
+      {
+        "model": "ProofKV (chain composer + decoder with KV-budget constraint)",
+        "inputs": [
+          "document once into evidence index",
+          "question prompts",
+          "KV-byte budget"
+        ],
+        "outputs": [
+          "complete evidence chains",
+          "QA answers"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Composing complete evidence chains respects multi-hop structure better than scoring tokens independently",
+        "result": "Confirmed: 46% complete chains vs. 27% independent; +13.32 F1 improvement holds across five benchmarks and two decoders"
+      }
+    ]
+  },
+  "hf:2612.14376": {
+    "category": "LLM/Reasoning",
+    "task": "Prevent authority reversals in KV-cache compression",
+    "key_results": "AuthorityKV removes 91% reversals with provenance rules, 97% with injection detector; stops injected instructions on LongBench while preserving answers",
+    "comments": "Elegant training-free rule leveraging orchestrator-held metadata; raises deeper question of whether compression preserves instruction semantics.",
+    "model_io": [
+      {
+        "model": "AuthorityKV (rule-based span protection into any score-based compressor)",
+        "inputs": [
+          "protected spans (system/developer instructions)",
+          "demoted spans (user/tool/retrieval content)",
+          "original scorer rankings"
+        ],
+        "outputs": [
+          "authority-respecting compressed KV cache"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Prioritizing protected spans and evicting demoted spans first reverses authority violations silent in score-only compression",
+        "result": "Confirmed: removes 91% reversals with chat roles and provenance; 97% with injection detection; zero with annotated boundaries"
+      }
+    ]
+  },
+  "hf:2612.12549": {
+    "category": "Generative",
+    "task": "Parameter-efficient few-step diffusion distillation via weight direction",
+    "key_results": "SOTA FID on COCO 2014/2017 (one-step); SOTA VBench Total Scores (four-step video); trains only ~10% DiT parameters; scales to 33B MiniMax-H3",
+    "comments": "Low-rank rotation factorization of direction changes is well-motivated and interpretable; composability with ControlNet and other pipelines is valuable.",
+    "model_io": [
+      {
+        "model": "WaDi (LoRaD low-rank rotations + VSD integration)",
+        "inputs": [
+          "multi-step teacher diffusion model",
+          "few-step generation task"
+        ],
+        "outputs": [
+          "one/few-step image/video generator"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Weight direction dominates norm in diffusion distillation; low-rank rotation structure captures this efficiently",
+        "result": "Confirmed: LoRaD achieves SOTA with ~10% parameters on image, ~20% on video; direction changes are low-rank; norm changes minimal"
+      }
+    ]
+  },
+  "hf:2612.08720": {
+    "category": "LLM/Reasoning",
+    "task": "Test natural language as causal channel for model refusal via neuron write-back",
+    "key_results": "Human sentences move refusal by \u03c1=+0.612 at layer 20; written NLA direction raises refusal 38%\u219270% on hedged replies; placebos/ActAdd move +0.000",
+    "comments": "Pre-registered evaluation and in-subspace controls are rigorous; writing-back NLA readings provides good faithfulness check, though failure on Gemma-3 flags brittleness.",
+    "model_io": [
+      {
+        "model": "Natural Language Autoencoder (NLA) write-back via reconstructor injection",
+        "inputs": [
+          "contrasting English descriptions of refusal",
+          "layer-specific activations"
+        ],
+        "outputs": [
+          "refusal behavior shifts",
+          "GSM8K accuracy preservation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Human-authored English descriptions of refusal, written back through NLA reconstructor, causally move refusal more than placebos",
+        "result": "Confirmed on Qwen2.5: human sentences +0.612/+0.412, placebos +0.000, NLA-written direction +0.756; fails on Gemma-3; retraining removes terms"
+      }
+    ]
+  },
+  "hf:2611.41415": {
+    "category": "Vision",
+    "task": "Streaming 3D point tracking from monocular video under causal constraints",
+    "key_results": "Tracks 256 points at 17 FPS under 10 GB VRAM; zero lookahead latency; competitive with offline/sliding-window methods on four datasets",
+    "comments": "Hybrid long-short-term memory and 2D-3D coupling are principled solutions to streaming geometry instability; real-time performance on 384\u00d7512 is strong.",
+    "model_io": [
+      {
+        "model": "StreamTAP3D (hybrid memory + coupled 2D-3D architecture)",
+        "inputs": [
+          "monocular RGB video stream (causally, frame-by-frame)",
+          "query 3D points"
+        ],
+        "outputs": [
+          "tracked 3D point trajectories",
+          "2D-3D consistency predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hybrid long-short-term memory plus geometry-independent 2D guidance stabilizes 3D refinement under online geometry noise",
+        "result": "Confirmed: StreamTAP3D competitive with offline methods under zero lookahead and constant memory; 2D-3D coupling promotes consistency"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83310-y": {
+    "category": "Cell Division/Cycle",
+    "task": "Characterize five-gene S-phase replication program during mouse liver regeneration",
+    "key_results": "Hells, Esco2, Mcm5, Mcm6, and Rad51 showed peak expression at 36\u201348 h post-hepatectomy; panel co-varies with nucleotide-synthesis genes in cycling hepatocytes",
+    "comments": "Comprehensive cross-dataset integration is methodologically sound, but the conclusion that this five-gene panel represents a distinct program is weakened by comparable behavior to matched replication control genes and lack of optimized panel size.",
+    "model_io": [
+      {
+        "model": "Mouse partial hepatectomy regeneration",
+        "inputs": [
+          "bulk RNA-seq (GSE70593, GSE167034, GSE278618)",
+          "single-cell data (GSE151309)",
+          "spatial transcriptomics (LISTA Stereo-seq)"
+        ],
+        "outputs": [
+          "five-gene panel scores",
+          "metabolic associations",
+          "spatial correlation",
+          "virtual knockout effects"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Five-gene panel describes an S-phase-associated program with behavior comparable to other S-phase genes",
+        "result": "Panel score peak at 36\u201348 h; within-cycling-cell nucleotide correlations range 0.420\u20130.764; virtual knockouts affect 33\u201346 genes"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81854-7": {
+    "category": "Statistical Methods",
+    "task": "Evaluate how protocol choices affect gene regulatory network inference from single-cell foundation models",
+    "key_results": "Candidate/reference gene sets moved positive base rate 740-880-fold per tissue; interpolation inflated precision-recall area median 3.7-fold; 38 readouts spanned 2.6-fold in AP; published scGPT attention ranked transcription factors no better than random",
+    "comments": "Demonstrates that reported benchmark performance is largely dominated by evaluation protocol rather than true model capability\u2014a critical meta-scientific finding requiring standardized reporting.",
+    "model_io": [
+      {
+        "model": "Gene regulatory network readouts",
+        "inputs": [
+          "Geneformer attention",
+          "scGPT attention",
+          "co-expression",
+          "other network inference methods"
+        ],
+        "outputs": [
+          "transcription-factor target rankings",
+          "precision-recall curves"
+        ]
+      },
+      {
+        "model": "Evaluation protocol variations",
+        "inputs": [
+          "different candidate gene sets",
+          "reference network definitions",
+          "evaluation metrics"
+        ],
+        "outputs": [
+          "average precision scores",
+          "ranking order changes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Foundation model readouts genuinely capture gene regulatory structure",
+        "result": "Not supported; apparent signal attributable to transcription-factor-enriched gene panels and evaluation protocol artifacts"
+      },
+      {
+        "hypothesis": "Published evaluation protocols adequately control for base rates",
+        "result": "Contradicted; 21 audited studies lacked base-rate normalization, inflating reported performance"
+      }
+    ]
+  },
+  "nature:10.1038/s41534-026-01419-4": {
+    "category": "Quantum",
+    "task": "Efficient direct quantum state tomography using fan-out measurement architecture",
+    "key_results": "Constant circuit depth independent of system size; four-qubit reconstruction and 20-qubit GHZ fidelity estimation demonstrated; improved efficiency over standard tomography with error mitigation",
+    "comments": "Scalable approach is promising but demonstration limited to superconducting platform; generalization to other quantum platforms requires validation.",
+    "model_io": [
+      {
+        "model": "Fan-out coupling architecture with strong-measurement estimation",
+        "inputs": [
+          "system qubits",
+          "meter qubit",
+          "measurement basis selection"
+        ],
+        "outputs": [
+          "density-matrix elements",
+          "GHZ-state fidelity",
+          "reconstructed quantum state"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Involutory fan-out coupling enables straightforward noise scaling for error mitigation",
+        "result": "Confirmed\u2014demonstrated on IBM Quantum Platform with consistent results vs. standard tomography"
+      },
+      {
+        "hypothesis": "Circuit depth remains constant independent of system size",
+        "result": "Confirmed\u2014validated up to 20 qubits"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83465-8": {
+    "category": "Quantum",
+    "task": "Control quantum synchronization in van der Pol oscillator via Kerr nonlinearity",
+    "key_results": "Kerr interaction drives saddle-node bifurcation transforming bistable to monostable dynamics; linear dependence of critical squeezing strength on Kerr parameter; synchronization boundary distinct from photon-statistics crossover",
+    "comments": "Provides practical control guidelines for quantum synchronization across multiple platforms, though the relationship between classical bifurcations and quantum manifestations could benefit from deeper mechanistic explanation.",
+    "model_io": [
+      {
+        "model": "Squeezed quantum van der Pol oscillator with Kerr nonlinearity",
+        "inputs": [
+          "squeezing parameter",
+          "Kerr nonlinearity strength",
+          "drive frequency"
+        ],
+        "outputs": [
+          "phase-locking behavior",
+          "spectral broadening",
+          "photon statistics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Kerr nonlinearity produces amplitude-dependent frequency shift driving bifurcation",
+        "result": "Confirmed\u2014transition from bistable to monostable dynamics observed"
+      },
+      {
+        "hypothesis": "Synchronization boundary coincides with super/sub-Poissonian crossover",
+        "result": "Refuted\u2014boundaries do not coincide, indicating distinct quantum state properties"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83860-1": {
+    "category": "Applied Physics",
+    "task": "Develop interpretation framework for microwave pulmonograms in respiratory monitoring",
+    "key_results": "Mathematical framework calculates relative permittivity changes accounting for geometric and air-inflow effects; simultaneous multi-frequency pulmonogram recording demonstrated experimentally",
+    "comments": "Addresses practical clinical implementation barrier, but validation on larger patient cohorts and comparison with standard respiratory diagnostics needed for clinical adoption.",
+    "model_io": [
+      {
+        "model": "Radio-wave respiratory monitoring system with multi-frequency capability",
+        "inputs": [
+          "microwave pulses across radio-frequency band",
+          "chest geometry",
+          "lung air volume"
+        ],
+        "outputs": [
+          "amplitude pulmonograms",
+          "phase pulmonograms",
+          "relative permittivity changes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-frequency pulmonogram recording improves respiratory signal interpretation",
+        "result": "Supported\u2014experimental verification demonstrates potential of simultaneous multi-frequency approach"
+      }
+    ]
   }
 }
