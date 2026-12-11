@@ -805409,5 +805409,657 @@
         "result": "Refuted: dynamical stress reorganization governs nonlinear evolution, not near-field effects alone"
       }
     ]
+  },
+  "hf:2612.16694": {
+    "category": "Vision",
+    "task": "Accelerating local image edits via sparse token inference",
+    "key_results": "2.24-2.35\u00d7 speedup on local edits; 4.37\u00d7 combined with temporal caching; works without retraining",
+    "comments": "Novel drift-correction mechanism elegantly addresses the prediction divergence problem in sparse execution, though applicability to non-local edits remains unclear.",
+    "model_io": [
+      {
+        "model": "SLICE (Sparse Localized Inference for Context-Aware Editing)",
+        "inputs": [
+          "source image tokens",
+          "edit specification"
+        ],
+        "outputs": [
+          "edited image tokens"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Comparing predicted velocity with reconstruction velocity can identify edit-relevant tokens",
+        "result": "Confirmed; enables selective token processing with competitive quality"
+      },
+      {
+        "hypothesis": "Occasional dense evaluations can serve as drift measurements for sparse step correction",
+        "result": "Confirmed; sparse steps guided by measured drift maintain editing quality"
+      }
+    ]
+  },
+  "hf:2612.17132": {
+    "category": "Agents/RL",
+    "task": "Real-time vision-language-action policy inference for robot control",
+    "key_results": "Latency reduced from 4.18s to 31.3ms on RTX 4090; outperforms asynchronous VLA baselines on Kinetix, Meta-World, and real conveyor-picking",
+    "comments": "Tight coupling between world-model accuracy and latency is a fundamental bottleneck; horizon-conditioned forecasting is an elegant solution but shifts complexity from VLA to world model.",
+    "model_io": [
+      {
+        "model": "WM4VLA (World Model + VLA pipeline)",
+        "inputs": [
+          "current observation",
+          "execution schedule",
+          "committed actions"
+        ],
+        "outputs": [
+          "next action chunk",
+          "forecasted observation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Forecasting execution-time observations before VLA inference reduces observation-execution misalignment",
+        "result": "Confirmed; execution-aligned schedule outperforms stale observation baselines"
+      },
+      {
+        "hypothesis": "Horizon-conditioned world model directly forecasting target horizon improves latency-accuracy trade-off",
+        "result": "Confirmed; enables 133\u00d7 acceleration from 4.18s to 31.3ms"
+      }
+    ]
+  },
+  "hf:2612.13194": {
+    "category": "Vision",
+    "task": "Feed-forward stylization of 3D Gaussian avatars in artistic styles",
+    "key_results": "Sub-second inference; higher style fidelity and identity preservation than optimization-based methods; supports style mixing and per-region control",
+    "comments": "Token modulation via discrete tokenizer is elegant for style transfer, but the reliance on a generative data engine raises questions about scalability to unseen artistic styles.",
+    "model_io": [
+      {
+        "model": "TokenBrush (tokenizer + style-modulated decoder)",
+        "inputs": [
+          "3D Gaussian avatar",
+          "style token",
+          "strength parameter"
+        ],
+        "outputs": [
+          "stylized 3D Gaussians"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Discrete content tokens preserve identity while style tokens enable redrawing without retraining",
+        "result": "Confirmed; single model handles multiple learned styles with identity preservation"
+      },
+      {
+        "hypothesis": "Generative data engine can produce sufficient paired training data for consistent stylization",
+        "result": "Confirmed; 2000+ synthetic paired samples enable competitive style fidelity"
+      }
+    ]
+  },
+  "hf:2612.16400": {
+    "category": "LLM/Reasoning",
+    "task": "Grounding procedural skill use in explicit belief state for LLM agents",
+    "key_results": "98.8% success on ALFWorld, 90.3 on WebShop; uses fewest environment steps; state-of-the-art over RAG baselines",
+    "comments": "Belief-grounding is intuitive and effective, but natural-language belief inference from observations may accumulate errors in long-horizon tasks.",
+    "model_io": [
+      {
+        "model": "B-MEM (Belief-state grounded skill adapter)",
+        "inputs": [
+          "retrieved skill",
+          "environment observation",
+          "action history",
+          "natural-language belief"
+        ],
+        "outputs": [
+          "adapted execution guidance",
+          "updated belief"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Explicit belief state enables assessment of skill applicability and utility",
+        "result": "Confirmed; belief-grounded adaptation achieves highest success rates with fewest steps"
+      },
+      {
+        "hypothesis": "Belief-based skill adaptation can be learned via RL for improved reliability",
+        "result": "Confirmed; RL training reaches 98.8% on ALFWorld, state-of-the-art"
+      }
+    ]
+  },
+  "hf:2612.07307": {
+    "category": "Benchmark",
+    "task": "Evaluating code-review task performance and maintainability beyond test passing",
+    "key_results": "90.2% patches compile; 51.5% test-passing patches fail maintainability review; Claude Fable 5.2 and GPT-6.1 Terra reach 71-72% unanimous approval",
+    "comments": "Separating test-passing from maintainability is crucial and reveals large performance gaps; three-judge consensus is stringent but validates real-world utility.",
+    "model_io": [
+      {
+        "model": "13 LLM code agents (Claude, GPT, Kimi variants)",
+        "inputs": [
+          "code repository",
+          "review feedback",
+          "test suite"
+        ],
+        "outputs": [
+          "edited code patch"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Test-passing performance is decoupled from code maintainability",
+        "result": "Confirmed; 90.2% compile but only 43.8% earn unanimous maintainability approval"
+      },
+      {
+        "hypothesis": "LLM judges from diverse families can reliably assess maintainability beyond syntax",
+        "result": "Confirmed; three-judge consensus identifies partial migrations, thin wrappers, silent bugs"
+      }
+    ]
+  },
+  "hf:2609.38492": {
+    "category": "Systems",
+    "task": "Formalizing computational group theory algorithms in Lean 4 with machine-checked proofs",
+    "key_results": "100 machine-checked theorems (zero sorry); formalized Schreier-Sims, BSGS sifting, partition refinement, 26 sporadic simple group factorizations",
+    "comments": "Remarkable achievement in formalizing complex operational algorithms, but limited practical impact unless Lean 4 extraction improves performance relative to GAP.",
+    "model_io": [
+      {
+        "model": "gap-lean4-port formalization framework",
+        "inputs": [
+          "permutation groups",
+          "stabilizer chains",
+          "partition structures"
+        ],
+        "outputs": [
+          "machine-checked theorems",
+          "verified algorithms"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Schreier-Sims algorithm can be fully formalized with invariant preservation proofs",
+        "result": "Confirmed; siftFull_fixes_all_basePoints and membershipTestKnownBase_iff_mem verified"
+      },
+      {
+        "hypothesis": "Sporadic simple group constructions can be verified without custom axioms",
+        "result": "Confirmed; all 26 group factorizations verified using only Lean 4 standard foundations"
+      }
+    ]
+  },
+  "hf:2612.16118": {
+    "category": "Vision",
+    "task": "Reducing hallucination in remote sensing image change captioning via semantic grounding",
+    "key_results": "S_m^* = 79.79 and 88.91 on LEVIR-CC and WHU-CDC; hallucination (CHAIR_i) reduced to 8.72% and 10.87%",
+    "comments": "Adaptation of CHAIR metric to change captioning is valuable; asymmetric 'addition/removal' decomposition effectively handles directional ambiguity in overhead imagery.",
+    "model_io": [
+      {
+        "model": "TrustCC (VLM-grounded + asymmetric change decoder)",
+        "inputs": [
+          "bi-temporal remote sensing images"
+        ],
+        "outputs": [
+          "change description caption"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "VLM semantic priors can ground visual features to reduce object hallucination",
+        "result": "Confirmed; semantic grounding reduces CHAIR_i to 8.72%-10.87%"
+      },
+      {
+        "hypothesis": "Asymmetric change operators ('addition'/'removal') improve transition modeling over symmetric operators",
+        "result": "Confirmed; achieves competitive S_m^* with hallucination suppression"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80304-2": {
+    "category": "Protein Dynamics",
+    "task": "Characterize catalytic mechanism of intrinsically disordered protein domain in microtubule polymerization",
+    "key_results": "284-amino acid CKAP2 disordered domain catalyzes both microtubule polymerization and depolymerization without direct tubulin binding; mechanism is transition-state-based rather than conventional",
+    "comments": "Challenges the central dogma that enzymatic catalysis requires stable 3D structure; mechanism details remain to be fully elucidated.",
+    "model_io": [
+      {
+        "model": "CKAP2 disordered domain",
+        "inputs": [
+          "tubulin",
+          "microtubules"
+        ],
+        "outputs": [
+          "polymerized microtubules",
+          "depolymerized microtubules"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Intrinsically disordered domains can function as catalysts despite lacking stable structure",
+        "result": "Confirmed: CKAP2 domain catalyzes microtubule dynamics without folded active site"
+      }
+    ]
+  },
+  "nature:10.1038/s41556-026-02149-7": {
+    "category": "Development",
+    "task": "Demonstrate mechanosignaling propagation by AT1 epithelial cells in lung homeostasis",
+    "key_results": "Reversible bronchial ligation alters AT1 cell transcriptomics and niche fate via integrin/TGF-\u03b2 signaling; AT1 mechanosensing perturbation induces persistent endothelial cell state; defective in human lung disease",
+    "comments": "The identification of AT1 cells as mechanosensing nodes propagating signals through intercellular networks is innovative, though the reversibility of mechanical perturbation and long-term tissue consequences require further exploration.",
+    "model_io": [
+      {
+        "model": "In vivo reversible bronchial ligation model",
+        "inputs": [
+          "unilateral respiratory motion modulation"
+        ],
+        "outputs": [
+          "AT1 cell transcriptomic changes",
+          "altered capillary endothelial fate",
+          "changed alveolar homeostasis"
+        ]
+      },
+      {
+        "model": "AT1-capillary endothelial communication",
+        "inputs": [
+          "AT1 mechanosignaling perturbation"
+        ],
+        "outputs": [
+          "integrin/TGF-\u03b2 network activation",
+          "endothelial state transition",
+          "altered intercellular signaling"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AT1 cells propagate mechanical signals to regulate niche cell fate and tissue function",
+        "result": "Confirmed: mechanical perturbation of AT1 induces persistent endothelial phenotype via integrin/TGF-\u03b2"
+      },
+      {
+        "hypothesis": "Altered AT1 mechanosensing is relevant in human lung disease",
+        "result": "Supported: AT1 mechanosignaling and intercellular communication are altered in human lung diseases"
+      }
+    ]
+  },
+  "nature:10.1038/s41592-026-03388-0": {
+    "category": "Cell Signaling",
+    "task": "Enable concurrent label-free imaging of motion, metabolism and molecular composition via deep learning",
+    "key_results": "DL-LMVI simultaneously maps intracellular dynamics, redox state and molecular composition; reveals molecular basis of dynamic signatures and regional covariation of dynamics and redox state in multicellular systems",
+    "comments": "The integration of three complementary optical modalities with multitask deep learning is technically sophisticated, though validation against standard techniques (e.g., FACS for redox) would strengthen claims.",
+    "model_io": [
+      {
+        "model": "Deep learning-enabled label-free multimodal volumetric imaging (DL-LMVI)",
+        "inputs": [
+          "full-field OCT",
+          "two-photon autofluorescence",
+          "dual-color stimulated Raman scattering"
+        ],
+        "outputs": [
+          "3D motion maps",
+          "redox metabolism (optical state)",
+          "molecular composition",
+          "denoised/segmented subcellular features"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Integrating dynamic, metabolic and compositional contrasts reveals functional phenotypes inaccessible from dynamics alone",
+        "result": "Supported: DL-LMVI molecularly anchors dynamic signatures to redox state in living cells and multicellular systems"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81546-2": {
+    "category": "Cell Signaling",
+    "task": "Elucidate mechanisms of coumarin analog SU5 in metabolic steatohepatitis treatment",
+    "key_results": "SU5 reduces hepatic lipid accumulation, inflammation and fibrosis; activates AKT/Nrf2 pathway with upregulation of GPx1 and HO-1",
+    "comments": "Network pharmacology integration with genetic validation (AKT/Nrf2 knockdown) is rigorous, though the selectivity of SU5 for AKT/Nrf2 versus other targets requires broader characterization.",
+    "model_io": [
+      {
+        "model": "MASH models treated with SU5",
+        "inputs": [
+          "SU5 coumarin analog"
+        ],
+        "outputs": [
+          "AKT phosphorylation",
+          "Nrf2 nuclear translocation",
+          "GPx1 upregulation",
+          "HO-1 upregulation",
+          "reduced hepatic lipid",
+          "reduced inflammation",
+          "reduced fibrosis"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AKT/Nrf2 signaling is the key target of SU5 in MASH",
+        "result": "Confirmed: AKT or Nrf2 knockdown abolishes SU5 protective effects"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82845-4": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Induce metabolic collapse in pancreatic cancer via dual inhibition",
+    "key_results": "Combined auranofin (oxidative stress) and syrosingopine (lactate transporter inhibition) directs pancreatic cancer cells to apoptosis in vitro and in vivo",
+    "comments": "The rationale for synergy\u2014ROS elevation plus metabolic acidification\u2014is mechanistically sound, but quantitative apoptosis rates and in vivo efficacy metrics are not provided.",
+    "model_io": [
+      {
+        "model": "Pancreatic cancer cell lines and xenografts",
+        "inputs": [
+          "Auranofin (ROS inducer)",
+          "Syrosingopine (MCT1/MCT4 inhibitor)"
+        ],
+        "outputs": [
+          "oxidative stress",
+          "lactate export inhibition",
+          "intracellular acidification",
+          "cancer cell apoptosis"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Simultaneous ROS induction and lactate transporter inhibition synergistically induce apoptosis",
+        "result": "Confirmed: combination shows high biological activity in pancreatic cancer models"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11398-z": {
+    "category": "Development",
+    "task": "Characterize mTOR-dependent macropinocytosis for nutrient acquisition in developing epidermis",
+    "key_results": "Periderm exhibits developmental wave of macropinocytosis forming SNACs; mTOR integrates nutrient and developmental signals; macropinocytosis produces metabolically relevant lipids and enhances survival when gut-compromised",
+    "comments": "The identification of a nutrient-sensing epidermis filling a metabolic gap during yolk depletion and gut development is novel and physiologically compelling.",
+    "model_io": [
+      {
+        "model": "Developing zebrafish epidermis",
+        "inputs": [
+          "developmental stage progression",
+          "extracellular nutrients"
+        ],
+        "outputs": [
+          "macropinocytosis wave",
+          "SNACs (endo-lysosomal compartments)",
+          "lipid production"
+        ]
+      },
+      {
+        "model": "mTOR signaling in periderm",
+        "inputs": [
+          "developmental signals",
+          "nutrient availability"
+        ],
+        "outputs": [
+          "SNAC biogenesis",
+          "macropinocytosis amplification"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "mTOR integrates developmental and nutrient signals to drive epidermal macropinocytosis",
+        "result": "Confirmed: mTOR modulates SNAC biogenesis and nutrient-driven macropinocytosis"
+      },
+      {
+        "hypothesis": "Periderm macropinocytosis compensates for yolk depletion and underdeveloped gut",
+        "result": "Supported: lipidomics and survival data show metabolic lipid production and enhanced survival in gut-compromised animals"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-78166-1": {
+    "category": "Genomics",
+    "task": "Characterize DNA methylation patterns as stable biomarker for PDAC molecular subtypes",
+    "key_results": "Four distinct methylation clusters identified in 62 patient-derived organoids; methylation signatures aligned with differentiation status and tumor heterogeneity",
+    "comments": "Uses organoid models for epigenetic profiling, but lacks functional validation or independent external cohort testing.",
+    "model_io": [
+      {
+        "model": "Differential methylation analysis and unbiased clustering",
+        "inputs": [
+          "DNA methylation array data from 62 PDAC patient-derived organoids"
+        ],
+        "outputs": [
+          "four methylation-based clusters",
+          "basal-like vs classical hypermethylation patterns"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "DNA methylation patterns more stably delineate PDAC subtypes than transcriptomic data",
+        "result": "Four distinct methylation clusters reflect PDAC heterogeneity and biological processes linked to differentiation status"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83577-1": {
+    "category": "Network Biology",
+    "task": "Predict multiplayer game match outcomes from player roles and team composition",
+    "key_results": "61.28% accuracy vs 58.29% for best comparison method on chronologically split test set from 320M League of Legends matches",
+    "comments": "Novel application of transformers to team dynamics, though real-world applicability beyond gaming is limited.",
+    "model_io": [
+      {
+        "model": "Transformer architecture with assignment-conditioned representations",
+        "inputs": [
+          "participant past longitudinal choices and outcomes",
+          "current team composition",
+          "opposing team configuration"
+        ],
+        "outputs": [
+          "match win probability"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Joint modeling of individual proficiency and team congruency improves outcome prediction over methods considering only one factor",
+        "result": "Transformer model outperforms comparison methods; scaling and ablation studies support architectural contributions"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03523-3": {
+    "category": "Statistical Methods",
+    "task": "Classify Parkinson's disease from EEG using neuromorphic hierarchical resonance networks",
+    "key_results": "98.1%, 96.8%, 95.7% accuracies on UCSD, UNM, Iowa datasets; 97.1% with multi-dataset training using 1.07M parameters",
+    "comments": "Strong cross-dataset performance suggests clinical potential, though UPDRS-III stratification analysis details are underdescribed.",
+    "model_io": [
+      {
+        "model": "Neuromorphic Hierarchical Resonance Network (NHRN)",
+        "inputs": [
+          "EEG signals",
+          "multi-scale temporal features",
+          "spectral-temporal patterns"
+        ],
+        "outputs": [
+          "PD classification",
+          "UPDRS-III-stratified performance metrics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-scale adaptive resonance mechanisms capture non-linear EEG dynamics associated with PD motor dysfunction",
+        "result": "NHRN achieves 95.7-98.1% accuracy across three independent cohorts; performance improves with symptom severity"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11413-3": {
+    "category": "Statistical Methods",
+    "task": "Establish principled guidelines for robust multi-omics machine learning modeling",
+    "key_results": "Ten practical guidelines covering workflow from biological question definition through model interpretation and validation",
+    "comments": "Valuable methodological review addressing reproducibility crisis in multi-omics ML, but primarily normative rather than empirically validated.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Systematic adherence to data integration and validation principles prevents overfitting and improves generalizability in multi-omics models",
+        "result": "Guidelines emphasize data leakage prevention, independent validation, and biological interpretability over benchmark performance"
+      }
+    ]
+  },
+  "nature:10.1038/s44324-026-00142-0": {
+    "category": "Genomics",
+    "task": "Define molecular mechanisms linking obesity and environmental factors to endometrial cancer risk via multi-omics",
+    "key_results": "No concrete results presented; perspective article outlining research agenda",
+    "comments": "Prospective commentary identifying knowledge gaps; requires empirical multi-omics studies to generate specific findings.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-omics integration reveals intersecting molecular pathways through which obesity and environmental factors drive endometrial cancer",
+        "result": "Research direction identified but no results reported"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79622-8": {
+    "category": "Statistics/Probability",
+    "task": "Multi-criteria crop selection under climate uncertainty via fuzzy aggregation and VIKOR decision-making",
+    "key_results": "IFZNBM-VIKOR framework identifies quinoa as optimal crop for Pakistan's southern region under heat and water stress; sensitivity analyses confirm robustness across parameter values",
+    "comments": "Well-structured fuzzy decision framework with explicit uncertainty modeling, but validation limited to expert opinion and hypothetical climate scenarios without empirical yield data.",
+    "model_io": [
+      {
+        "model": "IFZNBM-VIKOR hybrid MAGDM framework",
+        "inputs": [
+          "expert evaluations (membership, non-membership, hesitation)",
+          "reliability weights",
+          "crop criteria (heat tolerance, water requirement, yield stability)"
+        ],
+        "outputs": [
+          "crop alternative rankings",
+          "compromise solution index"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Integrating expert reliability into aggregation produces more robust group decisions than unweighted averaging",
+        "result": "Comparative analyses confirm consistent alternative rankings across tested weighting approaches"
+      },
+      {
+        "hypothesis": "Intuitionistic fuzzy Z-numbers can represent heterogeneous expert assessment quality in a single aggregated expression",
+        "result": "IFZNBM operator successfully encodes membership, non-membership, hesitation, and reliability simultaneously"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81521-x": {
+    "category": "Algorithms",
+    "task": "Hybrid action-space task offloading in edge\u2013cloud computing via parameterised DDPG",
+    "key_results": "Achieves 1.027 s mean latency under nominal conditions; 18.8% task failure rate under 8\u00d7 failure intensity vs. 20.3\u201349.8% for other learning baselines",
+    "comments": "Well-motivated hybrid action formulation with comprehensive robustness analysis, but comparison to well-tuned heuristics suggests limited practical advantage in stable conditions.",
+    "model_io": [
+      {
+        "model": "Hybrid DDPG with Gumbel-Softmax destination head and destination-conditioned ratio head",
+        "inputs": [
+          "task characteristics (size, deadline)",
+          "edge server states (queue, failure rate)",
+          "network bandwidth",
+          "failure indicators"
+        ],
+        "outputs": [
+          "discrete destination choice",
+          "continuous offloading ratio",
+          "action value estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Explicit failure-aware state and fail-over model improves robustness to server failures",
+        "result": "Hybrid DDPG maintains lowest relative degradation when failure intensity increases 8-fold"
+      },
+      {
+        "hypothesis": "Hybrid action formulation handles trade-offs between discrete and continuous decisions better than standard DDPG",
+        "result": "Proposed method outperforms standard DDPG and P-DQN; Pareto front achieved with energy-latency trade-offs"
+      }
+    ]
+  },
+  "nature:10.1038/s44407-026-00118-w": {
+    "category": "ML Theory",
+    "task": "Full-field air-pollution reconstruction from sparse urban observations using generative and deterministic deep learning with transfer to real-world data",
+    "key_results": "Diffusion-based generative model and deterministic baselines achieve high structural similarity on simulated test data; data augmentation enables transfer to real-world Paris observations (9\u201328 stations) without fine-tuning",
+    "comments": "Practical end-to-end pipeline bridging simulation-based training and real-world deployment, but evaluation metrics (structural similarity) may not capture pollutant exposure accuracy critical for public-health applications.",
+    "model_io": [
+      {
+        "model": "Diffusion-based generative model, deterministic deep learning baselines",
+        "inputs": [
+          "sparse monitoring-station observations of NO2, O3, PM2.5, PM10"
+        ],
+        "outputs": [
+          "full-field pollution reconstructions",
+          "spatial concentration maps"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Generative models produce less constrained reconstructions that capture spatial variability better than deterministic models under noisy, sparse observations",
+        "result": "Both model types achieve comparable structural similarity; generative framework demonstrates potential for uncertainty quantification (not explicitly reported)"
+      },
+      {
+        "hypothesis": "Data augmentation from simulated training enables zero-shot transfer to real-world observations without fine-tuning",
+        "result": "Confirmed\u2014models generalize beyond training period without retraining, though absolute accuracy against real observations not quantified"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-78222-w": {
+    "category": "Applied Physics",
+    "task": "Develop patient-specific compensator for uniform dose delivery in total body irradiation",
+    "key_results": "Lead ball sheet (0.3 mm diameter) reduced dose standard deviation to 5.58 cGy with 0.89 transmission; LBC reduced head dose inhomogeneity by 24% and neck SD to 0.8% versus conventional methods",
+    "comments": "The 3D-printed mold approach achieves sub-millimeter dose modulation resolution, demonstrating practical improvement over flat lead sheets for anatomically complex targets.",
+    "model_io": [
+      {
+        "model": "Patient-specific lead ball compensator (LBC)",
+        "inputs": [
+          "patient contour",
+          "prescribed dose",
+          "5 lead ball sizes (0.3\u20132.0 mm)"
+        ],
+        "outputs": [
+          "dose distribution map",
+          "relative transmission factor",
+          "dose uniformity (SD)"
+        ]
+      },
+      {
+        "model": "Validation comparison (anthropomorphic phantom)",
+        "inputs": [
+          "TBI-w/o-C, TBI-w-C, TBI-w-LBC setups"
+        ],
+        "outputs": [
+          "EBT4 film dose maps",
+          "OSL dosimeter point measurements"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "0.3 mm lead balls optimize dose uniformity and transmission balance",
+        "result": "Confirmed: lowest SD (5.58 cGy) and highest transmission (0.89) versus larger diameters"
+      }
+    ]
+  },
+  "nature:10.1038/s41592-026-03366-6": {
+    "category": "Gene Regulation",
+    "task": "Identify context-dependent RNA colocalization networks from spatial transcriptomics",
+    "key_results": "SCRIN reconstructs cell- and tissue-specific RNA colocalization networks with high precision; RNA colocalization patterns dynamically reorganize during embryonic development and rewire upon physiological perturbations",
+    "comments": "Novel approach to post-transcriptional control via subcellular RNA organization; hypergeometric testing provides statistical rigor but computational complexity for large-scale datasets not fully discussed.",
+    "model_io": [
+      {
+        "model": "SCRIN (Subcellular Colocalized RNA Interaction Network)",
+        "inputs": [
+          "high-resolution spatial transcriptomics data",
+          "RNA species abundance at subcellular locations"
+        ],
+        "outputs": [
+          "context-dependent RNA colocalization networks",
+          "local enrichment scores for RNA pairs",
+          "spatiotemporal reorganization maps"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "RNA colocalization networks are context-dependent and linked to gene function and biological processes",
+        "result": "Confirmed: networks reorganize during development and respond to physiological perturbations"
+      },
+      {
+        "hypothesis": "Subcellular RNA interactions represent a regulated layer of post-transcriptional control",
+        "result": "Supported: colocalization patterns show dynamic, adaptive rewiring behavior"
+      }
+    ]
   }
 }
