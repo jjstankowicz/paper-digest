@@ -803799,5 +803799,729 @@
         "result": "Supported\u2014experimental verification demonstrates potential of simultaneous multi-frequency approach"
       }
     ]
+  },
+  "hf:2612.14777": {
+    "category": "Generative",
+    "task": "Consistent object appearance in generative video rendering across views and time",
+    "key_results": "State-of-the-art object consistency and camera following on PROWBench among open-source models; persistent spatial anchors enable attention to reason in object-centric coordinates",
+    "comments": "InstRoPE's extension of rotary embeddings with instance identity is elegant, though the approach requires expensive artist-modeled mesh annotations limiting scalability.",
+    "model_io": [
+      {
+        "model": "InstRoPE (extended rotary position embeddings)",
+        "inputs": [
+          "3D geometric rendering",
+          "instance identity",
+          "6-DoF camera-to-anchor transform"
+        ],
+        "outputs": [
+          "photorealistic video with consistent object appearance"
+        ]
+      },
+      {
+        "model": "MiniMax-H3, Wan2.1-I2V-14B (base models)",
+        "inputs": [
+          "conditioned features from InstRoPE"
+        ],
+        "outputs": [
+          "video frames"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Persistent spatial anchors provide shared reference frames enabling consistent object-centric reasoning across views",
+        "result": "Verified through improved consistency metrics on PROWBench"
+      }
+    ]
+  },
+  "hf:2612.17172": {
+    "category": "Agents/RL",
+    "task": "Real-time open-world robot manipulation with code-based action representation",
+    "key_results": "57.1% success on unseen RoboTwin 2.0; 18-45x lower token consumption than reasoning-based agent; ~1 second per inference turn; works zero-shot on physical dual-arm robot",
+    "comments": "Residual Contextual Reasoning elegantly addresses the token efficiency problem by leveraging executable code's inherent expressiveness, though simulation-to-real transfer on manipulation remains empirically limited.",
+    "model_io": [
+      {
+        "model": "PyRUA-Coder 1.0 (27B)",
+        "inputs": [
+          "visual observations",
+          "task specification"
+        ],
+        "outputs": [
+          "executable Python code with residual semantic annotations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Code-based action representation with residual context reduces token consumption compared to text-based chain-of-thought reasoning",
+        "result": "Confirmed: 18-45x lower token consumption on five benchmarks"
+      },
+      {
+        "hypothesis": "Residual contextual reasoning improves zero-shot generalization over code-only generation",
+        "result": "Confirmed: 6.6-12.1 percentage point improvements on unseen benchmarks"
+      }
+    ]
+  },
+  "hf:2612.17346": {
+    "category": "Generative",
+    "task": "Precise control in text-to-image generation and editing via code-based guidance",
+    "key_results": "State-of-the-art on six of seven text-to-image benchmarks; enables frozen models to perform multi-turn drift-free editing; MiniMax-H3-Image surpasses Nano-Banana-3",
+    "comments": "Decoding latents to pixel space for code inspection is creative, but requires additional forward passes making real-time deployment challenging for high-resolution outputs.",
+    "model_io": [
+      {
+        "model": "Code-guided diffusion (training-free pipeline)",
+        "inputs": [
+          "text prompt",
+          "intermediate latent estimate",
+          "language model program"
+        ],
+        "outputs": [
+          "pixel-space guidance",
+          "refined latent",
+          "edited image"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Explicit pixel-space control via LLM code programs outperforms latent-space steering for precise layout and structure",
+        "result": "Confirmed: surpasses Qwen-Image and Nano-Banana-Pro on most benchmarks"
+      }
+    ]
+  },
+  "hf:2612.01299": {
+    "category": "Vision",
+    "task": "High-resolution 4K novel-view synthesis from sparse multi-view images",
+    "key_results": "4K novel-view rendering from <10 forward-facing 4K images in ~2 seconds; outperforms feed-forward and per-scene optimization baselines across six datasets",
+    "comments": "Frustum voxel grid with progressive feature incorporation is practical, but memory requirements for 4K resolution may still limit mobile and embedded deployment.",
+    "model_io": [
+      {
+        "model": "Feed-forward 3D Gaussian Splatting with progressive refinement",
+        "inputs": [
+          "fewer than 10 forward-facing 4K images"
+        ],
+        "outputs": [
+          "3D Gaussian scene",
+          "4K novel-view rendering"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Sparse non-uniform frustum voxel grids reduce memory while maintaining quality for 4K reconstruction",
+        "result": "Confirmed by outperforming baselines across indoor/outdoor and real/synthetic datasets"
+      }
+    ]
+  },
+  "hf:2612.15631": {
+    "category": "Generative",
+    "task": "Unified multimodal generation (text, image, video, audio) via executable code representation",
+    "key_results": "Single code generation problem unifying vision, language, and audio; CodeAudio enables compact speech/music synthesis via modified DCT; successful across nine tasks",
+    "comments": "Using executable code as universal representation is conceptually elegant but requires specialized code languages (SVG, CodeAudio); generalization to unseen modality combinations unclear.",
+    "model_io": [
+      {
+        "model": "Qwen-SVG (code generator)",
+        "inputs": [
+          "multimodal generation request"
+        ],
+        "outputs": [
+          "CodeLanguage (text)",
+          "CodeImage (paths/gradients)",
+          "CodeVideo (motion)",
+          "CodeAudio (MDCT coefficients)"
+        ]
+      },
+      {
+        "model": "JavaScript renderer",
+        "inputs": [
+          "executable code document"
+        ],
+        "outputs": [
+          "rendered image/video/audio waveform"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Executable code as shared representation enables unified multimodal generation",
+        "result": "Demonstrated across nine tasks with consistent code-generation formulation"
+      }
+    ]
+  },
+  "hf:2612.14377": {
+    "category": "Agents/RL",
+    "task": "Household mobile manipulation combining cross-room search and bimanual control",
+    "key_results": "0.5485 Q-score and 42% success on BEHAVIOR-1K (100 tasks); 70.5 five-dimension average on RobotAgentBench; exceeds RoboHarness V2",
+    "comments": "Spatial prompts and TSDF mapping are practical, but the framework's heavy reliance on egocentric view limitations suggests multi-view or first-person + third-person fusion would be beneficial.",
+    "model_io": [
+      {
+        "model": "MobileRUA (GPT-6.2-sol based)",
+        "inputs": [
+          "egocentric RGB",
+          "reachability masks",
+          "TSDF map",
+          "goal specification"
+        ],
+        "outputs": [
+          "stance selection",
+          "arm choice",
+          "motion primitives"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Spatial prompts and two-tier primitives reduce M-LLM queries while preserving control in mobile manipulation",
+        "result": "Confirmed by achieving 42% success without per-task training"
+      }
+    ]
+  },
+  "hf:2612.16310": {
+    "category": "LLM/Reasoning",
+    "task": "Low-data conversion of autoregressive LLMs to continuous-state diffusion generation",
+    "key_results": "7B model achieves 63.89 overall score using 1.1B tokens (~1/41 of baseline); 1.27-1.14x throughput improvement; outperforms Fast-dLLM v2 on code/math benchmarks",
+    "comments": "Semi-continuous diffusion elegantly bridges discrete and continuous generation with modest training cost, though the theoretical advantage of continuous refinement vs. beam search remains unclear.",
+    "model_io": [
+      {
+        "model": "SC-dLLM (semi-continuous diffusion LLM)",
+        "inputs": [
+          "MASK tokens",
+          "continuous states",
+          "clean token context"
+        ],
+        "outputs": [
+          "blockwise token predictions",
+          "continuous refinement states"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Semi-continuous generation with joint endpoint and interior denoising outperforms autoregressive baseline with minimal training",
+        "result": "Confirmed: 7B outperforms AR initializer with 1.1B additional tokens on seven benchmarks"
+      }
+    ]
+  },
+  "hf:2612.09618": {
+    "category": "Vision",
+    "task": "Multi-agent consistent scene generation across spatially distributed viewpoints",
+    "key_results": "3D Anchor Attention achieves superior scene consistency in multi-agent generation; outperforms prior multi-agent world models on static and dynamic scenes",
+    "comments": "Shared 3D anchors for cross-agent feature fusion is intuitive, but anchor depth refinement may be unstable in highly dynamic or occluded scenes.",
+    "model_io": [
+      {
+        "model": "Multi-agent video world model with 3D Anchor Attention",
+        "inputs": [
+          "video tokens from multiple agents",
+          "shared 3D scene anchors"
+        ],
+        "outputs": [
+          "consistent multi-agent future observations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "3D anchors aligned to scene geometry enable consistent information exchange across agents",
+        "result": "Verified on static/dynamic scene datasets with improved consistency metrics"
+      }
+    ]
+  },
+  "hf:2612.15464": {
+    "category": "Generative",
+    "task": "Instruction-guided character animation with selective motion editing",
+    "key_results": "EditAnimate generalizes from rendered videos to real people and cartoons; instruction contrast resolves reference shortcut problem; preserves non-edited motion better than commercial systems",
+    "comments": "Instruction contrast loss is a clever solution to the reference-copying failure mode, but the method still requires paired training data limiting its applicability to new instruction types.",
+    "model_io": [
+      {
+        "model": "EditAnimate (flow-matching video generator)",
+        "inputs": [
+          "still character image",
+          "reference video",
+          "text instruction"
+        ],
+        "outputs": [
+          "edited character animation with selective motion modifications"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Instruction contrast in flow-matching loss prevents model from copying reference motion and ignoring text edits",
+        "result": "Confirmed: successfully executes fine-grained motion edits while preserving non-edited motion"
+      }
+    ]
+  },
+  "hf:2612.16893": {
+    "category": "Benchmark",
+    "task": "Comprehensive evaluation of complex image editing with multiple difficulty dimensions",
+    "key_results": "C\u00b3-Edit Bench comprises 1,300 tasks across four difficulty tiers; GPT Image 2 achieves 41.38% on Extreme tasks; C\u00b3-Edit Agent reaches 31.50 dB PSNR non-target consistency",
+    "comments": "Three-dimensional complexity characterization (scene, constraints, composition) is thorough, but the benchmark's reliance on checklist verification may miss subjective quality aspects.",
+    "model_io": [
+      {
+        "model": "C\u00b3-Edit Agent (training-free framework)",
+        "inputs": [
+          "source image",
+          "text instruction",
+          "validation feedback"
+        ],
+        "outputs": [
+          "edited image with verified instruction adherence and consistency"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-strategy exploration and progressive refinement improve complex image editing accuracy",
+        "result": "Confirmed: C\u00b3-Edit Agent achieves competitive accuracy with high non-target consistency"
+      }
+    ]
+  },
+  "hf:2612.05288": {
+    "category": "Systems",
+    "task": "Stateful CodeAct harness for language-model agents with improved efficiency",
+    "key_results": "Perdura lies on Pareto frontier in 7 of 8 model-benchmark settings; without state mechanisms, strong models incur 11-38% higher cost; supports mid-task resumption",
+    "comments": "Division between model decisions and runtime state management is architecturally sound, but benefits are most pronounced for tasks with expensive intermediate computations.",
+    "model_io": [
+      {
+        "model": "Perdura (CodeAct harness)",
+        "inputs": [
+          "code actions from LLM",
+          "task state"
+        ],
+        "outputs": [
+          "state projections to model",
+          "execution results"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Runtime state management reduces context burden and inference cost compared to transcript-only harnesses",
+        "result": "Confirmed on seven of eight settings; models maintain performance at 11-38% lower cost"
+      }
+    ]
+  },
+  "hf:2612.16321": {
+    "category": "Medical",
+    "task": "Domain-specialized multimodal models for e-commerce with efficiency constraints",
+    "key_results": "JoyAI-Retail-VL-27B ranks first on proprietary e-commerce benchmark (11 categories, 59 test sets); 35B-A3B MoE balances efficiency; deployed handling billions of requests",
+    "comments": "Three-level capability hierarchy and multi-business distillation are pragmatic for large-scale deployment, though proprietary benchmark limits external validation.",
+    "model_io": [
+      {
+        "model": "JoyAI-Retail-VL (27B Dense, 35B MoE, 4B Dense)",
+        "inputs": [
+          "product images",
+          "text queries",
+          "contextual metadata"
+        ],
+        "outputs": [
+          "visual search results",
+          "product recommendations",
+          "content moderation scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Domain-adaptive training with progressive recipes improves cross-business generalization in e-commerce",
+        "result": "Confirmed: outperforms baselines on internal and external benchmarks"
+      }
+    ]
+  },
+  "hf:2612.14489": {
+    "category": "Vision",
+    "task": "Real-time object detection with improved small-object handling via hierarchical hybrid ViT",
+    "key_results": "H2-DETR-X achieves 61.0 box AP on COCO (0.9 points above RF-DETR-2X with 41% parameters); improves AP_S by 2.1-3.0 points with Objects365 pretraining; 51.1 mask AP instance segmentation",
+    "comments": "Hierarchical feature learning via high-resolution convolutions is effective for small objects, but hybrid ViT-CNN design increases architectural complexity.",
+    "model_io": [
+      {
+        "model": "H2-DETR (hierarchical hybrid ViT backbone + DETR head)",
+        "inputs": [
+          "image"
+        ],
+        "outputs": [
+          "object detections (class, bbox, segmentation mask)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-scale hierarchical ViT with high-resolution convolutions improves small-object detection",
+        "result": "Confirmed: 3.0-3.6 AP improvement on VisDrone; state-of-the-art on COCO real-time detection"
+      }
+    ]
+  },
+  "hf:2612.16984": {
+    "category": "Benchmark",
+    "task": "Evaluating coding agents' capabilities in autonomous search engine development",
+    "key_results": "Search-Engine Bench: 47 tasks spanning modern search stack; agents produce executable solutions but struggle with task-specific adaptation and latency-quality tradeoffs; top models achieve ~60% on validation",
+    "comments": "Separating validation from held-out test sets is methodologically sound, but the benchmark's focus on code generation may underestimate agents' ability to integrate existing libraries.",
+    "model_io": [
+      {
+        "model": "Coding agents (proprietary and open-weight LLMs with harnesses)",
+        "inputs": [
+          "task specification",
+          "public validation data"
+        ],
+        "outputs": [
+          "executable search pipeline code"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Coding agents struggle to balance search quality against latency and resource constraints in realistic scenarios",
+        "result": "Confirmed: limited generalization to unseen queries and poor tradeoff optimization"
+      }
+    ]
+  },
+  "hf:2612.15910": {
+    "category": "Generative",
+    "task": "Recovering editable vector graphics from raster images via structured contour representation",
+    "key_results": "StruC outperforms baselines in structural recovery and editability while maintaining raster fidelity; efficient inference; supports open strokes, closed shapes, and compound fills",
+    "comments": "Spatially sampled on-contour points decouple geometry from parameterization elegantly, though recovering complex overlapping paths remains challenging.",
+    "model_io": [
+      {
+        "model": "StruC (contour latent flow model)",
+        "inputs": [
+          "raster image"
+        ],
+        "outputs": [
+          "editable SVG with layered contours and attributes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Structured contour representation enables effective recovery of geometry and paint assignments in vector graphics",
+        "result": "Confirmed: improved editability and structural recovery vs. baselines"
+      }
+    ]
+  },
+  "hf:2612.15683": {
+    "category": "Medical",
+    "task": "Large-scale markerless 4D human-object interaction capture and motion forecasting",
+    "key_results": "FORM-HOI: 43.6 hours of multiview video, 50 subjects, 96 objects; centimeter-level accuracy vs. marker-based MoCap; improved cross-domain 4D reconstruction and policy learning",
+    "comments": "Automatic annotation via vision foundation model fusion is scalable but introduces potential systematic biases; humanoid retargeting validity depends on simulator fidelity.",
+    "model_io": [
+      {
+        "model": "Markerless capture pipeline (vision foundation models + SLAM + fusion)",
+        "inputs": [
+          "multiview stereo video"
+        ],
+        "outputs": [
+          "whole-body motion",
+          "6-DoF object trajectories"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Large-scale 4D HOI data improves cross-domain generalization of reconstruction and forecasting",
+        "result": "Confirmed: training with FORM-HOI improves downstream method generalization"
+      }
+    ]
+  },
+  "hf:2612.16424": {
+    "category": "Generative",
+    "task": "First-person video generation from monocular third-person recordings with moving cameras",
+    "key_results": "Casual Exo2Ego improves visual fidelity and video quality on Ego-Exo4D and Nymeria; generalizes to casual in-the-wild recordings; handles moving camera scenarios",
+    "comments": "Combining reconstructed geometry, human motion, and camera cues is principled, but egocentric viewpoint hallucination in occluded regions remains underconstrained.",
+    "model_io": [
+      {
+        "model": "Casual Exo2Ego (video generator with multi-cue guidance)",
+        "inputs": [
+          "monocular exocentric video"
+        ],
+        "outputs": [
+          "first-person egocentric video"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Scene geometry, human motion, and camera cues effectively guide first-person video generation from exocentric recordings",
+        "result": "Confirmed: improved quality on benchmark and in-the-wild recordings"
+      }
+    ]
+  },
+  "hf:2612.17119": {
+    "category": "LLM/Reasoning",
+    "task": "Cost-efficient iterative explanation of sparse autoencoder features via stagnation detection",
+    "key_results": "CAFE reduces token consumption for iterative SAE feature explanation while maintaining competitive quality; stagnation-aware handoff prevents unproductive refinement iterations",
+    "comments": "TokenChange as complementary verification signal is intuitive, but defining stagnation thresholds may require task-specific tuning.",
+    "model_io": [
+      {
+        "model": "CAFE (agentic explainer with stagnation detection)",
+        "inputs": [
+          "SAE feature activations"
+        ],
+        "outputs": [
+          "feature explanation with token efficiency metrics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Stagnation-aware handoff reduces token consumption without sacrificing explanation quality",
+        "result": "Confirmed: achieves favorable tradeoff vs. fixed iteration budgets"
+      }
+    ]
+  },
+  "hf:2612.15170": {
+    "category": "Vision",
+    "task": "Understanding gradient amplification in gated multimodal models with weak visual inputs",
+    "key_results": "Faint visual inputs cause up to 23 orders of magnitude answer-loss gradient amplification; gate type (SiLU/linear vs sigmoid) determines gradient recovery pattern; systematic across checkpoints",
+    "comments": "Analysis reveals fundamental asymmetry between SiLU and sigmoid gates under visual degradation, but practical implications for model robustness remain underexplored.",
+    "model_io": [
+      {
+        "model": "Gated multimodal models (SiLU/linear/sigmoid variants)",
+        "inputs": [
+          "weakened visual input",
+          "language context"
+        ],
+        "outputs": [
+          "gradient magnitudes",
+          "feature recovery patterns"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Sigmoid gates recover gradient magnitudes faster than SiLU/linear gates under visual input degradation",
+        "result": "Confirmed: sigmoid stays half-open maintaining gradient path; SiLU/linear gates close, blocking context"
+      }
+    ]
+  },
+  "hf:2612.13611": {
+    "category": "Agents/RL",
+    "task": "Scalable subtask supervision for robot foundation models via motion-aware annotation",
+    "key_results": "VAGA improves temporal annotation quality by detecting motion pattern changes; enables effective supervision for high-level policies and VLA models; demonstrates improved downstream task performance",
+    "comments": "Using motion signal changes as evidence for task boundaries is biomechanically motivated, but requires reliable per-limb tracking which may fail in occluded interactions.",
+    "model_io": [
+      {
+        "model": "VAGA (visual action annotation pipeline)",
+        "inputs": [
+          "robot video",
+          "per-part motion tracking"
+        ],
+        "outputs": [
+          "temporally aligned subtask annotations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Visual signals around motion pattern changes localize action event boundaries accurately",
+        "result": "Confirmed: improved annotation quality on VAGA-Bench and downstream learning tasks"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79762-5": {
+    "category": "Cell Signaling",
+    "task": "Elucidate SERPINE2 protective mechanism in hepatic ischemia-reperfusion injury",
+    "key_results": "Lower pre-transplant SERPINE2 associated with greater hepatocellular injury in 50 transplant recipients; SERPINE2 overexpression reduced liver injury and inflammation in male mice via E2F1-TRIM28-NRF2 pathway",
+    "comments": "Study demonstrates a compelling mechanistic link between SERPINE2 and oxidative stress resistance, though findings are limited to male mice and may not capture sex-dependent effects.",
+    "model_io": [
+      {
+        "model": "Human liver transplant cohort",
+        "inputs": [
+          "pre-transplant graft SERPINE2 expression"
+        ],
+        "outputs": [
+          "early hepatocellular injury markers",
+          "early allograft dysfunction frequency"
+        ]
+      },
+      {
+        "model": "Male mouse hepatocyte-specific Serpine2 knockout",
+        "inputs": [
+          "hepatic ischemia-reperfusion"
+        ],
+        "outputs": [
+          "liver injury markers",
+          "inflammatory markers"
+        ]
+      },
+      {
+        "model": "AAV8-mediated hepatic SERPINE2 overexpression in mice",
+        "inputs": [
+          "SERPINE2 overexpression",
+          "hepatic ischemia-reperfusion"
+        ],
+        "outputs": [
+          "reduced liver injury",
+          "reduced inflammation"
+        ]
+      },
+      {
+        "model": "Mechanistic pathway analysis",
+        "inputs": [
+          "SERPINE2",
+          "E2F1",
+          "TRIM28",
+          "NRF2"
+        ],
+        "outputs": [
+          "E2F1 nuclear accumulation",
+          "TRIM28 expression",
+          "NRF2 SUMOylation",
+          "NRF2 K48-ubiquitination",
+          "NRF2 stability",
+          "antioxidant effector expression"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SERPINE2 deletion aggravates ischemia-reperfusion injury in hepatocytes",
+        "result": "Confirmed\u2014Serpine2 knockout mice showed exacerbated liver injury and inflammation"
+      },
+      {
+        "hypothesis": "SERPINE2 operates through E2F1-TRIM28-NRF2 axis to stabilize NRF2 protein",
+        "result": "Confirmed\u2014SERPINE2 promotes E2F1 accumulation, E2F1 drives TRIM28 transcription, TRIM28 enhances NRF2 SUMOylation and stability"
+      },
+      {
+        "hypothesis": "NRF2 is required for protective effects of SERPINE2 and TRIM28",
+        "result": "Confirmed\u2014pharmacological NRF2 inhibition reversed benefits and increased injury in overexpression models"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83070-9": {
+    "category": "Genomics",
+    "task": "Discovery and characterization of novel yersiniabactin-type metallophore biosynthetic gene clusters",
+    "key_results": "Identified previously unreported arc BGC with unusual alternating NRPS/PKS architecture; detected predominantly in \u03b2-, \u03b3-, \u03b5-proteobacteria; Arcobacter nitrofigilis produces putative YTM-type metallophore arcobricin with oxazoline/thiazoline moieties",
+    "comments": "Workflow effectively links biosynthetic capacity to chemical products, but low production yields limit complete structural characterization of novel compounds.",
+    "model_io": [
+      {
+        "model": "Genome mining using HMWP1 as bait",
+        "inputs": [
+          "proteobacterial genomes"
+        ],
+        "outputs": [
+          "arc BGC clusters",
+          "biosynthetic pathway annotations"
+        ]
+      },
+      {
+        "model": "Comparative metabolomic analysis with iron/metallophore induction",
+        "inputs": [
+          "bacterial culture supernatants",
+          "iron-limited conditions"
+        ],
+        "outputs": [
+          "siderophore metabolite profiles",
+          "metallophore structures"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "arc BGC variants encode yersiniabactin-type metallophores under standard siderophore-inducing conditions",
+        "result": "arc variants remained silent; instead other metallophores (delftichelins, myxochelins, pseudochelin A) dominated"
+      },
+      {
+        "hypothesis": "Arcobacter nitrofigilis produces a YTM-type metallophore under metallophore-inducing conditions",
+        "result": "Arcobricin identified via isotope labelling and MS/MS analysis with putative oxazoline/thiazoline incorporation"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83917-1": {
+    "category": "Structural Prediction",
+    "task": "Automated segmentation and calcium score estimation in coronary OCT images",
+    "key_results": "Dice coefficient 0.7851\u00b10.2031 on hold-out test; 92.0% exact agreement with reference scores, outperforming Attention U-Net (86.7%) and TransUNet (81.3%)",
+    "comments": "Strong clinical performance but limited by internal validation only; external validation and clinical utility assessment are acknowledged as necessary next steps.",
+    "model_io": [
+      {
+        "model": "U-Net with 2D/3D hybrid convolutions",
+        "inputs": [
+          "OCT images"
+        ],
+        "outputs": [
+          "calcified plaque segmentation masks",
+          "calcium score"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hybrid 2D/3D U-Net architecture improves segmentation accuracy over standard 2D or pure 3D approaches",
+        "result": "Proposed model achieved higher Dice coefficient (0.7851) and exact agreement (92.0%) than baseline models"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83419-0": {
+    "category": "ML Theory",
+    "task": "Legal judgment prediction with hierarchical law-charge-penalty constraints",
+    "key_results": "On CAIL-small: penalty macro-F1 improves 3.0 pp over BERT baseline, charge prediction 2.0 pp; law article prediction gains 2.0 pp over BERT, 0.6 pp over HD LJP",
+    "comments": "Solid gains on a constrained case subset (single law article, single charge), but results do not generalize to multi-label scenarios and external validation is absent.",
+    "model_io": [
+      {
+        "model": "HLC (Hierarchical Law-Charge-Penalty Constraint framework)",
+        "inputs": [
+          "case fact descriptions",
+          "statutory article texts"
+        ],
+        "outputs": [
+          "law article predictions",
+          "charge predictions",
+          "penalty term predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Modeling hierarchical law\u2192charge\u2192penalty dependencies improves multi-task prediction",
+        "result": "Confirmed with consistent gains across subtasks vs. independent modeling baselines"
+      },
+      {
+        "hypothesis": "Topological distillation via GCN refines label dependencies better than flat multi-task learning",
+        "result": "Supported by incremental improvements over HD LJP and domain-pretrained BERT"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83512-4": {
+    "category": "Algorithms",
+    "task": "Evaluating cluster structure quality in wireless sensor network protocols",
+    "key_results": "Framework identifies three complementary properties (separation, compactness, size variation); reveals protocols differing by only 25 rounds in lifetime but >2\u00d7 in cluster size standard deviation",
+    "comments": "Addresses a genuine gap in protocol evaluation by decomposing aggregate metrics into interpretable structural properties, though applicability beyond WSNs is unclear.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Single lifetime metric masks important structural differences between clustering protocols",
+        "result": "Confirmed: two protocols with similar lifetime showed vastly different cluster size distributions"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83598-w": {
+    "category": "ML Theory",
+    "task": "Intelligent advertising visual generation with brand consistency and commercial optimization",
+    "key_results": "CSC-RM achieves 92.6% brand logo detection accuracy, 4.85% CTR and 2.97% conversion rate on Open Brands Dataset; outperforms baselines in semantic alignment and brand consistency",
+    "comments": "Commercial-oriented reward embedding is pragmatic but the evaluation relies on proprietary datasets and lacks comparison with recent multi-modal diffusion baselines.",
+    "model_io": [
+      {
+        "model": "CSC-RM (Content-Style Consistent Reward-based Model)",
+        "inputs": [
+          "text descriptions",
+          "brand images",
+          "product features"
+        ],
+        "outputs": [
+          "generated advertisement visuals",
+          "brand consistency metrics",
+          "click-through predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Separating content and style diffusion branches improves brand element reconstruction",
+        "result": "Confirmed via ablation studies showing component-wise quality improvements"
+      },
+      {
+        "hypothesis": "CLIP-based cross-modal alignment ensures text-visual semantic consistency",
+        "result": "Verified through improved semantic matching scores in ablation experiments"
+      }
+    ]
   }
 }
