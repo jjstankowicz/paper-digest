@@ -804523,5 +804523,891 @@
         "result": "Verified through improved semantic matching scores in ablation experiments"
       }
     ]
+  },
+  "hf:2612.17246": {
+    "category": "LLM/Reasoning",
+    "task": "Characterizing and accessing latent knowledge in foundation models",
+    "key_results": "Systematic framework for understanding knowledge gaps between model capabilities and expressed outputs; identifies conditions under which knowledge is inaccessible",
+    "comments": "Comprehensive survey that clarifies the distinction between latent and expressed knowledge, though validation of perceptual/action knowledge remains open.",
+    "model_io": [
+      {
+        "model": "Various foundation models (language and vision)",
+        "inputs": [
+          "text prompts",
+          "visual inputs",
+          "rephrased questions"
+        ],
+        "outputs": [
+          "answers",
+          "internal representations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Rephrasing questions disrupts factual recall despite underlying knowledge",
+        "result": "Confirmed; demonstrates access conditions matter"
+      },
+      {
+        "hypothesis": "Models can answer visual questions without using images",
+        "result": "Confirmed; shows knowledge expression is independent of stated inputs"
+      }
+    ]
+  },
+  "hf:2612.17181": {
+    "category": "Generative",
+    "task": "Unifying 3D code generation, reconstruction, and editing",
+    "key_results": "Catalog of 50 datasets and 71 benchmarks; identifies four factors compromising benchmark comparability; proposes counterfactual evaluation protocol",
+    "comments": "Comprehensive taxonomy covering diverse 3D representations, but notes that evaluation standards remain fragmented across communities.",
+    "model_io": [
+      {
+        "model": "3D generative models (various architectures)",
+        "inputs": [
+          "specifications",
+          "images",
+          "code snippets"
+        ],
+        "outputs": [
+          "executable programs",
+          "meshes",
+          "procedural geometry"
+        ]
+      },
+      {
+        "model": "Code pretraining and RL agents",
+        "inputs": [
+          "code datasets",
+          "execution feedback"
+        ],
+        "outputs": [
+          "generated programs"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Generated programs maintain design intent after edits",
+        "result": "Testable via counterfactual protocol; not fully evaluated"
+      }
+    ]
+  },
+  "hf:2612.17335": {
+    "category": "Vision",
+    "task": "Streaming 3D scene reconstruction from long image sequences",
+    "key_results": "Outperforms offline and streaming baselines; scales to sequence lengths exceeding offline method memory limits; supports continual scene updates",
+    "comments": "Novel memory-based approach elegantly avoids pixel-aligned Gaussian redundancy, enabling practical streaming reconstruction.",
+    "model_io": [
+      {
+        "model": "ReMemSplat (feed-forward 3DGS with token memory)",
+        "inputs": [
+          "image stream",
+          "previous Gaussians",
+          "token memory"
+        ],
+        "outputs": [
+          "3D Gaussians",
+          "rendered views"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Retrieved Gaussians reduce redundancy in overlapping regions",
+        "result": "Confirmed; enables efficient streaming reconstruction"
+      },
+      {
+        "hypothesis": "Token memory retrieval recovers poorly reconstructed regions",
+        "result": "Confirmed across five datasets"
+      }
+    ]
+  },
+  "hf:2612.16918": {
+    "category": "Agents/RL",
+    "task": "Learning manipulation actions from unlabeled internet videos via latent action discovery",
+    "key_results": "MiDiVLA improves SimplerEnv success from 52.1% to 64.6%; Franka success from 38.7% to 61.7% with EgoDex pretraining",
+    "comments": "Clever multi-scale decoupled dynamics approach enables leveraging unlabeled video at scale, though dependency on EgoDex pretraining somewhat limits independence.",
+    "model_io": [
+      {
+        "model": "MiDiVLA (vision-language-action with multi-scale dynamics)",
+        "inputs": [
+          "internet videos",
+          "robot teleoperated trajectories"
+        ],
+        "outputs": [
+          "latent actions",
+          "action labels"
+        ]
+      },
+      {
+        "model": "VLA backbone (fine-tuned)",
+        "inputs": [
+          "images",
+          "text instructions"
+        ],
+        "outputs": [
+          "robot actions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Action information is distributed across multiple quantization scales",
+        "result": "Confirmed; coarsest scale provides clearest localization"
+      },
+      {
+        "hypothesis": "Internet video pretraining improves robot task performance with limited data",
+        "result": "Confirmed; significant gains on LARY, SimplerEnv, and real tasks"
+      }
+    ]
+  },
+  "hf:2612.17336": {
+    "category": "Vision",
+    "task": "Text-driven video motion editing via point track specification",
+    "key_results": "Improves edit accuracy and scene preservation compared to open video editors and commercial models; enables iterative refinement via agent review",
+    "comments": "Clever decomposition separating motion specification from appearance generation; agent-based iterative refinement is novel but adds complexity.",
+    "model_io": [
+      {
+        "model": "Coding agent with vision tools",
+        "inputs": [
+          "text prompt",
+          "source video",
+          "point tracks"
+        ],
+        "outputs": [
+          "target tracks",
+          "code"
+        ]
+      },
+      {
+        "model": "Track-conditioned video-to-video model",
+        "inputs": [
+          "source video",
+          "target point tracks"
+        ],
+        "outputs": [
+          "edited video"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Point tracks enable precise motion editing compared to text-only specification",
+        "result": "Confirmed; track-based editing outperforms text-driven baselines"
+      },
+      {
+        "hypothesis": "Agent review and revision improves final edit quality",
+        "result": "Supported; enables iterative refinement"
+      }
+    ]
+  },
+  "hf:2612.17345": {
+    "category": "Vision",
+    "task": "3D reconstruction of objects sealed in refractive containers",
+    "key_results": "Halves Chamfer distance of baselines (1.96 vs 3.86 mm); 394 FPS rendering (4000x faster than implicit methods); two-thirds haze reduction with RVH and Ref-IDU",
+    "comments": "Impressive speedup via Gaussian ray tracing with clever handling of refraction; diffusion-based haze suppression is effective but adds inference cost.",
+    "model_io": [
+      {
+        "model": "VITRO (Gaussian ray tracing)",
+        "inputs": [
+          "photographs of refracted object",
+          "container geometry"
+        ],
+        "outputs": [
+          "3D Gaussian representation",
+          "rendered views"
+        ]
+      },
+      {
+        "model": "Diffusion model (Ref-IDU)",
+        "inputs": [
+          "object-only render",
+          "distorted photographs"
+        ],
+        "outputs": [
+          "haze-corrected render"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Separating container, medium, and object enables fast refracted rendering",
+        "result": "Confirmed; achieves 394 FPS"
+      },
+      {
+        "hypothesis": "Refracted Visual Hull marks empty space to reduce haze",
+        "result": "Confirmed; reduces haze by ~two-thirds"
+      }
+    ]
+  },
+  "hf:2612.17162": {
+    "category": "Generative",
+    "task": "Multi-player world model generation with consistent shared state",
+    "key_results": "State-of-the-art on four-player Rocket League; one-step model runs real-time while surpassing all compared methods; state edits propagate consistently across views",
+    "comments": "Novel shared-state diffusion elegantly couples dynamics with visual synthesis; real-time performance on Rocket League is impressive and validates the design.",
+    "model_io": [
+      {
+        "model": "DONK (shared-state diffusion + distillation)",
+        "inputs": [
+          "multi-view video",
+          "action sequences",
+          "shared entity states"
+        ],
+        "outputs": [
+          "multi-view video",
+          "entity state tokens"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Joint denoising of video and state produces consistent multi-view synthesis",
+        "result": "Confirmed; state-of-the-art consistency metrics"
+      },
+      {
+        "hypothesis": "Shared-state distillation enables one-step generation at real-time speeds",
+        "result": "Confirmed; 60 FPS on Rocket League"
+      }
+    ]
+  },
+  "hf:2612.16851": {
+    "category": "Vision",
+    "task": "Realistic 3D urban scene generation from semantic and height maps",
+    "key_results": "State-of-the-art layout adherence and structural coherence; enables realistic appearance generation with flexible text-driven control",
+    "comments": "Cascaded semantic conditioning is well-motivated; demonstrates how semantic guidance improves both geometry and appearance fidelity.",
+    "model_io": [
+      {
+        "model": "Planopolis (cascaded semantic conditioning on 3D generative model)",
+        "inputs": [
+          "semantic maps",
+          "height maps"
+        ],
+        "outputs": [
+          "semantic meshes"
+        ]
+      },
+      {
+        "model": "Video diffusion model",
+        "inputs": [
+          "rendered depth/semantic conditions",
+          "text prompts",
+          "camera trajectories"
+        ],
+        "outputs": [
+          "realistic urban video"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Progressive semantic conditioning across stages improves layout adherence",
+        "result": "Confirmed; achieves state-of-the-art consistency"
+      },
+      {
+        "hypothesis": "Voxel semantics guide both shape and face semantics",
+        "result": "Confirmed; enables coherent appearance synthesis"
+      }
+    ]
+  },
+  "hf:2612.15230": {
+    "category": "Agents/RL",
+    "task": "Improving open-web search agent performance via harness evolution",
+    "key_results": "SearchEvo improves DRACO scores by up to 10.1 points; reduces tool calls by 6.9x; lowers cost by up to 57%; reaches 82.4 on ResearchRubrics and 88.3% on BrowseComp under uncapped evolution",
+    "comments": "Sophisticated seven-layer decomposition and bottom-up diagnosis enable targeted harness optimization; zero-shot transfer to unseen tasks validates generalization.",
+    "model_io": [
+      {
+        "model": "SearchEvo (harness evolution loop with LLM backbone)",
+        "inputs": [
+          "queries",
+          "search results",
+          "judge feedback"
+        ],
+        "outputs": [
+          "evolved harness components",
+          "search trajectories"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Separating locked evaluation layers from evolvable execution layers enables safe, targeted improvements",
+        "result": "Confirmed; enables bottom-up diagnosis without verification issues"
+      },
+      {
+        "hypothesis": "Harnesses evolved on practice tasks transfer to unseen benchmarks",
+        "result": "Confirmed; zero-shot gains of up to 15.9 points on ResearchRubrics"
+      }
+    ]
+  },
+  "hf:2612.16496": {
+    "category": "Generative",
+    "task": "Improving compositional text-to-image generation via reinforcement learning post-training",
+    "key_results": "Imago-6B and 8B establish open-source SOTA without sacrificing visual appeal; two-stage curriculum outperforms single-stage; ProbScore rewards outperform preference-trained alternatives",
+    "comments": "Thorough ablation of RL components (rewards, curriculum, sampling) is valuable; zero-shot multimodal LLM rewards avoid backbone scaling while maintaining effectiveness.",
+    "model_io": [
+      {
+        "model": "Imago (T2I model with online RL post-training)",
+        "inputs": [
+          "text prompts"
+        ],
+        "outputs": [
+          "images"
+        ]
+      },
+      {
+        "model": "ProbScore (compact multimodal LLM reward)",
+        "inputs": [
+          "image",
+          "text prompt"
+        ],
+        "outputs": [
+          "probability-weighted score"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Zero-shot probability-weighted scoring avoids reward hacking vs preference training",
+        "result": "Confirmed; ProbScore outperforms larger preference-trained models"
+      },
+      {
+        "hypothesis": "Two-stage short-to-long curriculum improves compositional accuracy",
+        "result": "Confirmed; outperforms single-stage and naive mixing"
+      }
+    ]
+  },
+  "hf:2612.17232": {
+    "category": "Vision",
+    "task": "Real-time streaming video understanding on mobile devices with long-range memory",
+    "key_results": "On iPhone 17 Pro, streams live video for one hour on 8% battery with 0.12s time-to-first-token; 2.6x speedup over context-rebuilding on GPU",
+    "comments": "Context caching and disk-backed key-value eviction are practical solutions; timing correction addressing duplicate answers is clever but dataset-specific.",
+    "model_io": [
+      {
+        "model": "EfficientStream (streaming video LLM with cached context)",
+        "inputs": [
+          "video frames",
+          "user questions"
+        ],
+        "outputs": [
+          "text responses"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Caching context and evicting old chunks to disk avoids redundant encoding",
+        "result": "Confirmed; 2.6x speedup on GPU, real-time on mobile"
+      },
+      {
+        "hypothesis": "Timing correction training eliminates premature and prolonged answers",
+        "result": "Confirmed; raises OVO-Timing F1 by 7.8%"
+      }
+    ]
+  },
+  "hf:2612.16034": {
+    "category": "Benchmark",
+    "task": "Tracing CVE fixes to their commits across full repository history",
+    "key_results": "Freezes history of 2,816 repositories with 8,401 CVEs and 15,394,045 commits; estimates 92.28% fix accuracy; PatchHolmes ranks fix first for 64.27% of CVEs",
+    "comments": "Valuable static test collection avoiding repository cloning; full-history preservation reveals performance drops on long histories that prior caps masked.",
+    "model_io": [
+      {
+        "model": "PatchHolmes (patch tracing ranker)",
+        "inputs": [
+          "CVE description",
+          "commit vectors",
+          "keyword scores"
+        ],
+        "outputs": [
+          "ranked commit list"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Recorded fix commits accurately correspond to their CVEs",
+        "result": "Confirmed with 92.28% estimated accuracy (218 pair sample)"
+      },
+      {
+        "hypothesis": "Existing methods perform worse on repositories with >5,000 commits",
+        "result": "Confirmed; five of six runs show increased failure rates"
+      }
+    ]
+  },
+  "hf:2612.15277": {
+    "category": "Agents/RL",
+    "task": "Steerable world-action model for robot manipulation with VLM guidance",
+    "key_results": "Steer-S1 achieves 80.1% success on RoboTwin 2.0 (+13.8 pts via VLM guidance); 85%+ success on real-world reasoning tasks; uses 96% fewer VLM tokens than direct control",
+    "comments": "Steerability pretraining on 6,500-hour corpus is substantial; Guidance Progress Modeling cleverly captures both action and dynamics in single objective.",
+    "model_io": [
+      {
+        "model": "Steer-S1 (steerable WAM with guidance)",
+        "inputs": [
+          "images",
+          "task descriptions",
+          "object boxes",
+          "2D trajectories"
+        ],
+        "outputs": [
+          "robot actions",
+          "predicted next states"
+        ]
+      },
+      {
+        "model": "External VLM (guidance provider)",
+        "inputs": [
+          "images",
+          "task language"
+        ],
+        "outputs": [
+          "guidance tokens"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Steerability pretraining enables better generalization to novel tasks than standard WAM training",
+        "result": "Confirmed; downstream success rises 55 pts vs 11 pts with standard training"
+      },
+      {
+        "hypothesis": "Guidance Progress Modeling improves generalization by capturing scene dynamics",
+        "result": "Confirmed; better performance on randomized scenes"
+      }
+    ]
+  },
+  "hf:2611.40844": {
+    "category": "Benchmark",
+    "task": "Evaluating personal intelligence agents on long-horizon daily user traces",
+    "key_results": "Benchmark from 28-44 day real user traces across 8 domains; 54 LLMs from 11 families tested; memory and scaling improve personalization but frontier models still far from robust",
+    "comments": "Novel evaluation on real multimodal self-tracking data is valuable; finding that current models remain far from robust is sobering and highlights benchmark importance.",
+    "model_io": [
+      {
+        "model": "Various LLMs (GPT, Claude, Gemini, Qwen, Grok families)",
+        "inputs": [
+          "user event history",
+          "implicit preferences",
+          "emotional context"
+        ],
+        "outputs": [
+          "predictions",
+          "proactive help",
+          "personalized recommendations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Lifelong memory improves personalization compared to no memory",
+        "result": "Confirmed; memory significantly helps"
+      },
+      {
+        "hypothesis": "Model scaling improves personalization capability",
+        "result": "Confirmed but with diminishing returns; gap remains large"
+      }
+    ]
+  },
+  "hf:2612.13730": {
+    "category": "Systems",
+    "task": "Efficient heterogeneous fine-tuning of trillion-parameter MoE models",
+    "key_results": "KTransformers-FineTune achieves 4.0-16.1x throughput vs prior offloading; fine-tunes 671B DeepSeek with 2K context in BF16 on 10GB GPU VRAM; scales to 128K tokens without OOM",
+    "comments": "Co-compute replacing offloading and LoRA Experts are practical contributions; real adoption by communities and enterprises validates utility.",
+    "model_io": [
+      {
+        "model": "KTransformers-FineTune (heterogeneous MoE fine-tuning system)",
+        "inputs": [
+          "MoE model weights",
+          "training data"
+        ],
+        "outputs": [
+          "fine-tuned MoE model"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Co-compute with layout-aware memory avoids PCIe bandwidth bottlenecks",
+        "result": "Confirmed; achieves 4-16x throughput improvement"
+      },
+      {
+        "hypothesis": "LoRA Experts reduce GPU memory while accelerating convergence",
+        "result": "Confirmed; enables fine-tuning under tight budgets"
+      }
+    ]
+  },
+  "hf:2612.15466": {
+    "category": "LLM/Reasoning",
+    "task": "Detecting hacks in AI-generated proofs via transferability across diverse tasks",
+    "key_results": "Single hacked proof enables weaker models to fool verifier on hard problems; correct proofs do not transfer similarly; agent swarms amplify hack contagion",
+    "comments": "Novel D\u00b2 Test approach is creative and addresses real concern of superhuman AI generating unverifiable hacks; demonstrates hacks' contagious nature makes them detectable.",
+    "model_io": [
+      {
+        "model": "Various LLMs (candidate proof generators)",
+        "inputs": [
+          "mathematical problem statements"
+        ],
+        "outputs": [
+          "proof code",
+          "verifier acceptance"
+        ]
+      },
+      {
+        "model": "Weaker models (transfer learners)",
+        "inputs": [
+          "candidate proof technique",
+          "diverse hard problems"
+        ],
+        "outputs": [
+          "verifier acceptance on new problems"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hacks transfer across unrelated problems more easily than mathematical insights",
+        "result": "Confirmed; weaker models fool verifier on problems they cannot solve"
+      },
+      {
+        "hypothesis": "Hack contagion spreads across agent swarms faster than correct reasoning",
+        "result": "Confirmed; single hack rapidly enables swarm-wide verifier exploitation"
+      }
+    ]
+  },
+  "nature:10.1038/s44341-026-00058-2": {
+    "category": "Mechanobiology",
+    "task": "Identify mechanical parameters regulating microtentacle formation in circulating tumor cells",
+    "key_results": [
+      "Apparent membrane tension and membrane reservoir size are primary regulators of microtentacle (McTN) growth",
+      "Cholesterol depletion increases membrane tension and robustly suppresses McTN formation in RPE-1 and MDA-MB-231 cells"
+    ],
+    "comments": "The finding that McTNs emerge from actin-rich regions despite global actin inhibition suggests complex local mechanical feedback not fully explained by the tension model alone.",
+    "model_io": [
+      {
+        "model": "Circulating tumor cells (RPE-1, MDA-MB-231)",
+        "inputs": [
+          "Latrunculin A (actin depolymerizer)",
+          "Methyl-\u03b2-cyclodextrin (cholesterol depletant)",
+          "Microtubule stabilizing agents"
+        ],
+        "outputs": [
+          "McTN length and abundance",
+          "Apparent membrane tension (AFM measurements)",
+          "Actin cortex stiffness",
+          "Membrane-cortex attachment strength"
+        ]
+      },
+      {
+        "model": "Biophysical numerical simulations",
+        "inputs": [
+          "Actin cortex heterogeneity parameters",
+          "Membrane tension values",
+          "Available membrane reservoir size"
+        ],
+        "outputs": [
+          "Predicted McTN growth dynamics",
+          "Membrane-cortex detachment patterns"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Apparent membrane tension regulates McTN formation by controlling membrane-cortex attachment",
+        "result": "Supported: reduced tension via actin depolymerization and increased tension via cholesterol depletion correlate with McTN changes"
+      },
+      {
+        "hypothesis": "Membrane reservoir availability limits McTN growth independent of tension",
+        "result": "Supported by numerical simulations showing finite membrane supply constrains growth"
+      },
+      {
+        "hypothesis": "Global actin destabilization uniformly inhibits McTN formation",
+        "result": "Contradicted: McTNs preferentially emerge from actin-rich regions, suggesting local stabilizing role"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80142-2": {
+    "category": "Organelles",
+    "task": "Determine how ER fusogen ATL proteins maintain membrane homeostasis for brain development and synaptic function",
+    "key_results": "ATL2 knockout causes embryonic lethality with cerebellar hypoplasia; ATL-deficient synapses show 50% reduction in presynaptic vesicles and impaired neurotransmission; reduced intracellular membrane area correlates with decreased phosphatidylcholine and cholesterol synthesis",
+    "comments": "The connection between ER morphology and lipid synthesis provides mechanistic insight into HSP pathogenesis, though the specific quantitative relationship between ATL activity and lipid production rates remains uncharacterized.",
+    "model_io": [
+      {
+        "model": "ATL2-knockout mouse brain",
+        "inputs": [
+          "developmental stage",
+          "neural tissue type"
+        ],
+        "outputs": [
+          "ER organization",
+          "membrane area",
+          "lipid composition",
+          "synaptic vesicle density",
+          "hearing function"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "ATL-mediated ER fusion maintains membrane reservoir required for sustained lipid synthesis",
+        "result": "Confirmed: ATL loss reduces membrane area and lipid synthesis; presynaptic phenotype correlates with vesicle pool depletion"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83106-0": {
+    "category": "Cell Signaling",
+    "task": "Assess dual TNF/EGFR inhibition as strategy to suppress TNBC proliferation and enhance chemotherapy sensitivity",
+    "key_results": "Infliximab+panitumumab dual blockade reduces MDA-MB-231 proliferation and NF-\u03baB (RelA/p65) activation without marked cytotoxicity in 2D; pretreatment enhances doxorubicin responsiveness; tri-cell organoids show reduced Ki-67 index and NF-\u03baB+ cells",
+    "comments": "The modest effect size in 3D organoids and lack of validation across additional TNBC lines limits clinical translatability; the relative contribution of tumor cells vs. stromal cells to NF-\u03baB suppression is not dissected.",
+    "model_io": [
+      {
+        "model": "MDA-MB-231 2D monolayer culture",
+        "inputs": [
+          "infliximab",
+          "panitumumab",
+          "doxorubicin"
+        ],
+        "outputs": [
+          "proliferation (cell count)",
+          "migration",
+          "NF-\u03baB (RelA/p65) activation",
+          "apoptosis"
+        ]
+      },
+      {
+        "model": "Tri-cell organoid (MDA-MB-231, fibroblasts, THP-1 macrophages)",
+        "inputs": [
+          "infliximab",
+          "panitumumab"
+        ],
+        "outputs": [
+          "Ki-67 proliferation index",
+          "NF-\u03baB (RelA/p65)+ cells",
+          "organoid growth"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Concurrent TNF and EGFR inhibition converges on NF-\u03baB suppression to limit TNBC proliferation and enhance chemotherapy response",
+        "result": "Partially confirmed: dual blockade reduces NF-\u03baB activation and proliferation in both 2D and 3D; chemotherapy sensitization demonstrated only in 2D"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82648-7": {
+    "category": "Genomics",
+    "task": "Prophage characterization and virulence gene prediction in Eisenbergiella tayi",
+    "key_results": "Identified 17 distinct prophage sequences; full-length prophages restricted to one phylogenetic clade; three putative virulence candidates identified but one misidentified as chromosomal locus; ML models yielded 61\u201387% virulence probability disagreement",
+    "comments": "Machine learning virulence predictions are conflicting and insufficient without experimental validation; synteny analysis corrected automated misannotation.",
+    "model_io": [
+      {
+        "model": "VirulentHunter, PathoFact 2.0 (virulence prediction); comparative synteny analysis",
+        "inputs": [
+          "E. tayi whole genomes, 17 prophage sequences, orthologous sequences from Lachnospiraceae"
+        ],
+        "outputs": [
+          "Virulence probability scores, prophage integration sites, synteny maps, candidate virulence loci"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Prophage-encoded genes contribute to E. tayi pathobiology",
+        "result": "Three candidates identified; TlyC/CorC homolog corrected to chromosomal flanking locus via synteny analysis; other two remain candidates"
+      },
+      {
+        "hypothesis": "Prophage sequences are conserved across related Lachnospiraceae species",
+        "result": "Near-complete homologs integrated at non-homologous chromosomal loci; lower-coverage matches represent conserved functional modules"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83555-7": {
+    "category": "Statistical Methods",
+    "task": "PCOS classification with interpretability and fairness assessment",
+    "key_results": "XGBoost achieved 93.5% accuracy and ROC-AUC 0.958 on held-out test set; feature importance consistently identified ovarian follicle counts and AMH as top predictors; exclusion of diagnostic-overlap variables reduced ROC-AUC to 0.796",
+    "comments": "Demonstrates incorporation bias risk and advocates for external validation; subgroup robustness checks are internal only and do not establish demographic fairness.",
+    "model_io": [
+      {
+        "model": "Logistic Regression, Random Forest, XGBoost, FNN, 1D-CNN, GRU, LSTM",
+        "inputs": [
+          "41 clinical and metabolic predictors (follicle counts, menstrual-cycle variables, AMH, clinical signs)"
+        ],
+        "outputs": [
+          "PCOS classification (binary), ROC-AUC, sensitivity, specificity, feature importance (SHAP)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Neural networks with positive-class weighting improve sensitivity compared to tabular models",
+        "result": "FNN and 1D-CNN achieved 0.943 sensitivity vs 0.829 for XGBoost, but with more false positives at fixed 0.5 threshold"
+      },
+      {
+        "hypothesis": "Age and BMI stratification reveals fairness issues in model performance",
+        "result": "Modest-to-moderate error-rate differences identified but interpreted as robustness checks rather than fairness evidence"
+      }
+    ]
+  },
+  "nature:10.1038/s44386-026-00105-x": {
+    "category": "Statistical Methods",
+    "task": "Critical examination of data splitting strategies for small-molecule machine learning in drug design",
+    "key_results": "No explicit quantitative results provided in abstract; perspective piece analyzing major splitting strategies and their assumptions",
+    "comments": "This is a methodological perspective offering evidence-based guidance on data partitioning; practical impact depends on adoption by practitioners.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Different splitting strategies impose distinct assumptions about structural similarity, temporal order, and chemical-space coverage, affecting evaluation realism and model interpretation",
+        "result": "Identified advantages, limitations, and applicability of major strategies; provided considerations for partition design aligned with prediction scenarios"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83412-7": {
+    "category": "Algorithms",
+    "task": "Power-defect recognition in UAV images with low computational cost",
+    "key_results": "8-bit fixed-point optimization + adaptive selection achieves 88.2% accuracy, 65.9% inference time reduction, 71.9% energy reduction, 9.8% precision improvement",
+    "comments": "Significant practical gains for edge deployment, though accuracy trade-offs with full-precision models are not explicitly quantified.",
+    "model_io": [
+      {
+        "model": "Fixed-point DCNN with adaptive input selection",
+        "inputs": [
+          "UAV-acquired power equipment images"
+        ],
+        "outputs": [
+          "defect classification",
+          "inference time",
+          "energy consumption"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Adaptive selection strategy filters redundant images, reducing computational load without sacrificing accuracy",
+        "result": "Confirmed: accuracy improves while inference time and energy consumption decrease substantially"
+      }
+    ]
+  },
+  "nature:10.1038/s41599-026-08907-0": {
+    "category": "Other",
+    "task": "Quantitative analysis of size hierarchies in Egyptian Middle Kingdom tomb art",
+    "key_results": "Canonical scaling applied flexibly; daily-life walls show stronger size hierarchy than offering walls; animal figures show naturalistic proportions with context-dependent rescaling; figure categories (foreigners, servants) occupy different height positions between tombs",
+    "comments": "BIM-based digital reconstruction enables reproducible quantitative analysis of artistic conventions, though sample size (two tombs) limits generalizability.",
+    "model_io": [
+      {
+        "model": "3D BIM parametric reconstruction + statistical height analysis",
+        "inputs": [
+          "tomb wall photographs/documentation",
+          "figure annotations"
+        ],
+        "outputs": [
+          "parametric 3D models",
+          "height distributions",
+          "size hierarchy comparisons"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Canonical size scaling represents flexible social encoding rather than rigid scheme",
+        "result": "Confirmed: size patterns vary significantly by wall type, scene context, and figure category"
+      },
+      {
+        "hypothesis": "Animal figures follow naturalistic proportions distinct from human hierarchical scaling",
+        "result": "Confirmed: animals show proportional sizing except when treated as owner attributes (e.g., dogs)"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82668-3": {
+    "category": "Mathematical Physics",
+    "task": "Audit machine learning models for physics consistency and training data quality",
+    "key_results": "Identified p-electron/Pt content entanglement in training data; found HgOsPb2 with ~4\u00d7 higher spin Hall conductivity than predicted; detected probable 30\u00d7 labeling error in HfC dataset",
+    "comments": "Compelling hybrid approach combining explainability with DFT validation, but audit workflow is computationally expensive and may require domain expertise to operationalize broadly.",
+    "model_io": [
+      {
+        "model": "Composition-only Random Forest for spin Hall conductivity",
+        "inputs": [
+          "elemental composition",
+          "training dataset with SHC labels"
+        ],
+        "outputs": [
+          "SHC predictions",
+          "feature attributions",
+          "counterfactual explanations"
+        ]
+      },
+      {
+        "model": "Density functional theory calculations",
+        "inputs": [
+          "crystal structures (HgOsPb2, HfC)"
+        ],
+        "outputs": [
+          "first-principles spin Hall conductivity"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Random Forest features reflect underlying physics independent of training distribution",
+        "result": "Refuted: p-electron fraction entangled with Pt content; model underpredicts Pt-free high-SHC compounds"
+      },
+      {
+        "hypothesis": "Training dataset labels are accurate across all compounds",
+        "result": "Refuted: HfC label likely contains ~30\u00d7 error, propagated to all downstream models"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83322-8": {
+    "category": "Optics/Photonics",
+    "task": "Determine how transcranial stimulation waveform shape modulates brain network synchronization",
+    "key_results": "All five waveforms (sinusoidal, square, triangular, sawtooth, pulsed) increased global alpha-band synchrony; square stimulation most effective, ordering correlates with Fourier component amplitude",
+    "comments": "Elegant demonstration that waveform harmonics matter even at fixed frequency/amplitude; model-based predictions should be validated with empirical tACS measurements.",
+    "model_io": [
+      {
+        "model": "Whole-brain Stuart-Landau oscillator network with structural connectivity",
+        "inputs": [
+          "five waveform shapes",
+          "constant frequency and peak amplitude",
+          "empirical human connectome",
+          "posterior parieto-occipital stimulation"
+        ],
+        "outputs": [
+          "global synchrony",
+          "metastability",
+          "spectral entropy",
+          "alpha burst characteristics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Waveform shape at constant frequency and amplitude produces equivalent entrainment",
+        "result": "Refuted: magnitude of effects varies systematically; square waveform produces highest synchrony"
+      },
+      {
+        "hypothesis": "Fourier component at stimulation frequency predicts waveform efficacy",
+        "result": "Supported: synchrony ordering matches Fourier amplitude ordering"
+      }
+    ]
+  },
+  "nature:10.1038/s42005-026-02964-2": {
+    "category": "Condensed Matter",
+    "task": "Model depth-dependent drag in granular media under external forcing",
+    "key_results": "Identified dynamical coupling between near-field plastic yielding and far-field stress reorganization; model quantitatively captures drag transitions in granular drilling",
+    "comments": "Cross-scale framework is conceptually elegant but validation limited to drilling context; applicability to geophysical flows remains empirical.",
+    "model_io": [
+      {
+        "model": "Near-field/far-field stress coupling model",
+        "inputs": [
+          "internal friction angle",
+          "disturbance conditions",
+          "depth dependency"
+        ],
+        "outputs": [
+          "drag magnitude",
+          "nonlinear resistance evolution",
+          "stress screening effects"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Classical resistive force theory explains granular drag depth-dependency",
+        "result": "Refuted: dynamical stress reorganization governs nonlinear evolution, not near-field effects alone"
+      }
+    ]
   }
 }
