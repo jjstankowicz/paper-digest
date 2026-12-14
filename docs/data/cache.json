@@ -808070,5 +808070,531 @@
         "result": "TEC7 genes exhibit coordinated upregulation linked to NF-\u03baB nuclear translocation and compartment restructuring"
       }
     ]
+  },
+  "hf:2612.18627": {
+    "category": "Agents/RL",
+    "task": "Real-time robot manipulation via minimal-complete agent-robot interfaces",
+    "key_results": "0.89s end-to-end latency on physical robots, 10x faster than GPT-4o Astra; outperforms open-weight baselines across 8 simulation and 6 physical robot tasks",
+    "comments": "Strong engineering contribution balancing expressivity vs. learning variance, though zero-shot transfer claims rely heavily on simulation-only training without real-robot data exposure.",
+    "model_io": [
+      {
+        "model": "Qwen 3.8-27B open-weight VLM",
+        "inputs": [
+          "robot observations",
+          "task instructions"
+        ],
+        "outputs": [
+          "structured robot actions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Minimal-Complete ARIs (balanced expressivity without redundancy) enable faster learning and better transfer",
+        "result": "Confirmed: inverted-U effect observed; Min ARI regime achieves zero-shot transfer to unseen benchmarks"
+      },
+      {
+        "hypothesis": "Compact open-weight VLMs can match proprietary models at manipulation with proper interface design",
+        "result": "Supported: Lento approaches GPT-4o Astra while being 10x faster"
+      }
+    ]
+  },
+  "hf:2612.17541": {
+    "category": "Agents/RL",
+    "task": "Robot policy adaptation to partner timing variations in bimanual coordination",
+    "key_results": "Success under 8s pause increases from 22% to 50% with Fermata remedy on physical robot; baseline drops from 46% to 10% under long pauses",
+    "comments": "Identifies actionable failure mode (action leakage in chunking) with simple practical fixes, but limited scope to bimanual handover-like tasks.",
+    "model_io": [
+      {
+        "model": "Action-chunked robot policy \u03c0",
+        "inputs": [
+          "left arm observations",
+          "right arm partner trajectory with variable timing"
+        ],
+        "outputs": [
+          "left arm actions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Policies learn timing from demonstrations rather than adapting to partner timing changes",
+        "result": "Confirmed: success drops sharply when partner timing shifts; Fermata fixes prevent early action departure"
+      },
+      {
+        "hypothesis": "Action leakage in chunking causes premature departures during partner pauses",
+        "result": "Confirmed: masking or replacing leaked departures restores ~50% of lost performance"
+      }
+    ]
+  },
+  "hf:2612.18985": {
+    "category": "Generative",
+    "task": "Robotic video generation and world modeling via action-conditioned latent diffusion",
+    "key_results": "Echo-RoboWorld achieves 75.32 Overall score (vs. DreamDojo 58.79) on ERWBench; monotonic action loss reduction from 0.0256 to 0.0078 with 100x more training data",
+    "comments": "Practical platform for robotic pretraining and fine-tuning, but evaluation relies on simulator metrics; real-world video quality and behavioral correctness not thoroughly validated.",
+    "model_io": [
+      {
+        "model": "Action-conditioned video world model",
+        "inputs": [
+          "initial head-camera frame",
+          "commanded actions",
+          "end-effector targets"
+        ],
+        "outputs": [
+          "future video frames"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Action-conditioned world models can serve as pretraining data platform for robot learning",
+        "result": "Supported: RoboTwin fine-tuning benefits from 20% synthetic head views (+52 Elo), though larger quotas degrade clean performance"
+      },
+      {
+        "hypothesis": "Scaling training data monotonically improves action following fidelity",
+        "result": "Confirmed: action loss decreases from 0.0256 to 0.0078 with 100x more training windows"
+      }
+    ]
+  },
+  "hf:2612.10413": {
+    "category": "Vision",
+    "task": "Articulated object decomposition and motion estimation via superquadrics",
+    "key_results": "Competitive L1 Chamfer errors with less variation across states; more accurate articulation axis estimation than baselines without primitive representations",
+    "comments": "Elegant geometric approach for interpretable object representation, but evaluation limited to PartNet-Mobility; applicability to complex real-world articulated objects unclear.",
+    "model_io": [
+      {
+        "model": "SuperArt (attention-based superquadric predictor)",
+        "inputs": [
+          "multi-state point clouds"
+        ],
+        "outputs": [
+          "shared superquadric geometry",
+          "per-state joint parameters",
+          "screw axes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Joint inference across articulation states yields more consistent superquadric decompositions than per-state processing",
+        "result": "Confirmed: cross-state attention reduces variation and improves motion recovery"
+      }
+    ]
+  },
+  "hf:2612.17072": {
+    "category": "Agents/RL",
+    "task": "Transfer of robot task skills across embodiments and platforms via coding agents",
+    "key_results": "Sim-to-sim 93.3%, sim-to-real 89.4%, real-to-real 94.4% success; 33.5-46.5% reduction in adaptation time vs. learning from scratch; 100x lower cost than model-based transfer",
+    "comments": "Novel skill-abstraction paradigm with strong cross-platform results, but relies on LLM-based code agents whose generalization to truly novel tasks remains unclear.",
+    "model_io": [
+      {
+        "model": "OpenSauce (LLM coding agent with platform-agnostic task skills + platform-bound MCPs)",
+        "inputs": [
+          "task skill code",
+          "environment MCPs",
+          "sensor observations"
+        ],
+        "outputs": [
+          "adapted control actions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Explicit task skills transfer better across platforms than model weights alone",
+        "result": "Confirmed: 100% vs. \u226461.3% mean success; skills generalize under scene perturbations (83.3% vs. \u226470.7%)"
+      },
+      {
+        "hypothesis": "Distilled skills reduce adaptation cost and token usage vs. demonstration-based learning",
+        "result": "Confirmed: 29.8-47.7% token reduction; 100x lower cost with low-weight models maintaining 73.9% lower cost"
+      }
+    ]
+  },
+  "hf:2612.18324": {
+    "category": "Generative",
+    "task": "Speech expressiveness distillation in large audio language models via reinforcement learning",
+    "key_results": "8.4-9.1% relative improvement in VStyle Overall; 4.4-5.6% improvement in EchoMind VES on Fun-Audio-Chat and StepAudio2-mini",
+    "comments": "Practical waveform-level RL approach circumventing tokenizer mismatches, but improvements are modest and evaluated on limited proprietary benchmarks.",
+    "model_io": [
+      {
+        "model": "WaveRL (GRPO-optimized LALM student + TTS teacher reward)",
+        "inputs": [
+          "response text",
+          "expressive style conditions"
+        ],
+        "outputs": [
+          "waveform speech"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Waveform-level RL enables TTS expressiveness transfer without shared speech tokenizers",
+        "result": "Confirmed: distillation works despite different codebooks; acoustic rewards guide optimization"
+      }
+    ]
+  },
+  "hf:2612.18943": {
+    "category": "Generative",
+    "task": "Unified text-to-image, image editing, and transparent image generation",
+    "key_results": "Ranks first among open-source models on text-to-image and single-image editing in LMArena; 6.7x speedup for 1024x1024 generation with 8 reference images",
+    "comments": "Strong engineering of latent-aligned VAEs and hybrid-granularity attention, but no quantitative benchmarks (FID, LPIPS) provided; aesthetic quality claims rely on subjective LMArena voting.",
+    "model_io": [
+      {
+        "model": "Qwen-Image-2.1 (diffusion + latent-aligned RGB/RGBA VAEs)",
+        "inputs": [
+          "text prompts",
+          "reference images",
+          "editing instructions"
+        ],
+        "outputs": [
+          "generated/edited images"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Latent-aligned RGB/RGBA VAEs enable RGBA generation without retraining on RGB models",
+        "result": "Confirmed: decoupled RGB-RGBA post-training preserves RGB quality while enabling transparency"
+      }
+    ]
+  },
+  "hf:2612.18631": {
+    "category": "LLM/Reasoning",
+    "task": "Theoretical analysis of random feature approximation for linearizing transformer attention",
+    "key_results": "Proves exponentially growing kernel-approximation errors in unbiased RF linearization; empirically validates that small RF errors cause substantial performance degradation",
+    "comments": "Rigorous theoretical contribution identifying fundamental limitations, but lack of constructive solutions or improved methods limits practical impact.",
+    "model_io": [
+      {
+        "model": "Transformer autoregressive model with linearized causal softmax",
+        "inputs": [
+          "token sequences"
+        ],
+        "outputs": [
+          "next-token logits"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Unbiased RF approximations of exponential kernels suffer unavoidable exponentially growing errors",
+        "result": "Confirmed: theoretical proof and empirical validation on language modeling tasks"
+      },
+      {
+        "hypothesis": "Training-free attention linearization cannot preserve pretrained performance without biased approximations",
+        "result": "Supported: analysis shows error accumulation makes training-free linearization impractical"
+      }
+    ]
+  },
+  "hf:2612.18043": {
+    "category": "Agents/RL",
+    "task": "Adaptive recovery skill learning for precision assembly via real-to-sim-to-real iteration",
+    "key_results": "71.7% sim-to-sim transfer success (Isaac Sim to MuJoCo); physical robot achieves 8/10 on Gear Mesh, 10/10 on Dual-Shaft Cover after one recovery round",
+    "comments": "Novel closed-loop learning framework coupling failure-driven practice generation with recovery skill refinement, but evaluation limited to 6 assembly tasks; generalization to other manipulation domains unclear.",
+    "model_io": [
+      {
+        "model": "RePract (recovery program agent + simulation model selector + practice generator)",
+        "inputs": [
+          "nominal assembly program",
+          "laser inspection data",
+          "deployment failures"
+        ],
+        "outputs": [
+          "refined recovery program",
+          "updated practice model distribution"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Failure-driven simulation model selection produces representative recovery practice states",
+        "result": "Confirmed: 71.7% sim-to-sim and strong real-robot performance (8-10/10 success)"
+      },
+      {
+        "hypothesis": "Joint optimization of recovery gains and failure reduction guides effective practice adaptation",
+        "result": "Supported: practice-to-recover-learn-to-practice loop yields improving returns across iterations"
+      }
+    ]
+  },
+  "hf:2612.16349": {
+    "category": "Vision",
+    "task": "Efficient sparse attention for video diffusion via frame-aware pattern templates",
+    "key_results": "5.3x faster than FlashAttention, 1.7x faster end-to-end; highest VBench scores among sparse methods with ~10% exact attention",
+    "comments": "Clever observation that spatial attention patterns are recurrent across frames enables substantial speedup with minimal quality loss; scaling to even larger models (33B MiniMax-H3) is impressive.",
+    "model_io": [
+      {
+        "model": "Frame Attention (sparse video diffusion transformer)",
+        "inputs": [
+          "video frames"
+        ],
+        "outputs": [
+          "denoised video frames"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Per-head spatial attention patterns recur across frames and can be captured by offline calibrated templates",
+        "result": "Confirmed: template-based reconstruction reduces conditional KL divergence by 66.3% vs. uniform pattern"
+      },
+      {
+        "hypothesis": "Sparse attention with learned routing preserves video quality while accelerating generation",
+        "result": "Confirmed: 5.3x speedup with highest VBench among sparse methods; closest to dense attention"
+      }
+    ]
+  },
+  "hf:2612.18167": {
+    "category": "Molecular",
+    "task": "Self-evolving optical chemical structure recognition without human annotation",
+    "key_results": "Jointly advances molecular representation, training data, and recognition via large-scale inference-driven iteration; enables complex stereochemistry and Markush structures without manual annotation",
+    "comments": "Ambitious self-improving system leveraging scientific literature scale, but limited quantitative evaluation provided; claim of 'self-evolution' relies heavily on LLM-guided labeling which may propagate errors.",
+    "model_io": [
+      {
+        "model": "MolParser-2-Evo (OCSR with iterative E-SMILES refinement)",
+        "inputs": [
+          "molecular diagrams from literature"
+        ],
+        "outputs": [
+          "machine-readable molecular representations (E-SMILES)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Large-scale inference on challenging cases can guide molecular representation and training data evolution",
+        "result": "Supported: system identifies hard cases and iteratively refines E-SMILES and models without annotation"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11514-z": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Mechanistic characterization of Ranbp3-mediated pyroptosis in macrophages during sepsis",
+    "key_results": "Ranbp3 ablation protects against sepsis; Ranbp3 protein abundance in PBMCs positively correlates with circulating IL-1\u03b2 in septic patients",
+    "comments": "The scaffolding mechanism linking a nuclear export cofactor to cytoplasmic gasdermin cleavage is intriguing but would benefit from structural validation of the Ranbp3-GSDME-caspase-3 complex.",
+    "model_io": [
+      {
+        "model": "macrophage pyroptosis system",
+        "inputs": [
+          "NLRP3 activation",
+          "pyroptotic stimuli",
+          "Ranbp3"
+        ],
+        "outputs": [
+          "GSDME cleavage",
+          "IL-1\u03b2 maturation and release",
+          "macrophage pyroptosis"
+        ]
+      },
+      {
+        "model": "sepsis model",
+        "inputs": [
+          "Ranbp3 (WT vs ablated)"
+        ],
+        "outputs": [
+          "sepsis severity",
+          "survival"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Ranbp3 scaffolds caspase-3 to GSDME for efficient cleavage during pyroptosis",
+        "result": "Mechanistic analysis confirmed Ranbp3 recruits caspase-3 to favor GSDME cleavage"
+      },
+      {
+        "hypothesis": "Ranbp3 ablation protects macrophages from pyroptosis",
+        "result": "Ranbp3 knockout circumvents pyroptosis sensitivity and protects against sepsis"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80297-y": {
+    "category": "Genomics",
+    "task": "Nanopore-only diploid telomere-to-telomere genome assembly with haplotype-resolved 3D chromatin maps",
+    "key_results": "Generated 360 gapless chromosomes across 23 individuals; achieved high consensus accuracy including satellite arrays without hybrid polishing; chromosome-scale haplotype phasing enabled by chromatin contact data",
+    "comments": "Demonstrates significant scalability improvements by eliminating multi-platform dependency, though accessibility remains contingent on nanopore sequencing infrastructure.",
+    "model_io": [
+      {
+        "model": "Nanopore-only integrated assembly workflow",
+        "inputs": [
+          "Ultra-long nanopore reads",
+          "Chromatin contact data",
+          "Methylation data"
+        ],
+        "outputs": [
+          "Gapless chromosome assemblies",
+          "Haplotype-phased genomes",
+          "3D chromatin contact maps",
+          "Methylome with parental origin assignment"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Nanopore-only workflow with chromatin contact data achieves diploid assembly quality comparable to multi-platform approaches",
+        "result": "Assembly continuity, gene completeness, and structural variant detection matched established reference assemblies"
+      },
+      {
+        "hypothesis": "Methylation patterns identify parental origin enabling haplotype resolution without parental samples",
+        "result": "Successfully distinguished allele-specific chromatin organization and X-inactivation signatures"
+      }
+    ]
+  },
+  "nature:10.1038/s41698-026-01851-x": {
+    "category": "Evolutionary Biology",
+    "task": "Mapping mutated proteins and pathways driving melanoma brain metastasis",
+    "key_results": "Identified neurotrophin, MAPK, and PI3K/AKT signaling pathways as shared in progression; brain metastases display molecular divergence from primary and extracranial metastatic melanoma",
+    "comments": "Provides candidate therapeutic targets but relies on pathway inference from genomic data without functional validation of proposed combination therapies.",
+    "model_io": [
+      {
+        "model": "Cohort-based genomic comparison",
+        "inputs": [
+          "Primary melanoma genomic data",
+          "Extracranial metastatic melanoma genomic data",
+          "Brain tumor cohort genomic data"
+        ],
+        "outputs": [
+          "Mutated proteins",
+          "Signaling pathway alterations",
+          "Therapeutic targets"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Brain metastases exploit shared neurotrophin, MAPK, and PI3K/AKT signaling for adaptation",
+        "result": "Mutated proteins consistently mapped to these pathways across progression cohort"
+      },
+      {
+        "hypothesis": "Combined c-KIT and VEGFR inhibition suppresses convergent oncogenic pathways in melanoma",
+        "result": "Identified as rational dual-targeting strategy from pathway analysis"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03577-3": {
+    "category": "Other",
+    "task": "Deploying imaging AI models in clinical PACS environments",
+    "key_results": "Nine angiography models deployed across six institutions with 93.5% (7360/7875) successful quantitative outputs; integration and validation remain significant constraints",
+    "comments": "Practical deployment insights are valuable, but lack of established patient outcome effects limits clinical impact assessment.",
+    "model_io": [
+      {
+        "model": "PACS-AI platform with nine angiography models",
+        "inputs": [
+          "Medical images from angiography studies"
+        ],
+        "outputs": [
+          "Quantitative model predictions for 2743 studies"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Open self-hosted PACS-AI platform enables scalable imaging-AI deployment",
+        "result": "Successfully deployed across six institutions with high output completion rate"
+      }
+    ]
+  },
+  "nature:10.1038/s44259-026-00303-7": {
+    "category": "Genomics",
+    "task": "Harmonizing ESBL classification across reference databases",
+    "key_results": "Only 63.4% concordance between BLDB and NCBI annotations; manual curation resolved 513 discrepancies among 1400 entries; final curated dataset comprises 1710 classified genes",
+    "comments": "Critical curation work addressing a persistent annotation problem, though the need for continuous updates suggests this may require ongoing maintenance as variants emerge.",
+    "model_io": [
+      {
+        "model": "Literature-based manual curation",
+        "inputs": [
+          "BLDB entries",
+          "NCBI Pathogen Detection Reference Gene Catalog entries"
+        ],
+        "outputs": [
+          "Phenotype categories: classical ESBLs, OXA-ESBLs, ESBL-related enzymes, third-generation cephalosporin-active \u03b2-lactamases, non-ESBLs"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41599-026-09979-8": {
+    "category": "ML Theory",
+    "task": "Infer intercity economic interaction from urban attributes and mobility data",
+    "key_results": "Edge-enhanced Graph Attention Network (EGAT) improves prediction vs. benchmarks; human mobility contributes 28.7% vs. distance 21.6% to interaction proxy nationally; importance varies nonlinearly with city scale",
+    "comments": "Theory-guided graph learning is methodologically sound, though the structural analogy between economic theory and message passing could be formalized more rigorously.",
+    "model_io": [
+      {
+        "model": "Edge-enhanced Graph Attention Network (EGAT)",
+        "inputs": [
+          "urban attributes",
+          "human mobility flows",
+          "geographic distance",
+          "socioeconomic data for 292 Chinese cities"
+        ],
+        "outputs": [
+          "directed pairwise intercity economic interaction proxy",
+          "regional heterogeneity and scale-dependent importance weights"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Human mobility dominates geographic distance in explaining intercity economic relations",
+        "result": "Confirmed at national level (28.7% vs 21.6%), but relative importance varies substantially by region and city scale"
+      },
+      {
+        "hypothesis": "Importance of distance and mobility varies nonlinearly with urban scale",
+        "result": "Confirmed: mobility increases with city size, distance importance stabilizes among largest cities"
+      }
+    ]
+  },
+  "nature:10.1038/s41599-026-09995-8": {
+    "category": "Other",
+    "task": "Develop defence readiness indicator from industrial specialization networks",
+    "key_results": "Ukraine showed modest network expansion with new munitions-related HS codes by 2024; Russia and Belarus contracted; US and China maintained/increased dense diversified networks",
+    "comments": "Novel Category Space framework combining semantic similarity and RCA provides useful macroeconomic perspective, though causal link between industrial readiness and actual defence capacity remains implicit.",
+    "model_io": [
+      {
+        "model": "Category Space framework (product space methodology adaptation)",
+        "inputs": [
+          "Munitions List categories",
+          "Harmonised System product codes",
+          "Revealed Comparative Advantage data",
+          "trade data 2021-2024"
+        ],
+        "outputs": [
+          "Defence readiness indicator networks",
+          "country-level ecosystem density and composition metrics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "War in Ukraine impacts defence-related industrial network structure differently across directly involved vs. external countries",
+        "result": "Confirmed: Ukraine expanded, Russia/Belarus contracted, US/China maintained/grew networks"
+      }
+    ]
+  },
+  "nature:10.1038/s44434-026-00012-2": {
+    "category": "ML Theory",
+    "task": "Integrate field robotics, machine learning, and community AI for desert locust outbreak mitigation",
+    "key_results": "Framework identifies field robotics for targeted surveys, ML for outbreak forecasting, and community AI for early reporting and participatory decision-making to address fragmented locust management",
+    "comments": "Conceptual integration of three technologies is well-motivated but lacks quantitative validation or pilot deployment results.",
+    "model_io": [
+      {
+        "model": "Integrated locust management system (field robotics + ML + community AI)",
+        "inputs": [
+          "climate and breeding area data",
+          "survey observations",
+          "community reports"
+        ],
+        "outputs": [
+          "locust outbreak forecasts",
+          "control recommendations",
+          "early warning alerts"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Climate change will expand desert locust breeding areas and increase outbreak frequency",
+        "result": "Stated but not empirically validated in this paper"
+      }
+    ]
   }
 }
