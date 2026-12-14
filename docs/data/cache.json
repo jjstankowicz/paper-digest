@@ -808596,5 +808596,767 @@
         "result": "Stated but not empirically validated in this paper"
       }
     ]
+  },
+  "hf:2612.16318": {
+    "category": "Medical",
+    "task": "Medical reasoning and clinical decision-making with agent interaction",
+    "key_results": "Strong performance on complex reasoning and agentic tasks in medical and general domains; 560B total parameters with 25B activated per token",
+    "comments": "Multi-stage pipeline from knowledge acquisition to clinical execution is well-structured, though clinical validation metrics are not detailed in the abstract.",
+    "model_io": [
+      {
+        "model": "LingSante-3.1-flash (mixture-of-experts)",
+        "inputs": [
+          "medical text",
+          "general text",
+          "diagnostic cases",
+          "tool interactions"
+        ],
+        "outputs": [
+          "clinical decisions",
+          "tool calls",
+          "diagnostic reasoning"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Multi-teacher on-policy distillation can integrate specialized RL capabilities while resolving task conflicts",
+        "result": "MOPD and E-MOPD successfully preserve valid alternate solutions"
+      }
+    ]
+  },
+  "hf:2612.18226": {
+    "category": "Agents/RL",
+    "task": "Joint training of LLM agents and world models for environment prediction",
+    "key_results": "Outperforms baselines and many frontier API-called models on four benchmarks with 7B/9B backbones; agent performs well under noisy observations",
+    "comments": "Co-adaptation where task outcome shapes what the world model predicts is elegant, but evaluation is limited to benchmarks without details on real-world transfer.",
+    "model_io": [
+      {
+        "model": "CoWISE (shared backbone LLM + world model)",
+        "inputs": [
+          "environment observations",
+          "task objectives",
+          "action proposals"
+        ],
+        "outputs": [
+          "world model predictions (adaptive form)",
+          "agent actions",
+          "task outcomes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "World model should express task-relevant predictions rather than exact observation reproduction",
+        "result": "Task outcome shapes both expression form and content; agent internalizes world model abilities"
+      }
+    ]
+  },
+  "hf:2612.18769": {
+    "category": "Agents/RL",
+    "task": "Benchmarking autonomous research, self-improvement, and recursive self-improvement",
+    "key_results": "No single frontier system dominates; outer-loop self-improvement enables mid-tier agents to rival stronger systems; naive evolution is brittle with negative transfer",
+    "comments": "Comprehensive benchmark addresses critical gaps in evaluating agent self-evolution, but findings suggest RSI gains may not compound reliably across environments.",
+    "model_io": [
+      {
+        "model": "Six frontier research systems (evaluated generically)",
+        "inputs": [
+          "research tasks",
+          "execution feedback",
+          "evolutionary pressure"
+        ],
+        "outputs": [
+          "research solutions",
+          "self-improved agents",
+          "performance gains"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Outer-loop self-improvement reliably boosts long-horizon research performance",
+        "result": "Confirmed: mid-tier agents can rival stronger static systems"
+      },
+      {
+        "hypothesis": "Naive evolution produces robust gains that compound across environments",
+        "result": "Refuted: aggressive updates trigger negative transfer; gains attenuate"
+      }
+    ]
+  },
+  "hf:2612.13193": {
+    "category": "Agents/RL",
+    "task": "Recursive self-improvement of robot manipulation through harness optimization",
+    "key_results": "Raises Opus 5.5 success from 9.1% to 49.4% on RoboDojo; 1.49\u00d7 faster and 45.5% lower cost; transfers to PEAR and GPT-6.2 Astra",
+    "comments": "Pre-training + consolidation + post-training is systematic, but real-robot validation is limited to two tasks; sim-to-real gap remains understudied.",
+    "model_io": [
+      {
+        "model": "Robota-RSI (instruction revision agent + tool composer)",
+        "inputs": [
+          "robot tasks",
+          "execution feedback",
+          "source/target configs"
+        ],
+        "outputs": [
+          "revised harness instructions",
+          "executable tools",
+          "robot actions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Consolidating tool compositions into native skills improves transfer across models",
+        "result": "Confirmed: Robota-Harness transfers unchanged to PEAR and GPT-6.2 Astra"
+      }
+    ]
+  },
+  "hf:2612.16368": {
+    "category": "Vision",
+    "task": "Adapting decoders to visual token compression via on-policy self-distillation",
+    "key_results": "Outperforms compressed baseline and six training baselines on four benchmarks at 11.1% token retention; reduces hallucination at 1% retention",
+    "comments": "CBCG mechanism elegantly regulates which teacher guidance to trust by detecting reliance on removed evidence; hyperparameter sensitivity of gate not discussed.",
+    "model_io": [
+      {
+        "model": "ResiSight (Qwen3.5-9B with on-policy self-distillation)",
+        "inputs": [
+          "compressed visual tokens",
+          "full visual tokens (teacher-only)",
+          "text prefixes"
+        ],
+        "outputs": [
+          "adapted decoder predictions",
+          "soft weights for supervision"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Teacher-student disagreement on visual input indicates reliance on removed evidence",
+        "result": "Confirmed: CBCG uses disagreement to regulate full-view supervision"
+      }
+    ]
+  },
+  "hf:2612.09384": {
+    "category": "LLM/Reasoning",
+    "task": "Domain-specialized code generation for semiconductor engineering",
+    "key_results": "27B model scores 70.93% vs 52.47% base model across 10 benchmarks; matches 2.8T-parameter teacher on par; beats Gemini 3.0 Flash and Claude Sonnet 5.0",
+    "comments": "Knowledge-tree flywheel is data-efficient, but ground-truth task generation and repair trajectories may not scale to rapidly evolving industrial tools.",
+    "model_io": [
+      {
+        "model": "SiliconCoder (27B code LLM)",
+        "inputs": [
+          "RTL/VHDL/HDL/SPICE/script tasks",
+          "knowledge tree anchors",
+          "verification results"
+        ],
+        "outputs": [
+          "semiconductor code",
+          "repair trajectories",
+          "verified solutions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Knowledge-tree-driven data flywheel identifies and targets capability gaps effectively",
+        "result": "Confirmed: evolving gaps guide targeted data collection and synthesis"
+      }
+    ]
+  },
+  "hf:2612.03355": {
+    "category": "Benchmark",
+    "task": "Benchmarking and diagnosing latent communication in multi-agent LLM systems",
+    "key_results": "No latent method surpasses single-model or text baselines; top learned method trails text by 11.81 points with 12,700\u00d7 larger payload",
+    "comments": "Critical finding that latent communication underperforms text; mechanism analyses identify concrete failure modes (cache contamination, numerical fragility), but limited guidance for improvement.",
+    "model_io": [
+      {
+        "model": "Seven latent communication methods (training-free and learned)",
+        "inputs": [
+          "shared input observations",
+          "private evidence",
+          "text communication baselines"
+        ],
+        "outputs": [
+          "latent messages (hidden states/KV caches)",
+          "agent decisions",
+          "task performance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Latent communication offers accuracy or efficiency gains over text communication",
+        "result": "Refuted: text baselines match or exceed latent methods on accuracy and efficiency"
+      }
+    ]
+  },
+  "hf:2612.14829": {
+    "category": "Agents/RL",
+    "task": "Real-time voice agents with concurrent speaking and task execution",
+    "key_results": "Doubles strongest baseline on AsyncVoiceBench (0.470 vs 0.230 Pass@1); gains in response quality (0.471), naturalness (0.618), and follow-up rate (72.4%)",
+    "comments": "Dual-branch architecture cleanly separates dialogue and action streams; AsyncVoiceBench is well-motivated, but real-world task complexity and long-running background jobs need further evaluation.",
+    "model_io": [
+      {
+        "model": "X-Live Dual (action-gated dual-branch frontend)",
+        "inputs": [
+          "streaming speech",
+          "tool invocation requests",
+          "task context"
+        ],
+        "outputs": [
+          "natural dialogue speech",
+          "concurrent tool controls",
+          "asynchronous task execution"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Parallel dual-branch architecture reduces interference between dialogue and action generation",
+        "result": "Confirmed: dual-branch outperforms single-stream baselines on naturalness and tool accuracy"
+      }
+    ]
+  },
+  "hf:2612.17741": {
+    "category": "Benchmark",
+    "task": "Benchmarking AI forecasting agents with decision tracing and intervention",
+    "key_results": "Polymarket prices outperform all seven LLMs; requiring one additional search reduces Brier loss by 0.92 points; large heterogeneity (Claude best forecaster, GPT-6 Luna best searcher)",
+    "comments": "Contrastive replays enable causal attribution of agent decisions; however, closed-form aggregation of heterogeneous agents (Opus reading + Luna search) requires further methodological rigor.",
+    "model_io": [
+      {
+        "model": "Seven language models (forecasting agents)",
+        "inputs": [
+          "election race information",
+          "search queries",
+          "market prices"
+        ],
+        "outputs": [
+          "forecast predictions",
+          "search decisions",
+          "confidence calibrations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AI agents construct concrete search plans and calibrate with new information effectively",
+        "result": "Refuted: agents frequently fail to search strategically and prematurely commit"
+      }
+    ]
+  },
+  "hf:2612.18922": {
+    "category": "Vision",
+    "task": "Generalizable image forgery detection via dual evidence modeling",
+    "key_results": "Improves evidence localization mIoU by 8.5% and judgment accuracy by 21.7%; achieves 93.6% zero-shot accuracy on synthetic images/videos",
+    "comments": "Bidirectional evidence sharing and hybrid layer interaction are well-motivated; however, generalization to emerging generative models released post-training is not explicitly tested.",
+    "model_io": [
+      {
+        "model": "TRACER (dual-stream forgery detector)",
+        "inputs": [
+          "potentially forged images",
+          "fine-grained visual features",
+          "logical structural features"
+        ],
+        "outputs": [
+          "forgery predictions",
+          "evidence localization maps",
+          "anomaly scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dual-stream architecture capturing fine-grained and logical evidence improves generalization",
+        "result": "Confirmed: achieves SOTA across multiple forgery scenarios"
+      }
+    ]
+  },
+  "hf:2612.17323": {
+    "category": "Vision",
+    "task": "Video spatial reasoning via 3D-grounded evidence learning",
+    "key_results": "Improves ReVSI performance by 13.1 points; models learn to predict correct answers and identify supporting 3D spatial evidence",
+    "comments": "Explicit 3D bounding box supervision with multi-view geometric consistency is principled; however, evaluation is limited to one benchmark and sensitivity to camera pose estimation errors is not discussed.",
+    "model_io": [
+      {
+        "model": "Thinking with Spatial Evidence (vision-language model)",
+        "inputs": [
+          "video frames",
+          "spatial questions",
+          "camera poses"
+        ],
+        "outputs": [
+          "oriented 3D bounding boxes",
+          "fused 3D evidence",
+          "spatial answers"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Explicit supervision of 3D evidence improves both prediction and reasoning fidelity",
+        "result": "Confirmed: stage-specific objectives improve spatial reasoning quality"
+      }
+    ]
+  },
+  "hf:2612.17179": {
+    "category": "LLM/Reasoning",
+    "task": "SystemVerilog testbench generation with stimulus and functional checking",
+    "key_results": "27B model surpasses GLM-5.2-FP8 (753B) and Kimi-K2.5 (1T); reaches 36.2% Pass@1 on checking (12.8 points ahead of baselines); transfers to agentic tasks",
+    "comments": "Netlist-level mutation generation for checking supervision is scalable; six verifiable rewards provide structured training, but coverage vs. checking trade-offs and real design integration remain underexplored.",
+    "model_io": [
+      {
+        "model": "CheckmateRTL (9B/27B code LLM with RL from verifiable rewards)",
+        "inputs": [
+          "design specifications",
+          "RTL code",
+          "netlist mutations",
+          "coverage metrics"
+        ],
+        "outputs": [
+          "SystemVerilog testbenches",
+          "stimulus sequences",
+          "functional checks"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Programmatically generated faulty design variants enable supervision of functional checking",
+        "result": "Confirmed: RLVR with checking objectives yields largest performance gains"
+      }
+    ]
+  },
+  "nature:10.1038/s12276-026-01922-w": {
+    "category": "Organelles",
+    "task": "Review RUFY protein family roles in endo-lysosomal trafficking, autophagy, and disease",
+    "key_results": "RUFY1-4 and FYCO1 couple GTPases to kinesin/dynein motors controlling endosome/lysosome/autophagosome positioning; linked to oncogenic kinase fusions and diseases including neurodegeneration, infection, bone loss, cardiac dysfunction, and cancer",
+    "comments": "This comprehensive review highlights RUFY proteins as emerging therapeutic targets and biomarkers, though mechanistic understanding of isoform-specific functions remains incomplete.",
+    "model_io": [],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41418-026-01953-w": {
+    "category": "Organelles",
+    "task": "Determine mechanism by which RAB11A recycling endosome movement regulates autophagosome formation",
+    "key_results": "RAB11FIP1 depletion reduces recycling endosome movement and impairs LC3B lipidation and autophagy; optogenetic manipulation of endosome movement is sufficient to impair autophagosome formation",
+    "comments": "This work elegantly connects organelle dynamics to autophagy regulation and provides mechanistic insight into huntingtin-associated defects in autophagy.",
+    "model_io": [
+      {
+        "model": "Cell culture with altered recycling endosome trafficking",
+        "inputs": [
+          "RAB11FIP1 depletion",
+          "RAB11A-positive recycling endosomes",
+          "optogenetic endosome manipulation"
+        ],
+        "outputs": [
+          "LC3B lipidation",
+          "autophagosome formation",
+          "PI3K class III complex I recruitment",
+          "WIPI2 recruitment"
+        ]
+      },
+      {
+        "model": "Wild-type huntingtin-depleted cells",
+        "inputs": [
+          "huntingtin knockdown"
+        ],
+        "outputs": [
+          "reduced recycling endosome movement",
+          "impaired autophagosome formation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Recycling endosome movement is critical for autophagosome biogenesis",
+        "result": "Multiple approaches to reduce endosome movement impaired autophagy; optogenetic manipulation confirmed sufficiency"
+      },
+      {
+        "hypothesis": "Huntingtin regulates recycling endosome dynamics in autophagy",
+        "result": "Wild-type huntingtin depletion impaired recycling endosome movement and autophagosome formation"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84115-9": {
+    "category": "Development",
+    "task": "Identify genetic basis of syndromic intellectual disability linked to COPII trafficking",
+    "key_results": "Homozygous c.572+5 G>A splice variant in ERGIC2 causes 80% exon-8 skipping; ER width significantly enlarged in patient fibroblasts; ER stress genes elevated",
+    "comments": "Despite substantial splicing abnormalities and cellular ER pathology, ERGIC2 protein levels remained normal, suggesting compensatory mechanisms or non-essential role of full-length protein.",
+    "model_io": [
+      {
+        "model": "Patient and control fibroblasts",
+        "inputs": [
+          "ERGIC2 bi-allelic splice variant c.572+5 G>A"
+        ],
+        "outputs": [
+          "aberrant ERGIC2 splicing",
+          "ER width increase",
+          "ER stress gene upregulation",
+          "intellectual disability phenotype"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "ERGIC2 splice variant disrupts COPII complex function",
+        "result": "Targeted RNA-seq confirmed aberrant splicing with 80% exon-8 skipping and 14% 4-bp deletion transcript"
+      },
+      {
+        "hypothesis": "ERGIC2 dysfunction causes ER stress pathology",
+        "result": "Electron microscopy revealed enlarged ER and elevated ER stress gene expression in patients"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80363-5": {
+    "category": "Genomics",
+    "task": "Identify transcriptionally active extracellular electron transfer machinery in deep peat microbiomes",
+    "key_results": "Conserved EET machinery (multiheme cytochromes, outer-membrane porins) identified in Acidobacteriota and Verrucomicrobiota; transcriptionally active to several meters depth; methane-cycling more prominent in upper layers",
+    "comments": "Establishes molecular framework for peat carbon cycling but machinery remains uncultured and mechanism of extracellular electron transfer to POM incompletely characterized.",
+    "model_io": [
+      {
+        "model": "Metagenomics and metatranscriptomics across peat depth profiles",
+        "inputs": [
+          "Peat samples from four Swedish ombrotrophic bogs at multiple depths"
+        ],
+        "outputs": [
+          "EET machinery gene identification",
+          "Transcript abundance profiles",
+          "Metabolic pathway enrichment"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Peat particulate organic matter serves as terminal electron acceptor via conserved microbial EET machinery",
+        "result": "Structurally and transcriptionally supported EET machinery identified; active across depth profiles alongside anaerobic respiration"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-78010-6": {
+    "category": "Statistical Methods",
+    "task": "Predict elbow proprioceptive acuity from physical and training variables using stacking ensemble",
+    "key_results": "Two-layer stacking ensemble (GBDT+RF) achieved R\u00b2=0.858 for position sense and R\u00b2=0.861 for kinesthesia; peak extension torque and cumulative training years ranked as top predictors",
+    "comments": "Proof-of-concept validation but cross-sectional design prevents causal inference; requires independent multi-institution confirmation.",
+    "model_io": [
+      {
+        "model": "Stacking ensemble (GBDT + RF meta-learner)",
+        "inputs": [
+          "Anthropometric indices",
+          "Training parameters",
+          "Muscle mechanical properties",
+          "Motor abilities"
+        ],
+        "outputs": [
+          "Elbow joint position sense error",
+          "Kinesthetic threshold"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Physical and training variables predict elbow proprioceptive acuity across sport specializations",
+        "result": "Prediction accuracy stable across sport specializations; R\u00b2=0.858\u20130.861 on held-out test set"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79142-5": {
+    "category": "Statistical Methods",
+    "task": "Predict postprandial blood glucose from meal images and pre-meal glucose using multimodal deep learning",
+    "key_results": "Image-derived VAE features achieved RMSE 42.96 mg/dL (comparable to expert nutritional facts at 47.15 mg/dL); 98.56\u201398.89% CEG A+B accuracy in primary cross-validation; stricter leave-one-subject-out RMSE 51.95 mg/dL with R\u00b2=-0.08",
+    "comments": "Image-based prediction feasible but participant-separated validation reveals substantial generalization gap; larger diverse cohorts essential.",
+    "model_io": [
+      {
+        "model": "Multimodal meal-glucose prediction pipeline",
+        "inputs": [
+          "Meal photos",
+          "Pre-meal blood glucose (BGBefore)"
+        ],
+        "outputs": [
+          "Postprandial glucose prediction (BGAfter)",
+          "Nutritional feature embeddings"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Image-derived nutritional representations achieve comparable BGAfter prediction to expert nutritional facts",
+        "result": "Modest performance differences; primary CV RMSE 42.96 vs 47.15 mg/dL; LOSO R\u00b2=-0.08 indicates poor generalization"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82827-6": {
+    "category": "Single Cell",
+    "task": "Characterize tumor microenvironment phenotype associated with CSF1R expression in advanced gastric cancer",
+    "key_results": "CSF1R-high tumors enriched for diffuse histology and peritoneal metastasis (HR 1.43, P=0.040); association attenuated after adjustment for metastasis phenotype (HR 1.39, P=0.077); greater macrophage and immune infiltration observed",
+    "comments": "CSF1R marks macrophage-rich TME but provides limited independent prognostic value; findings require external validation.",
+    "model_io": [
+      {
+        "model": "Transcriptomic profiling and survival analysis",
+        "inputs": [
+          "Whole transcriptome data from 270 advanced GC samples"
+        ],
+        "outputs": [
+          "CSF1R expression stratification",
+          "Overall survival hazard ratios",
+          "Immune and stromal enrichment scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "High CSF1R expression predicts adverse survival in advanced gastric cancer",
+        "result": "Unadjusted association significant (HR 1.43, P=0.040) but attenuated after adjustment for metastasis phenotype (P=0.077)"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03210-3": {
+    "category": "Other",
+    "task": "Assess clinical translation barriers for metabolomic frailty subtype stratification",
+    "key_results": "Identified biological heterogeneity of frailty; unresolved uncertainties in biological specificity, external validity, clinical utility, and implementation feasibility",
+    "comments": "Commentary paper raising translational caution; incremental value over established tools remains undemonstrated.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Metabolomic frailty subtypes support clinically actionable management strategies",
+        "result": "Clinical utility and implementation feasibility uncertain; external validation needed"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03404-9": {
+    "category": "Statistical Methods",
+    "task": "Clarify interpretation of metabolomic frailty subtypes for clinical translation",
+    "key_results": "Authors acknowledge discovery-phase work and distinction between hypothesis generation and established clinical pathways; validation in diverse populations and prospective studies needed",
+    "comments": "Response article emphasizing appropriate caution in translating discovery findings to clinical practice.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Metabolomic subtyping provides incremental prognostic value beyond established frailty assessment tools",
+        "result": "Validation and clinical utility remain uncertain; external validity and implementation feasibility unestablished"
+      }
+    ]
+  },
+  "nature:10.1038/s41534-026-01442-5": {
+    "category": "Other",
+    "task": "Enhance CV-MDI-QKD security range using GKP codes and error correction",
+    "key_results": "Loss and operation errors suppressed below break-even point; composable finite-size security demonstrated under collective attack",
+    "comments": "GKP concatenation reduces residual errors but trades off against layer count and finite squeezing complexity.",
+    "model_io": [
+      {
+        "model": "CV-MDI-QKD with Gottesman-Kitaev-Preskill (GKP) error correction",
+        "inputs": [
+          "Noiseless and noisy GKP states, symplectic transforms"
+        ],
+        "outputs": [
+          "Corrected quantum key with extended secure range"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "GKP codes via correlated noise can extend CV-MDI-QKD range below break-even point",
+        "result": "Supported by numerical security analysis under collective attack"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-75816-2": {
+    "category": "Algorithms",
+    "task": "Co-optimize DG-capacitor allocation, relay coordination, and arc-flash safety in distribution networks",
+    "key_results": "Hosting capacity 0.78 MW, power loss 0.0505 MW; 44 relays coordinated with CTI satisfied; maximum arc-flash 6.45 cal/cm\u00b2 (below 40 cal/cm\u00b2 threshold)",
+    "comments": "Two-stage planning-to-protection-to-safety linkage is methodologically novel; harmonics and fault-current consequences explicitly connected.",
+    "model_io": [
+      {
+        "model": "Two-stage harmonic-constrained DG-capacitor and relay coordination framework",
+        "inputs": [
+          "Power-balance, voltage, THD, IHD constraints; short-circuit model; relay settings"
+        ],
+        "outputs": [
+          "DG/capacitor placement, directional overcurrent relay settings, arc-flash validation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Sequential planning-protection-safety linkage yields feasible coordinated designs under harmonic constraints",
+        "result": "Supported: optimized configuration satisfies voltage/THD/IHD and relay CTI with safe arc-flash levels"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-77918-3": {
+    "category": "Algorithms",
+    "task": "Model EV charging with linearized battery dynamics and degradation costs for fleet optimization",
+    "key_results": "ALM validated against Thevenin and experimental data: power RMSE 0.45\u20130.77 W (5.07\u20137.27% normalized error); 1.24\u20132.09\u00d7 faster than LBM",
+    "comments": "Convex formulation enables large-scale fleet optimization; additive degradation-cost decomposition (temperature, OCV, DoD) is interpretable and practically useful.",
+    "model_io": [
+      {
+        "model": "Asymptotic Linear Model (ALM) for EV batteries",
+        "inputs": [
+          "Stored energy state, power input, temperature, OCV, depth-of-discharge"
+        ],
+        "outputs": [
+          "Power-energy regions, degradation costs"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Piecewise-linear ALM achieves comparable economic outcomes to nonlinear ageing models with reduced solve time",
+        "result": "Supported by stochastic aggregator experiments (3\u20138 cohorts, 1,440 intervals)"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79140-7": {
+    "category": "Algorithms",
+    "task": "Optimize ride comfort and battery aging in BEV active suspension via surrogate-assisted RL",
+    "key_results": "Ride comfort index reduced 5.61% (UDDS) and 12.43% (WLTP Class 3); battery degradation reduced 7.50% (UDDS) and 7.63% (WLTP Class 3)",
+    "comments": "SA-DDPG-MGA successfully combines GA, surrogate screening, and RL for multi-objective design; practical applicability strengthened by dual driving-cycle validation.",
+    "model_io": [
+      {
+        "model": "SA-DDPG-MGA (Surrogate-Assisted DDPG with Modified GA)",
+        "inputs": [
+          "Coupled BEV-active suspension model, driving cycles (UDDS, WLTP Class 3)"
+        ],
+        "outputs": [
+          "Optimized fuzzy membership-function parameters"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Combined GA-RL-surrogate optimization outperforms pure GA for active suspension control",
+        "result": "Supported by simultaneous improvement in comfort and battery health across both cycles"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-80240-7": {
+    "category": "ML Theory",
+    "task": "Transfer photography retouching edits via meta-learned implicit neural representations",
+    "key_results": "Achieved 1st place in NTIRE 2026 MOS ranking; reduced test-time optimization from thousands to 100\u2013500 steps; <0.5M parameters",
+    "comments": "Meta-learning elegantly mitigates TTO bottleneck; triple-path encoding and dual-scale sub-pixel sampling preserve high-frequency details effectively.",
+    "model_io": [
+      {
+        "model": "MetaDC-INR (meta-learned context decoupling INR)",
+        "inputs": [
+          "Reference before-after image pair, target image"
+        ],
+        "outputs": [
+          "Retouched target image with transferred aesthetics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Meta-initialization via Reptile reduces TTO iterations while maintaining visual fidelity",
+        "result": "Supported: compression from thousands to 100\u2013500 steps with state-of-the-art MOS performance"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84000-5": {
+    "category": "ML Theory",
+    "task": "ESP failure-risk prediction using physics-informed temporal learning",
+    "key_results": "ROC-AUC 0.9893, PR-AUC 0.797, Brier score 0.033 on 37,495 well observations from 135 wells",
+    "comments": "Strong performance on imbalanced data (2.49% failure rate), but lead-time evaluation acknowledged as missing.",
+    "model_io": [
+      {
+        "model": "PIUST (Physics-Informed Upstream Temporal)",
+        "inputs": [
+          "20 consecutive daily operational observations"
+        ],
+        "outputs": [
+          "one-day failure-risk prediction"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Physics-guided representation learning improves ESP failure prediction vs. standard deep learning",
+        "result": "Supported by ROC-AUC 0.9893 and feature attribution analysis"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84328-y": {
+    "category": "Statistics/Probability",
+    "task": "Detect location shifts in nonlinear heteroscedastic regression with heavy-tailed errors",
+    "key_results": "TAR-CUSUM 22\u201363% faster than unbounded conditional-scale CUSUM under Student t(3) and contamination; within 2% under normal errors",
+    "comments": "Thorough empirical validation with cluster-bootstrap confidence intervals; tail-adaptation benefit is modest except under heavy contamination.",
+    "model_io": [
+      {
+        "model": "TAR-CUSUM (Tail-Adaptive Robust conditional-scale CUSUM)",
+        "inputs": [
+          "Phase I regression data, Phase II process observations"
+        ],
+        "outputs": [
+          "Control chart signals for location shifts"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Robust conditional-scale standardization with bounded score and tail adaptation improves detection speed",
+        "result": "Supported under heavy tails and contamination; benefit diminishes under normal errors"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84392-4": {
+    "category": "ML Theory",
+    "task": "Classify brain tumors from MRI using lightweight federated attention network",
+    "key_results": "Centralized model accuracy 94.81% (filtered test: 94.01%); federated model 93.06% (3 clients, 5 rounds); macro F1 0.947, Cohen's kappa 0.9308; 768,508 parameters",
+    "comments": "SE attention and preprocessing improve accuracy substantially; federated approach preserves privacy with minimal performance loss; duplicate image removal strengthens test rigor.",
+    "model_io": [
+      {
+        "model": "LASNet-FGN (SqueezeNet + SE attention + federated learning)",
+        "inputs": [
+          "MRI brain images (5600 training, 1600 test; 4 tumor classes)"
+        ],
+        "outputs": [
+          "Brain tumor classification (glioma, meningioma, no tumor, pituitary)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SE attention and federated learning enable accurate decentralized brain tumor classification",
+        "result": "Supported: centralized 94.81% accuracy, federated 93.06%, both on lightweight model"
+      }
+    ]
+  },
+  "nature:10.1038/s44455-026-00050-9": {
+    "category": "Topology/Geometry",
+    "task": "Design periodic and aperiodic deployable kirigami structures from monotile patterns",
+    "key_results": "Explicit construction of periodic monotile kirigami covering all 17 wallpaper groups and aperiodic structures for quasicrystals and polykite tilings",
+    "comments": "Novel contribution to shape-morphing metamaterials; theoretical and computational analysis demonstrates feasibility across all wallpaper groups.",
+    "model_io": [],
+    "hypotheses": [
+      {
+        "hypothesis": "Deployable kirigami structures exist for all monotile tiling patterns, including aperiodic tilings",
+        "result": "Supported by comprehensive explicit constructions and theoretical proofs"
+      }
+    ]
+  },
+  "nature:10.1038/s44455-026-00047-4": {
+    "category": "Applied Physics",
+    "task": "Programming truss lattices for controlled collapse deformation and enhanced energy absorption via yield-buckling",
+    "key_results": "Geometry-guided design suppresses shear bands and enables layer-by-layer collapse with prescribed order; in-regime lattices retain high energy absorption while off-regime specimens lose up to 67% volumetric capacity",
+    "comments": "The physics-based design principle linking geometry, topology, and material law is insightful, but sensitivity to manufacturing tolerances in strut geometry could significantly limit practical deployment.",
+    "model_io": [
+      {
+        "model": "Truss lattice mechanics model",
+        "inputs": [
+          "strut geometry",
+          "material constitutive law",
+          "cell topology",
+          "lattice periodicity"
+        ],
+        "outputs": [
+          "collapse deformation modes",
+          "stress-strain curves",
+          "volumetric energy absorption"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Yield-buckling at strut scale governs layer-by-layer collapse and suppresses shear bands in 3D truss lattices",
+        "result": "Confirmed: sequential collapse emerges from geometry-topology-material interplay within admissible design regime"
+      }
+    ]
   }
 }
