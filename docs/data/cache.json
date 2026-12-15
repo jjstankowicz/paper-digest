@@ -810943,5 +810943,153 @@
         "result": "Confirmed: resonant point recovered within 60 ms"
       }
     ]
+  },
+  "hf:2612.22942": {
+    "category": "Agents/RL",
+    "task": "Robot manipulation policy from 3D point tracking",
+    "key_results": "Zero-shot transfer to real-world tasks with occlusion and pouring; learns new tasks with 10 demonstrations where baselines fail",
+    "comments": "Clever repurposing of existing diffusion-based trackers as action priors, though evaluation is limited to relatively simple manipulation scenarios.",
+    "model_io": [
+      {
+        "model": "Track Action Model (pretrained video-diffusion 3D point tracker + action head)",
+        "inputs": [
+          "RGB-D observation",
+          "task instruction"
+        ],
+        "outputs": [
+          "dense 3D scene motion",
+          "robot poses sequence",
+          "gripper commands"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Keeping dense track supervision during action learning improves both forecasting and task success",
+        "result": "Confirmed\u2014dense supervision improves performance"
+      },
+      {
+        "hypothesis": "Zero-shot transfer to real-world from synthetic training is feasible",
+        "result": "Confirmed\u2014outperforms video-generation and VLM baselines on real tasks"
+      }
+    ]
+  },
+  "hf:2612.18693": {
+    "category": "Vision",
+    "task": "Spatial reasoning over streaming video for embodied agents",
+    "key_results": "Improves accuracy over uniform frame sampling on UCS-Bench and OVO-S-Bench; supports online memory at stream rate with low-latency responses",
+    "comments": "Training-free approach is practical, but bounded input budget for frozen MLLM may limit reasoning depth on complex scenes.",
+    "model_io": [
+      {
+        "model": "LiveSpace (monocular geometry + object detection + frozen MLLM)",
+        "inputs": [
+          "continuous video stream",
+          "spatial questions"
+        ],
+        "outputs": [
+          "spatial memory (3D objects, histories, camera trajectories)",
+          "answers to spatial queries"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Query-aware temporal evidence retrieval outperforms uniform frame sampling",
+        "result": "Confirmed\u2014LiveSpace improves accuracy with same frozen MLLM"
+      },
+      {
+        "hypothesis": "Persistent spatial memory and temporal retrieval provide complementary benefits",
+        "result": "Confirmed\u2014both contribute to improved reasoning"
+      }
+    ]
+  },
+  "hf:2612.21946": {
+    "category": "Benchmark",
+    "task": "Evaluating coding agents on quantitative finance tasks",
+    "key_results": "Strongest models resolve <60% of 200 tasks; 72% failures from silent quantitative violations vs 9.7% general SE errors",
+    "comments": "Addresses critical gap in evaluating silent failures in financial code, though the benchmark's focus on institutional repos may limit generalizability.",
+    "model_io": [
+      {
+        "model": "19 coding agent models (8 families)",
+        "inputs": [
+          "pull request contexts",
+          "quantitative finance code"
+        ],
+        "outputs": [
+          "code fixes",
+          "test outcomes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Existing coding agents struggle with quantitative correctness more than general SE",
+        "result": "Confirmed\u201472% of failures are silent quantitative/regression violations"
+      },
+      {
+        "hypothesis": "Frontier models handle quantitative engineering reliably",
+        "result": "Refuted\u2014even strongest models <60% success rate"
+      }
+    ]
+  },
+  "hf:2612.21036": {
+    "category": "Benchmark",
+    "task": "GPU optimization performance measurement for coding agents",
+    "key_results": "High pass rates (95-97%) mask large speedup differences; tenfold coverage ranges 29-59% despite similar pass rates; Astra achieves 153/258 tasks >10\u00d7 speedup vs Sol's 74",
+    "comments": "Exposes that pass rate is insufficient metric when program performance matters; speedup coverage should be standard in GPU optimization benchmarks.",
+    "model_io": [
+      {
+        "model": "15 model-agent configurations (coding agents + CUDA compiler)",
+        "inputs": [
+          "258 OpenMP C++ programs"
+        ],
+        "outputs": [
+          "CUDA ports",
+          "execution times on H100",
+          "speedup measurements"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Pass rate saturates before speedup targets are met",
+        "result": "Confirmed\u2014high pass rates hide speedup gaps; only 169/258 achieve >10\u00d7 speedup"
+      },
+      {
+        "hypothesis": "Agent choice significantly impacts performance even at identical pass rates",
+        "result": "Confirmed\u2014Astra vs Sol differ 29%-59% in tenfold coverage despite similar pass rates"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82239-6": {
+    "category": "Algorithms",
+    "task": "Authenticated encryption for graph-indexed vertex sequences using resolving sets and pseudorandom masking",
+    "key_results": "Perfect recovery of tested vertex sequences in cycle graphs, trees, and 3D cubes; AES-GCM and ChaCha20-Poly1305 showed superior throughput and smaller ciphertexts",
+    "comments": "Novel landmark-based graph representation with cryptographic security but weaker practical performance than standard schemes; application domain narrow.",
+    "model_io": [
+      {
+        "model": "Secret ordered resolving set + metric vector encryption + neighborhood-based value masking",
+        "inputs": [
+          "vertex sequences in connected graph",
+          "nonce",
+          "pseudorandom pad"
+        ],
+        "outputs": [
+          "ciphertexts",
+          "message authentication codes",
+          "distance vectors"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Nonce-respecting confidentiality and ciphertext integrity hold under standard cryptographic assumptions",
+        "result": "Supported; formal security analysis completed"
+      },
+      {
+        "hypothesis": "Metric landmark representation enables reversible graph-indexed message encoding",
+        "result": "Supported; perfect recovery on tested graph classes"
+      }
+    ]
   }
 }
