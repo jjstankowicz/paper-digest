@@ -813546,5 +813546,552 @@
         "result": "Confirmed\u2014comparable sensitivity and FoM achieved with improved manufacturing accuracy"
       }
     ]
+  },
+  "hf:2612.24502": {
+    "category": "Vision",
+    "task": "Offline and streaming video understanding with efficient tokenization",
+    "key_results": "63.08 on OVO-Bench, 57.51 on StreamingBench; 2.5-3.5x fewer visual tokens than dense input; time to first token reduced from 10.50s to 3.51s",
+    "comments": "Clever use of codec bitcost for adaptive spatial granularity, though the 10.2B token post-training requirement is substantial.",
+    "model_io": [
+      {
+        "model": "TileStream (codec-based omni VLM)",
+        "inputs": [
+          "video frames",
+          "audio",
+          "text prompts"
+        ],
+        "outputs": [
+          "text responses",
+          "QA answers"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Codec bitcost can guide spatial tile granularity to preserve coverage while reducing tokens",
+        "result": "Confirmed; achieves 2.5-3.5x token reduction across six benchmarks"
+      },
+      {
+        "hypothesis": "One model can handle both offline QA and streaming interaction with causal windows",
+        "result": "Confirmed; single post-training achieves strong results on both OVO-Bench and StreamingBench"
+      }
+    ]
+  },
+  "hf:2612.24280": {
+    "category": "Agents/RL",
+    "task": "Improving multi-agent reasoning by mitigating shared-fact echo in hidden-profile tasks",
+    "key_results": "Accuracy improved from 30.0% to 93.8% (Gemma) and 20.7% to 96.6% (Qwen); maintains >91% with 17 agents while default falls to 10.2%",
+    "comments": "Elegant solution using 8-byte fingerprints to make information holdings visible; the hidden-profile trap is a subtle but critical failure mode in multi-agent systems.",
+    "model_io": [
+      {
+        "model": "Multi-agent LLM systems (Gemma, Qwen3.6-Plus)",
+        "inputs": [
+          "distributed facts across agents",
+          "agent messages",
+          "fingerprints of holdings"
+        ],
+        "outputs": [
+          "collective decision",
+          "accuracy on truth discovery"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Echo (agent message repetition of shared facts) causes multi-agent systems to fail on hidden-profile tasks",
+        "result": "Confirmed; shared facts gain weight as agents grow, overriding hidden facts"
+      },
+      {
+        "hypothesis": "Back-channel fingerprints reduce echo without training or protocol changes",
+        "result": "Confirmed; raises accuracy from ~20-30% to 93-96% across models"
+      }
+    ]
+  },
+  "hf:2612.24625": {
+    "category": "Agents/RL",
+    "task": "Reliable long-term memory for LLM agents under conflicting or partially ordered evidence",
+    "key_results": "Cuts wrong answers by wide margin under dependency changes and deletions; reads several times fewer tokens per question than full-context reading",
+    "comments": "Theory-grounded approach (certain answers from inconsistent databases) is principled, though polynomial-time guarantees apply only to rooted path queries.",
+    "model_io": [
+      {
+        "model": "CertMem (memory system with certain-answers semantics)",
+        "inputs": [
+          "session facts",
+          "constraints",
+          "dependency rules",
+          "deletions"
+        ],
+        "outputs": [
+          "certain answers or 'not determined' with explanation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLM memory systems fail when evidence only partially orders fact versions or depends on changed facts",
+        "result": "Confirmed; existing systems return confident but unsupported answers"
+      },
+      {
+        "hypothesis": "Certain-answers semantics with partial priority ordering prevents inconsistency",
+        "result": "Confirmed; sound and order-independent, computable in polynomial time for rooted paths"
+      }
+    ]
+  },
+  "hf:2612.20089": {
+    "category": "Vision",
+    "task": "Survey and framework for visual reasoning in foundation models as constrained perceptual inference",
+    "key_results": "Analyzed 991 preprints and 48 foundational works; proposed methodology to distinguish text-only tests from visual-evidence changes; identified six testable research questions for 2026-2028",
+    "comments": "Comprehensive survey connecting five research areas, though primarily conceptual; the distinction between text-only and visual-evidence-dependent evaluation is methodologically important.",
+    "model_io": [
+      {
+        "model": "Foundation models with multimodal training",
+        "inputs": [
+          "visual content",
+          "text prompts",
+          "reasoning steps"
+        ],
+        "outputs": [
+          "predictions",
+          "decisions on what to observe and when to answer"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Visual reasoning should be framed as compute-constrained active perceptual inference",
+        "result": "Supported by unified framework connecting multimodal training, latent reasoning, and inference efficiency"
+      },
+      {
+        "hypothesis": "Training signals can favor shortcuts that bypass visual evidence",
+        "result": "Identified as key problem; proposed measuring predictions' responsiveness to visual evidence changes"
+      }
+    ]
+  },
+  "hf:2612.18018": {
+    "category": "Systems",
+    "task": "Model-agnostic ad hoc LLM inference without engine-specific implementations",
+    "key_results": "Generates efficient inference in <30 seconds; 789.1x throughput improvement over full-prefix execution for unsupported models; 1.00x native vLLM and 1.09-1.18x native SGLang on hybrid models",
+    "comments": "Compiler-based approach is elegant and practical, though achieving native-equivalent performance requires careful operator analysis and state management.",
+    "model_io": [
+      {
+        "model": "InferGen compiler and runtime",
+        "inputs": [
+          "PyTorch model definition",
+          "trained weights",
+          "forward computation graph"
+        ],
+        "outputs": [
+          "incremental inference program",
+          "lowered code for vLLM/SGLang/Transformers/native runtime"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Forward computation can be automatically transformed into incremental execution without model-specific code",
+        "result": "Confirmed; works across nine diverse models with <30s compilation"
+      },
+      {
+        "hypothesis": "Compiled inference plans transfer across different inference engines",
+        "result": "Confirmed; same plans run on vLLM, SGLang, and Transformers with competitive throughput"
+      }
+    ]
+  },
+  "hf:2612.20218": {
+    "category": "Vision",
+    "task": "Detecting action-only shortcuts in egocentric spatial updating benchmarks",
+    "key_results": "Identified shortcut where action alone reaches 72.3% accuracy without image; EgoShift benchmark shows most systems give same answer at 90-180\u00b0 turns regardless of image; human annotators score far higher",
+    "comments": "Important methodological contribution exposing a subtle benchmark vulnerability; reveals that existing guards (balanced answers, text controls) miss this failure mode.",
+    "model_io": [
+      {
+        "model": "Vision-language models for spatial reasoning",
+        "inputs": [
+          "egocentric images",
+          "object descriptions",
+          "camera turn angles"
+        ],
+        "outputs": [
+          "object location predictions",
+          "visibility judgments"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Models can score well on spatial updating tasks using only action information, without visual reasoning",
+        "result": "Confirmed; action-only shortcut reaches 72.3% on initially balanced data"
+      },
+      {
+        "hypothesis": "Existing benchmark guards do not catch the action-only shortcut",
+        "result": "Confirmed; pooled accuracy hides the failure; EgoShift test specifically catches it"
+      }
+    ]
+  },
+  "hf:2612.24482": {
+    "category": "Vision",
+    "task": "Efficient adaptation of Earth observation foundation models for semantic segmentation",
+    "key_results": "Outperforms UPerNet-based fine-tuning across seven segmentation datasets; significantly fewer parameters and lower memory/compute requirements",
+    "comments": "Practical finding that heavy hierarchical decoders may be unnecessary; detail-oriented encoding and efficient upsampling prove more effective than decoder complexity.",
+    "model_io": [
+      {
+        "model": "FMRefineSeg (lightweight adaptation framework)",
+        "inputs": [
+          "foundation model features",
+          "detail-oriented encoded input"
+        ],
+        "outputs": [
+          "semantic segmentation maps"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Foundation model features are not automatically well-suited to Earth observation segmentation tasks",
+        "result": "Confirmed; lightweight adaptation outperforms standard UPerNet-based approaches"
+      },
+      {
+        "hypothesis": "Efficient feature upsampling and detail encoding outperform complex decoder architectures",
+        "result": "Confirmed across seven optical and multispectral datasets with multiple backbones"
+      }
+    ]
+  },
+  "hf:2612.15111": {
+    "category": "Agents/RL",
+    "task": "Physics-based learning framework for autonomous heavy machinery in complex environments",
+    "key_results": "Demonstrated excavation task adaptation to soil properties; high-level policy selection for multi-scoop truck loading; improved humanoid locomotion on deformable ground",
+    "comments": "Bridges computational physics and robotics effectively; shows practical value of deformable terrain modeling, though results are primarily qualitative demonstrations.",
+    "model_io": [
+      {
+        "model": "AGX Cave (RL and imitation learning framework)",
+        "inputs": [
+          "robot definitions",
+          "deformable terrain models",
+          "task specifications"
+        ],
+        "outputs": [
+          "learned policies",
+          "robot behaviors"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "RL training on accurate physics (including deformable terrain) produces task-adaptive behaviors",
+        "result": "Supported; excavation and locomotion experiments show adaptation to environmental properties"
+      },
+      {
+        "hypothesis": "High-level policy selection can decompose long-horizon manipulation tasks",
+        "result": "Supported; truck loading task solved by selecting among independently trained policies"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-80338-y": {
+    "category": "Neural Biophysics",
+    "task": "Real-time single-cell monitoring of intracellular cAMP dynamics during nutrient transitions",
+    "key_results": "G-Flamp1R sensor ratio increases transiently upon carbon-source depletion and decays rapidly post-shift; cyaA deletion prevents depletion response unless extracellular cAMP supplied; cell-to-cell variation observed in basal ratios and transition kinetics",
+    "comments": "The finding that cAMP transport contributes to dynamics beyond synthesis/degradation expands mechanistic understanding, though temporal resolution limits kinetic dissection.",
+    "model_io": [
+      {
+        "model": "G-Flamp1R genetically encoded fluorescent sensor (ratiometric GFP-cAMP-binding domain-mCherry)",
+        "inputs": [
+          "E. coli cells",
+          "glucose",
+          "lactose",
+          "carbon-source depletion",
+          "cyaA deletion",
+          "cpdA deletion",
+          "microfluidic nutrient shifts"
+        ],
+        "outputs": [
+          "cAMP sensor ratio (fluorescence)",
+          "growth rate",
+          "cell-to-cell heterogeneity"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "cAMP synthesis and degradation alone govern intracellular dynamics",
+        "result": "Rapid signal decay persists after cpdA deletion; cyaA deletion blocks response unless extracellular cAMP supplied, indicating cAMP transport is essential"
+      },
+      {
+        "hypothesis": "cAMP dynamics reflect nutrient availability hierarchy",
+        "result": "Transient sensor-ratio increases accompany sequential utilization of non-PTS sugars during tri-auxic growth"
+      }
+    ]
+  },
+  "nature:10.1038/s41698-026-01829-9": {
+    "category": "Development",
+    "task": "Identify endometriosis subtype with cancer-like molecular features",
+    "key_results": "Endometriosis with cancer-like PD-L1 expression exhibits enriched oncogenic signaling, NNMT/MUC5B expression, neutrophil infiltration, and LYVE-1+ macrophage-dominant microenvironment",
+    "comments": "Spatial transcriptomics reveals two distinct tumorigenesis pathways, though the causal relationship between molecular features and cancer progression remains to be established.",
+    "model_io": [
+      {
+        "model": "Spatial transcriptomics",
+        "inputs": [
+          "Epithelial cells",
+          "T lymphocytes",
+          "Macrophages",
+          "14 patient samples (5 endometriosis subtypes, 2 carcinoma types)"
+        ],
+        "outputs": [
+          "Gene expression signatures",
+          "Cell-type spatial localization",
+          "Immune microenvironment composition"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Cancer-like PD-L1+ endometriosis harbors oncogenic signaling despite normal histology",
+        "result": "Enrichment in oncogenic pathways, extracellular matrix remodeling, and wound-healing programs; secretory rather than proliferative signaling"
+      },
+      {
+        "hypothesis": "Distinct immune microenvironments associate with endometriosis subtypes",
+        "result": "LYVE-1+ macrophage dominance and T-CD8+ depletion in cancer-like lesions; different patterns in atypical and simple endometriosis"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-77820-y": {
+    "category": "Statistical Methods",
+    "task": "Non-destructive hyperspectral classification of rice fungal diseases",
+    "key_results": "PLS-DA and 1D-CNN both achieved 99.69% accuracy on test set; 98.83% and 98.75% on independent field validation; 1D-CNN ROC-AUC 0.9996",
+    "comments": "Excellent performance on controlled data but misclassification between blast/brown spot suggests symptom overlap remains challenging; field-validation step commendable but limited to single location.",
+    "model_io": [
+      {
+        "model": "PLS-DA, k-NN, 1D-CNN, 1D-ResNet",
+        "inputs": [
+          "VIS-NIR hyperspectral reflectance spectra (399-1003 nm)",
+          "spectral preprocessing variants"
+        ],
+        "outputs": [
+          "disease classification (healthy/blast/brown spot/sheath blight)",
+          "confidence scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "1D-CNN outperforms traditional methods for spectral disease classification",
+        "result": "Confirmed with 99.69% accuracy; no significant difference vs PLS-DA"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83440-3": {
+    "category": "Genomics",
+    "task": "RNA therapeutic target prioritization incorporating transcript-level constraints",
+    "key_results": "RNAibility identified 5 melanoma and 6 PDAC Tier A candidates; validated ITGAV and EFR3A showed efficient siRNA silencing and impaired cancer growth in 2D/3D models",
+    "comments": "Novel integration of dependency, designability, and seed specificity; demonstrates that expression/dependency alone insufficient for RNA tractability\u2014important corrective finding.",
+    "model_io": [
+      {
+        "model": "RNAibility integrative framework",
+        "inputs": [
+          "cancer dependency data",
+          "transcript sequences",
+          "siRNA designability scores",
+          "seed specificity",
+          "lineage selectivity data"
+        ],
+        "outputs": [
+          "prioritized RNA therapeutic targets",
+          "tractability scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dependency strength alone does not predict RNA therapeutic tractability",
+        "result": "Confirmed; transcript-level constraints revealed non-obvious candidates"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84108-8": {
+    "category": "Genomics",
+    "task": "Comparative genomic survey of antimicrobial resistance genes in Lactobacillus",
+    "key_results": "9.96% of 3,855 genomes carried resistance genes (tet(W) 4.75%, tet(M) 2.54%, erm(B) 2.33%); high carriage in L. iners (60.4%), L. gallinarum (52.2%); no significant temporal trends",
+    "comments": "Large-scale survey provides baseline resistance prevalence but cannot establish transfer, phenotype, or strain safety from in silico data alone; uneven sampling and public genome bias acknowledged.",
+    "model_io": [
+      {
+        "model": "AMRFinderPlus 4.2.7 + geNomad provirus detection",
+        "inputs": [
+          "3,855 high-quality Lactobacillus genome assemblies (\u226590% completeness, <5% contamination)"
+        ],
+        "outputs": [
+          "resistance gene annotations",
+          "gene prevalence by taxon",
+          "mobile element associations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Resistance gene carriage varies significantly by Lactobacillus taxon",
+        "result": "Confirmed; L. iners 60.4% vs L. delbrueckii 1.2%"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84411-4": {
+    "category": "Statistical Methods",
+    "task": "GAN-based synthetic echocardiography for data augmentation and disease classification",
+    "key_results": "FusionGAN-Cardio achieved Med-FID 17.86\u00b10.63, KID 0.0107\u00b10.0007; quality-controlled augmentation on TMED-2 increased balanced accuracy 85.96%\u219294.16%, macro-F1 to 94.21%, AUROC to 0.982",
+    "comments": "Sophisticated conditional GAN with anatomy-aware regularization and quality gating; improvements modest vs best baselines (Holm-adjusted p=0.016) and retrospective public data limits clinical readiness.",
+    "model_io": [
+      {
+        "model": "FusionGAN-Cardio (disease/view-conditioned GAN with multi-level feature fusion)",
+        "inputs": [
+          "expert-annotated echocardiogram videos",
+          "disease labels (AS severity, ejection fraction)",
+          "view annotations"
+        ],
+        "outputs": [
+          "synthetic echocardiographic images",
+          "quality-gated balanced training sets"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Quality-controlled synthetic augmentation improves minority-class classification",
+        "result": "Confirmed; minority-class recall 92.74%\u00b10.62% on augmented data"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84468-1": {
+    "category": "Structural Prediction",
+    "task": "Vision Transformer for multi-label ECG classification with built-in interpretability",
+    "key_results": "Vision Transformer achieved 60.0% \u00b1 0.009 Exact Match Ratio on PTB-XL test set; retained 97\u201399.6% performance at 0 dB SNR vs 12\u201351% for baselines; attention weights localized to QRS complexes",
+    "comments": "Novel patch-based architecture avoids heartbeat segmentation error propagation; built-in attention interpretability valuable, but Exact Match modest (~3% below baselines) and interpretability validation qualitative only.",
+    "model_io": [
+      {
+        "model": "Vision Transformer (patch-based multi-label classifier)",
+        "inputs": [
+          "12-lead ECG 10-second records (0.04-second patches)",
+          "diagnostic labels (normal, MI, ST/T, conduction, hypertrophy)"
+        ],
+        "outputs": [
+          "multi-label predictions",
+          "attention weight visualizations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Patch-based Vision Transformer improves noise robustness vs segmentation-dependent models",
+        "result": "Confirmed; 97\u201399.6% clean performance retained at 0 dB vs 12\u201351% for baselines"
+      }
+    ]
+  },
+  "nature:10.1038/s41534-026-01425-6": {
+    "category": "Algorithms",
+    "task": "Training variational quantum algorithms via exact geodesic transport on Riemannian manifolds",
+    "key_results": "62.5% reduction in gradient-estimation cost vs QNG; >1 order of magnitude fewer optimization steps; convergence even for degenerate cases; tested on 16-qubit systems; demonstrated on IonQ Forte",
+    "comments": "Parameter-optimal circuit ansatz eliminates expensive metric tensor estimates; incorporates conjugate gradients; novel connection to differential geometry and optimal control.",
+    "model_io": [
+      {
+        "model": "Variational quantum algorithm with exact geodesic transport + conjugate gradients",
+        "inputs": [
+          "molecular Hamiltonian or spin-chain problem",
+          "initial ansatz parameters"
+        ],
+        "outputs": [
+          "optimized circuit parameters",
+          "ground-state energy"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Exact geodesic transport reduces gradient-estimation overhead and accelerates convergence",
+        "result": "Confirmed; 62.5% cost reduction and 1 order of magnitude fewer steps vs state-of-the-art"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84237-0": {
+    "category": "ML Theory",
+    "task": "Travel time estimation from ultra-sparse expressway gantry records",
+    "key_results": "STR-TTE achieves lowest MAE, RMSE, MAPE vs baselines; Transformer + LSTM + masked segment prediction; tested on 3 expressways in Fujian, China",
+    "comments": "Modest improvements over strongest baseline; semantic enhancement effective but incremental gains suggest saturation in this task.",
+    "model_io": [
+      {
+        "model": "Transformer + masked segment identity prediction + LayerNorm-enhanced LSTM + gated attention",
+        "inputs": [
+          "ultra-sparse ETC trajectories (km-scale gaps)",
+          "road attributes",
+          "departure time",
+          "vehicle type"
+        ],
+        "outputs": [
+          "travel time estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Semantic-enhanced context representations improve travel time estimation under sparse observations",
+        "result": "Confirmed; achieves lowest metrics on three expressway networks"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84282-9": {
+    "category": "Mathematical Physics",
+    "task": "Characterize molecular structure and self-association of 3-amino-1,2,4-triazole via computational chemistry",
+    "key_results": "Dimer interaction energies \u22129.33 to \u221215.18 kcal/mol; trimer energies \u221217.59 to \u221233.26 kcal/mol; HOMO-LUMO gap decreases from 6.250 eV (monomer) to 5.960 eV (trimer); hydrogen bond energies 2.40\u201310.74 kcal/mol",
+    "comments": "Thorough DFT analysis provides detailed structure-property relationships, though results limited to isolated gas-phase systems.",
+    "model_io": [
+      {
+        "model": "DFT B3LYP-D3(BJ)/6-311++G(d,p) geometry optimization and frequency analysis",
+        "inputs": [
+          "3-amino-1,2,4-triazole monomer/oligomer structures"
+        ],
+        "outputs": [
+          "optimized geometries",
+          "interaction energies (counterpoise-corrected)",
+          "frontier molecular orbital gaps",
+          "QTAIM/NCI analysis"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "N\u2013H\u2026N hydrogen bonds govern dimer and trimer formation",
+        "result": "Confirmed; QTAIM identified bond critical points with 2.40\u201310.74 kcal/mol hydrogen bond energies"
+      },
+      {
+        "hypothesis": "Self-association increases electronic softness",
+        "result": "Confirmed; HOMO-LUMO gap decreases monotonically with cluster size"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84429-8": {
+    "category": "Condensed Matter",
+    "task": "Analyze electro-thermal hotspots in SiGe p-FinFET devices via coupled drift-diffusion and phonon hydrodynamic modeling",
+    "key_results": "Peak operating temperature ~15 K lower in SiGe FinFETs vs. silicon; 25% hole mobility enhancement at xGe=0.4; optimal Ge content balances mobility gain against alloy thermal conductivity reduction beyond xGe=0.6",
+    "comments": "Addresses thermally-constrained device design with realistic physics coupling, though computational details of phonon hydrodynamic equation implementation omitted.",
+    "model_io": [
+      {
+        "model": "Drift-diffusion model coupled with phonon hydrodynamic equation for SiGe p-FinFET",
+        "inputs": [
+          "Ge content (xGe 0.2\u20130.8)",
+          "device geometry",
+          "applied voltage/current"
+        ],
+        "outputs": [
+          "peak operating temperature",
+          "hole mobility",
+          "thermal conductivity",
+          "hotspot distribution"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SiGe FinFETs exhibit lower peak temperatures than pure Si due to enhanced hole mobility",
+        "result": "Confirmed; ~15 K reduction attributed to mobility enhancement rather than intrinsic thermal conductivity"
+      },
+      {
+        "hypothesis": "Increasing Ge content beyond 0.6 introduces thermal conductivity trade-off",
+        "result": "Confirmed; alloy scattering limits benefit of continued Ge incorporation"
+      }
+    ]
   }
 }
