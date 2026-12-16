@@ -814093,5 +814093,2360 @@
         "result": "Confirmed; alloy scattering limits benefit of continued Ge incorporation"
       }
     ]
+  },
+  "hf:2612.25075": {
+    "category": "Generative",
+    "task": "Foundation model for encoding and decoding neural network weights",
+    "key_results": "Compresses arbitrary network weights 2x into smooth latent space; 200M-3B parameter transformer autoencoders pretrained on 170B weight tokens from 50K models",
+    "comments": "Novel approach treating weights as learnable tokens, though practical utility for downstream tasks beyond reconstruction remains unclear from abstract.",
+    "model_io": [
+      {
+        "model": "Transformer autoencoder (200M, 1B, 3B)",
+        "inputs": [
+          "neural network weights"
+        ],
+        "outputs": [
+          "compressed latent representation",
+          "reconstructed weights"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Larger Theta models outperform smaller ones on embedding, reconstruction, and latent optimization tasks",
+        "result": "Confirmed; larger models better on most tasks"
+      },
+      {
+        "hypothesis": "Model scale is more beneficial than additional training tokens at equal compute",
+        "result": "Confirmed"
+      }
+    ]
+  },
+  "hf:2612.25078": {
+    "category": "Systems",
+    "task": "LLM serving latency prediction across diverse hardware and configurations",
+    "key_results": "Learned roofline corrections achieve 11.7-12.4% median TPOT error near training data vs 68.5% for physics-based bound; 7% error with single target GPU measurement on NVIDIA",
+    "comments": "Addresses practical deployment challenge but shows significant domain shift when extrapolating beyond training hardware configurations.",
+    "model_io": [
+      {
+        "model": "Learned correction model on roofline bound",
+        "inputs": [
+          "GPU specs",
+          "model architecture",
+          "attention design",
+          "deployment configuration"
+        ],
+        "outputs": [
+          "time per output token (TPOT) prediction"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Adding diverse single-GPU runs to training improves generalization to held-out GPUs",
+        "result": "Confirmed; median error reduced from 63% to 11.5% on three unseen GPUs with in-distribution models"
+      },
+      {
+        "hypothesis": "One measured run on target GPU enables low-error rescaling of physics bound",
+        "result": "Confirmed; <7% median error on NVIDIA after single calibration run"
+      }
+    ]
+  },
+  "hf:2612.22969": {
+    "category": "Agents/RL",
+    "task": "Offline refinement of agent skills from historical execution traces",
+    "key_results": "Improves LLM and human-authored skills across spreadsheet, math, and code review tasks using 1.4-42x fewer refinement tokens than competing methods",
+    "comments": "Practical offline learning approach avoiding costly re-rollouts, though evaluation limited to three application domains.",
+    "model_io": [
+      {
+        "model": "SkillRefiner (offline trajectory analyzer)",
+        "inputs": [
+          "historical execution traces",
+          "observed outcomes"
+        ],
+        "outputs": [
+          "refined skill instructions",
+          "guardrails",
+          "procedural corrections"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Clustering behavior and failure modes enables targeted, token-efficient skill edits",
+        "result": "Confirmed; achieves 1.4-42x token reduction vs competing methods"
+      },
+      {
+        "hypothesis": "Evidence-checked corrections outperform unconstrained edits",
+        "result": "Supported by design; guardrails checked against supporting evidence"
+      }
+    ]
+  },
+  "hf:2612.12715": {
+    "category": "Vision",
+    "task": "Adaptive task synthesis for multimodal goal-oriented planning",
+    "key_results": "STAMP achieves competitive or superior performance to baselines across five datasets in video planning, visual puzzles, and robot manipulation without direct training on annotated benchmarks",
+    "comments": "Co-evolution framework is conceptually sound but lacks detailed quantitative comparisons to specific baseline improvements.",
+    "model_io": [
+      {
+        "model": "STAMP two-stage proposer-planner co-evolution",
+        "inputs": [
+          "world state (video/image/text)",
+          "goal state"
+        ],
+        "outputs": [
+          "action prediction with reasoning",
+          "state transition modeling"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Difficulty-anchor and state-aware rewards better target planner weaknesses than uniform task sampling",
+        "result": "Confirmed; outperforms untargeted task synthesis baselines"
+      },
+      {
+        "hypothesis": "Iterative proposer-planner adaptation improves beyond fixed dataset training",
+        "result": "Confirmed across three domains without directly using annotated benchmark videos"
+      }
+    ]
+  },
+  "hf:2612.12963": {
+    "category": "Vision",
+    "task": "Metric 3D object tracking in unconstrained video",
+    "key_results": "WildTrack3D achieves 37.4 vs 26.6 3D AUC on in-domain data and 49.0 vs 30.5 on out-of-domain data compared to frame-independent 2D-to-3D lifting; trained on WildTrack3D-2M (238K videos, 2.29M tracks from 14 sources)",
+    "comments": "Substantial improvements via temporal consistency, though reliance on depth input limits applicability to monocular scenarios.",
+    "model_io": [
+      {
+        "model": "WildTrack3D (video tracker + depth-anchored 3D head + 3D memory)",
+        "inputs": [
+          "video frames",
+          "object prompt",
+          "depth input"
+        ],
+        "outputs": [
+          "3D bounding boxes over time"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Maintaining temporal geometric consistency outperforms per-frame 3D detection",
+        "result": "Confirmed; substantial gains on both in-domain and out-of-domain evaluation"
+      },
+      {
+        "hypothesis": "Multi-source dataset improves generalization to diverse objects and motion",
+        "result": "Supported by design; WildTrack3D-2M curated from 14 sources including novel datasets"
+      }
+    ]
+  },
+  "hf:2612.21921": {
+    "category": "LLM/Reasoning",
+    "task": "Real-time multilingual turn detection for voice agents",
+    "key_results": "7.5 ms median per-chunk latency single-session, 53.3 ms 99th-percentile across 640 concurrent sessions; 4B-parameter hybrid language-model backbone processing 320 ms audio chunks",
+    "comments": "Practical system achieving tight latency bounds for production deployment, though evaluation metrics on turn detection accuracy not detailed in abstract.",
+    "model_io": [
+      {
+        "model": "Fish Audio ATD (causal audio encoder + 4B hybrid LM)",
+        "inputs": [
+          "streaming audio (320 ms chunks)",
+          "assistant-state token"
+        ],
+        "outputs": [
+          "turn token per chunk (binary prediction)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Hybrid audio-language model enables low-latency multilingual turn detection",
+        "result": "Supported; achieves sub-10ms median latency single-session"
+      },
+      {
+        "hypothesis": "Assistant-state token enables distinction between backchannels and true barge-ins",
+        "result": "Design supports this; stated capability to filter backchannels from barge-ins"
+      }
+    ]
+  },
+  "hf:2612.25016": {
+    "category": "Generative",
+    "task": "Identity-preserving video editing with spatiotemporal consistency",
+    "key_results": "IDEdit preservation score achieves 0.835 AUROC on failure detection; filtering raises Kiwi-Edit accuracy 42.4\u219258.2% and RFT halves structure distance (85.48\u219243.57); 35.8 percentage point human preference margin over baseline",
+    "comments": "Novel 4D preservation metric effectively captures subtle temporal distortions that vision-language models miss, addressing real evaluation gap in video editing.",
+    "model_io": [
+      {
+        "model": "IDEdit (4D preservation evaluator + Kiwi-Edit with RFT)",
+        "inputs": [
+          "source video",
+          "edited video",
+          "edit instruction"
+        ],
+        "outputs": [
+          "preservation score",
+          "refined edited video"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Spatial masking, depth, and optical flow provide better preservation signals than pixel metrics or VLM judgments",
+        "result": "Confirmed; highest AUROC (0.835) vs alternatives, stronger human alignment"
+      },
+      {
+        "hypothesis": "Preservation-guided data curation and RFT improve editing quality within fixed compute budget",
+        "result": "Confirmed; raises accuracy 42.4\u219258.2% and halves structure distance"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79790-1": {
+    "category": "Protein Dynamics",
+    "task": "Map allosteric rewiring mechanisms across protein family using multiconformer structural models",
+    "key_results": "qFit-derived multiconformer models of 26 protein tyrosine phosphatases (221 structures) reveal common allosteric network that rewires dynamically in response to catalytic loop motions or ligand binding; individual PTPs exhibit divergent allosteric signatures; high network connectivity residues preferentially modulate catalysis",
+    "comments": "Powerful structural bioinformatics approach for understanding functional divergence within protein families, though quantitative correlation between network metrics and catalytic rates could be strengthened.",
+    "model_io": [
+      {
+        "model": "RINFAIRE algorithm analyzing multiconformer models of protein tyrosine phosphatase family",
+        "inputs": [
+          "226 PTP crystal structures",
+          "electron density maps",
+          "qFit alternate conformations",
+          "catalytic loop motions",
+          "ligand binding (active-site vs. allosteric)"
+        ],
+        "outputs": [
+          "residue interaction networks",
+          "allosteric rewiring patterns",
+          "network connectivity metrics",
+          "catalytic activity modulation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Related proteins with common fold perform diverse functions through allosteric rewiring",
+        "result": "Confirmed: PTPs share common allosteric network with dynamic rewiring and divergent individual signatures"
+      },
+      {
+        "hypothesis": "Residues with high network connectivity preferentially modulate enzyme catalysis",
+        "result": "Confirmed: targeted mutations and deep mutational scanning show high-connectivity residues modulate catalysis, including activity enhancement at some sites"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79892-w": {
+    "category": "Protein Dynamics",
+    "task": "Characterize ultrafast energy transfer in photosystem-I light-harvesting complexes",
+    "key_results": "Identified direct energy transfer from chlorophyll Soret to carotenoid S2 state in <200 fs; every carotenoid positioned to accept energy from proximal chlorophyll neighbors",
+    "comments": "Elegant demonstration of a conserved design principle, though the functional advantage of this specific routing mechanism over alternative pathways remains mechanistically unexplored.",
+    "model_io": [
+      {
+        "model": "Spinach photosystem-I pigment-protein complex",
+        "inputs": [
+          "light excitation",
+          "chlorophyll Soret state"
+        ],
+        "outputs": [
+          "time-resolved near-infrared absorption spectra",
+          "carotenoid S2 state population kinetics",
+          "energy transfer rates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Energy transfer from chlorophyll Soret to carotenoid S2 is an isolated pathway",
+        "result": "Refuted: every carotenoid in PSI architecture accepts energy from proximal chlorophyll neighbors, suggesting coordinated routing"
+      },
+      {
+        "hypothesis": "Coordinated energy-routing mechanism is conserved across protein-chromophore complexes",
+        "result": "Confirmed: comparative analysis establishes universal design principle for pigment selection and organization"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80408-9": {
+    "category": "Structural Biology",
+    "task": "Elucidate Gyp6 GAP regulation of Retromer-mediated endosomal carrier formation",
+    "key_results": "Gyp6 recruits to Retromer via dual binding sites on Vps29 and Vps26-Vps35; Gyp6-Retromer interface ablation causes tubular structure accumulation and increased Ypt7-Retromer association with cargo",
+    "comments": "Thorough structural-functional analysis revealing a multisite recruitment mechanism, though the precise sequence of events during carrier departure remains incompletely characterized.",
+    "model_io": [
+      {
+        "model": "Yeast Retromer-Gyp6 complex with Ypt7 GTPase",
+        "inputs": [
+          "Retromer coat assembly",
+          "Ypt7-GTP loading",
+          "cargo (Vps10)"
+        ],
+        "outputs": [
+          "Gyp6-mediated Ypt7 GTPase activation",
+          "GTP hydrolysis",
+          "carrier departure",
+          "endosomal maturation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Gyp6 is a critical regulator of Ypt7 activity in Retromer-mediated carrier formation",
+        "result": "Confirmed: proximity labeling and genetic ablation identify Gyp6 as essential; ablation causes carrier accumulation"
+      },
+      {
+        "hypothesis": "Gyp6-Retromer interaction occurs through specific motifs recognized by multiple Retromer subunits",
+        "result": "Confirmed: Vps29 recognizes PL motif; Vps26-Vps35 recognize secondary C-terminal binding site"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-81120-4": {
+    "category": "Mechanobiology",
+    "task": "Elucidate metal-mediated membrane tension sensing mechanism in mechanosensitive K2P channels",
+    "key_results": "Cu2+ bridges phosphatidylserine to double-histidine motif in TRAAK, coupling membrane chemistry to conformational changes; disrupting interaction reduces pressure activation 8-fold; introducing motif in TREK2 increases mechanosensitivity 5-fold",
+    "comments": "Elegant demonstration of a previously unrecognized evolutionary mechanism for mechanosensitivity enhancement through lipid-metal-protein coordination, with demonstrated in vivo functional consequences.",
+    "model_io": [
+      {
+        "model": "TRAAK and TREK2 mechanosensitive K2P channels with lipid bilayer",
+        "inputs": [
+          "membrane tension (pressure)",
+          "phosphatidylserine",
+          "Cu2+",
+          "double-histidine motif"
+        ],
+        "outputs": [
+          "channel activation",
+          "conformational change",
+          "mechanosensitivity",
+          "ion conductance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Cu2+ bridges phosphatidylserine to double-histidine motif, mediating mechanosensing",
+        "result": "Confirmed: native mass spectrometry identifies protein-metal-lipid complex; disruption reduces pressure activation 8-fold"
+      },
+      {
+        "hypothesis": "Metal-mediated PS sensing mechanism is transferable and evolutionary conserved",
+        "result": "Confirmed: motif transfer to TREK2 confers Cu2+-dependent mechanosensitivity; evolved independently in multiple mammalian lineages"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-81145-9": {
+    "category": "Structural Biology",
+    "task": "Elucidate thiol dioxygenase catalytic mechanism and substrate recognition in MSDO",
+    "key_results": "In crystallo time-resolved reactions capture monooxygenated sulfenate and dioxygenated sulfinate intermediates; EPR and crystal structures show (S)- and (R)-mercaptosuccinate adopt distinct bidentate binding conformations; DFT calculations reveal stepwise oxygen atom transfer pathway; flexible C-terminal loop gates catalytic site",
+    "comments": "Comprehensive structure-function study combining crystallography, spectroscopy, and computation; the stepwise oxygen activation mechanism may generalize to other nonheme iron-dependent oxygenases.",
+    "model_io": [
+      {
+        "model": "Mercaptosuccinate dioxygenase (MSDO) from Variovorax paradoxus with iron-dependent catalytic center",
+        "inputs": [
+          "(S)- and (R)-mercaptosuccinate substrates",
+          "iron center",
+          "molecular oxygen",
+          "C-terminal flexible loop"
+        ],
+        "outputs": [
+          "substrate binding conformations",
+          "monooxygenated sulfenate intermediate",
+          "dioxygenated sulfinate product",
+          "oxygen atom transfer pathway",
+          "enantiomer selectivity"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Distinct substrate enantiomers adopt different binding conformations on iron center",
+        "result": "Confirmed: (S)- and (R)-MS coordinate iron bidentately but in distinct conformations"
+      },
+      {
+        "hypothesis": "Flexible C-terminal loop underpins catalytic site gating mechanism",
+        "result": "Confirmed: EPR and crystal structures reveal loop-mediated gating; DFT calculations support stepwise pathway"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11379-2": {
+    "category": "Mechanobiology",
+    "task": "Model cochlear hair bundle mechanoelectrical transduction dynamics",
+    "key_results": "Three-stereocilia model reproduces measured mechanical creep, rise, and slow adaptation across multiple force levels; reveals distinct fast and slow adaptive processes from intrinsic structural asymmetry without additional mechanisms",
+    "comments": "Elegant reconciliation of apparently disparate experimental observations through structural asymmetry, though validation requires direct measurement of individual stereociliary mechanics.",
+    "model_io": [
+      {
+        "model": "Three-stereocilia mathematical bundle model with nonlinear kinematics and row-specific viscoelastic adaptation",
+        "inputs": [
+          "fluid-jet stimulation force",
+          "stiff-probe stimulation"
+        ],
+        "outputs": [
+          "mechanical rise kinetics",
+          "creep dynamics",
+          "fast and slow current adaptation",
+          "mechanical deflection-to-electrical signal transduction"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Intrinsic structural asymmetry between stereociliary rows generates distinct fast and slow adaptive processes",
+        "result": "Confirmed: model reproduces dual-timescale adaptation without additional mechanisms"
+      },
+      {
+        "hypothesis": "Stimulus type (fluid-jet vs. stiff-probe) and mechanical loading shape measured dynamics",
+        "result": "Confirmed: model uncovers fast adaptation under stiff-probe stimulation consistent with experiments"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11512-1": {
+    "category": "Protein Dynamics",
+    "task": "Identify conserved residue coordinating flagellar protein export and substrate-specificity switching",
+    "key_results": "Arg-391 in FlhA is critical for hook-to-filament substrate-specificity transition; R391A abolishes transition resulting in polyhooks; Arg-391 stabilizes filament-type FlhA ring and enables efficient export under ATPase-deficient conditions",
+    "comments": "Mechanistic insight into flagellar type III secretion system substrate switching, though the precise conformational changes coordinating intermolecular FlhA interactions remain structurally unresolved.",
+    "model_io": [
+      {
+        "model": "Bacterial flagellar type III secretion system with FlhA protein core",
+        "inputs": [
+          "substrate type (hook vs. filament)",
+          "FliK ruler protein",
+          "ATP hydrolysis"
+        ],
+        "outputs": [
+          "substrate-specificity switching",
+          "FlhA ring conformations",
+          "protein export rate",
+          "filament assembly"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Arg-391 is critical for substrate-specificity switching in FlhA",
+        "result": "Confirmed: R391A substitution abolishes hook-to-filament transition"
+      },
+      {
+        "hypothesis": "Arg-391 contributes to intermolecular FlhA-FlhA interactions stabilizing filament-type ring",
+        "result": "Confirmed: genetic, biochemical, and structural analyses indicate Arg-391 stabilizes filament-type FlhA ring"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11556-3": {
+    "category": "Computational Biophysics",
+    "task": "Identify conductive conformations and pore-blocker binding sites in TMEM16A ion channel",
+    "key_results": "PIP2-assisted adaptive sampling reveals conductive state with kinked transmembrane helix 6 and dilated outer gate conducting chloride at rates comparable to experiment; localizes four pore-blocker binding sites",
+    "comments": "Important methodological advance using lipid regulators to access functional conformations, though the identified state appears intermediate rather than fully open, limiting therapeutic targeting applications.",
+    "model_io": [
+      {
+        "model": "TMEM16A calcium-activated chloride channel with coarse-grained lipids and atomistic adaptive sampling",
+        "inputs": [
+          "PIP2 lipid binding",
+          "pore blockers",
+          "applied voltage (0-300 mV)"
+        ],
+        "outputs": [
+          "closed-to-conductive state transition",
+          "chloride conductance rates",
+          "pore-blocker binding sites",
+          "helix conformations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "PIP2 endogenous lipid regulator can computationally access conductive conformations",
+        "result": "Confirmed: coarse-grained lipid binding and atomistic sampling drives channel from closed to conductive state"
+      },
+      {
+        "hypothesis": "Identified conductive conformation represents fully open state",
+        "result": "Refuted: conformation does not reproduce helix rotation in blocker-bound structure; interpreted as intermediate on activation pathway"
+      }
+    ]
+  },
+  "nature:10.1038/s41418-026-01920-5": {
+    "category": "Other",
+    "task": "Link GAR1-mediated telomere regulation to cGAS-STING pathway activation under genotoxic stress in infertile patients",
+    "key_results": "Infertile individuals with genotoxic stress show Telomere Variant Sequences linked to increased GAR1 presence; autophagy and AR inhibition upregulate GAR1 and extend telomere length; GAR1-dependent TVS maintenance requires cGAS-STING signaling; dysgenetic gonad cells sustain elevated GAR1 and telomere length",
+    "comments": "Novel connection between telomere regulation and innate immune signaling in infertility, though causal relationship and therapeutic implications require clarification.",
+    "model_io": [
+      {
+        "model": "Lymphoblastoid cell lines and primary leukocytes from infertile patients",
+        "inputs": [
+          "autophagy inhibition",
+          "androgen receptor inhibition",
+          "genotoxic stress"
+        ],
+        "outputs": [
+          "GAR1 upregulation",
+          "telomere length extension",
+          "telomere variant sequence abundance",
+          "cGAS-STING signaling activation"
+        ]
+      },
+      {
+        "model": "Dysgenetic gonad-derived cell lines",
+        "inputs": [
+          "autophagy/AR suppression"
+        ],
+        "outputs": [
+          "sustained GAR1 and telomere length",
+          "genotoxic stress persistence"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "GAR1 upregulation under genotoxic stress extends telomere length while maintaining telomere variant sequences via cGAS-STING signaling",
+        "result": "Autophagy/AR inhibition increases GAR1; GAR1-dependent TVS maintenance requires cGAS-STING pathway"
+      }
+    ]
+  },
+  "nature:10.1038/s41420-026-03514-z": {
+    "category": "Cell Signaling",
+    "task": "Identify regulatory mechanisms of gluconeogenesis in diabetes",
+    "key_results": "SCP4 expression elevated in type 2 diabetes patients; Scp4 knockdown improves glucose metabolism in db/db and HFD mice; MIDN-mediated proteasomal degradation of SCP4 reduces hepatic glucose production",
+    "comments": "The midnolin-SCP4 axis presents a potential therapeutic target, though clinical translation requires validation beyond rodent models.",
+    "model_io": [
+      {
+        "model": "db/db and HFD-induced diabetic mice",
+        "inputs": [
+          "Scp4 knockdown",
+          "glucose stimulus",
+          "insulin stimulus"
+        ],
+        "outputs": [
+          "improved glucose metabolism",
+          "reduced hepatic glucose production",
+          "decreased SCP4 protein levels"
+        ]
+      },
+      {
+        "model": "in vitro cell models",
+        "inputs": [
+          "glucose",
+          "insulin",
+          "MIDN protein"
+        ],
+        "outputs": [
+          "SCP4 degradation",
+          "FoxO1/3a phosphorylation",
+          "reduced gluconeogenic gene expression"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SCP4 elevation contributes to dysregulated gluconeogenesis in type 2 diabetes",
+        "result": "Scp4 knockdown improves glucose metabolism in diabetic mice"
+      },
+      {
+        "hypothesis": "MIDN regulates SCP4 stability through proteasomal degradation in response to metabolic signals",
+        "result": "MIDN enhances SCP4-MIDN interaction upon glucose/insulin stimulation, directing SCP4 for degradation"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80065-y": {
+    "category": "Development",
+    "task": "Characterize endogenous cell competition as quality control mechanism for developmental mutations",
+    "key_results": "Cell competition eliminates spontaneous de novo mutations in developmental signaling and disease-associated genes; pH stress-induced Ca2+ influx disrupts competition, allowing mutant cell persistence; aberrant Ca2+ influx alone is sufficient to disable cell competition",
+    "comments": "Elegant demonstration of developmental robustness, but the molecular identity of fitness determinants in normal cell competition remains largely unexplored.",
+    "model_io": [
+      {
+        "model": "Zebrafish whole-genome sequencing and imaging",
+        "inputs": [
+          "spontaneous de novo mutations",
+          "physiological pH",
+          "pH stress conditions"
+        ],
+        "outputs": [
+          "mutant cell elimination",
+          "tissue patterning",
+          "morphological integrity",
+          "mutant cell persistence under stress"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Endogenous cell competition functions as a genome quality-control mechanism to remove pathogenic mutant cells",
+        "result": "Mutations in developmental signaling and disease-associated genes are efficiently eliminated under normal conditions"
+      },
+      {
+        "hypothesis": "Environmental pH stress disrupts cell competition through aberrant Ca2+ influx",
+        "result": "pH stress induces Ca2+ influx that disrupts cell competition, allowing mutant cell persistence and tissue defects"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-81177-1": {
+    "category": "Organelles",
+    "task": "Identify protein quality control systems governing mitochondrial \u03b2-barrel protein biogenesis",
+    "key_results": "Three PQC systems regulate \u03b2-barrel insertion by SAM: inner membrane i-AAA protease Yme1, outer membrane Msp1/ATAD1 dislocase, and Ubx2-adaptor for proteasome degradation; genetic/physical interactions between PQC factors and SAM; \u03b2-barrel accumulation in PQC mutants confirms relevance",
+    "comments": "Comprehensive characterization of multi-compartment quality control, though the substrate specificity and kinetic selectivity of individual PQC systems remain unresolved.",
+    "model_io": [
+      {
+        "model": "Yeast cells with SAM complex, \u03b2-barrel proteins, and PQC factors (Yme1, Msp1, Ubx2)",
+        "inputs": [
+          "clogging \u03b2-barrel construct",
+          "defective \u03b2-barrel proteins"
+        ],
+        "outputs": [
+          "\u03b2-barrel protein accumulation",
+          "SAM complex blockade",
+          "PQC factor engagement",
+          "proteasomal degradation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Three compartment-specific PQC systems cooperate to monitor SAM-mediated \u03b2-barrel biogenesis and prevent clogging",
+        "result": "Genetic/physical interactions between Yme1, Msp1, Ubx2 and SAM; \u03b2-barrel accumulation in PQC mutants; clearance of defective \u03b2-barrels via compartment-specific proteolysis"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-81186-0": {
+    "category": "Cell Signaling",
+    "task": "Identify AXL-mediated regulation of stress granule formation and antiviral immunity",
+    "key_results": "AXL phosphorylates UPF1 at Y518, promoting phase separation and G3BP1 co-condensation; UPF1-Y518A mutation disrupts stress granule formation; AXL/UPF1 knockout in mice exacerbates Sendai virus infection and impairs stress granule assembly",
+    "comments": "The connection between tyrosine phosphorylation, phase separation, and viral immunity is novel, though the therapeutic targeting of this axis in infections requires in vivo validation.",
+    "model_io": [
+      {
+        "model": "Cell culture with sodium arsenite treatment and Sendai virus infection",
+        "inputs": [
+          "AXL tyrosine kinase",
+          "UPF1 protein",
+          "G3BP1 protein"
+        ],
+        "outputs": [
+          "UPF1 Y518 phosphorylation",
+          "UPF1 liquid-liquid phase separation",
+          "stress granule formation",
+          "viral immune suppression"
+        ]
+      },
+      {
+        "model": "AXL/UPF1 knockout mice with Sendai virus infection",
+        "inputs": [
+          "AXL knockout",
+          "UPF1 knockout",
+          "UPF1-Y518A peptide inhibition"
+        ],
+        "outputs": [
+          "exacerbated pulmonary infection",
+          "reduced body weight",
+          "impaired stress granule formation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "AXL-mediated UPF1 Y518 phosphorylation promotes stress granule assembly and antiviral defense",
+        "result": "UPF1-Y518 phosphorylation promotes LLPS and G3BP1 co-condensation; UPF1-Y518A mutation disrupts stress granules"
+      }
+    ]
+  },
+  "nature:10.1038/s41531-026-01659-3": {
+    "category": "Cell Signaling",
+    "task": "Link mitochondrial dysfunction and peripheral immune dysregulation in Parkinson's disease",
+    "key_results": "CD8+ T cells and B cells increased while CD4+ T cells, NK cells, and monocytes decreased in PD; mitochondrial metabolic scores decreased in T and NK cells; JUNB, NFKB1, JUND, FOS activity correlated with mitochondrial scores and IL-17/TNF pathway enrichment",
+    "comments": "Single-cell analysis provides cellular-level insights, but causal relationship between mitochondrial dysfunction and immune changes remains inferential.",
+    "model_io": [
+      {
+        "model": "Single-cell RNA-seq of PBMCs from PD patients and controls",
+        "inputs": [
+          "PD patient samples",
+          "healthy controls"
+        ],
+        "outputs": [
+          "cell type composition shifts",
+          "mitochondrial metabolic gene scores",
+          "transcriptional regulatory networks"
+        ]
+      },
+      {
+        "model": "THP-1-derived macrophage-like cells with LPS stimulation",
+        "inputs": [
+          "lipopolysaccharide",
+          "Mito TEMPO treatment",
+          "NFKB1 knockout"
+        ],
+        "outputs": [
+          "reduced ROS accumulation",
+          "decreased pro-inflammatory cytokine secretion"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Mitochondrial metabolic dysfunction drives peripheral immune dysregulation in PD",
+        "result": "Decreased mitochondrial metabolic scores in T and NK cells; correlation of transcriptional regulators with mitochondrial metabolic status"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11416-4": {
+    "category": "Cell Division/Cycle",
+    "task": "Elucidate WAPL-driven cohesin release mechanism and regulation by CTCF",
+    "key_results": "WAPL requires two-pronged interaction with SA2-SCC1 cohesin sub-complex; meiotic REC8 variant lacks one interaction, explaining WAPL resistance; CTCF competitively binds and stabilizes cohesin-mediated DNA loops by blocking WAPL release",
+    "comments": "Structural-functional insights into cohesin dynamics provide mechanistic understanding of genome folding, though precise kinetic parameters and in vivo implications require further investigation.",
+    "model_io": [
+      {
+        "model": "Cohesin complex with WAPL, SA2-SCC1, REC8 variants, and CTCF",
+        "inputs": [
+          "WAPL protein",
+          "SA2-SCC1 cohesin sub-complex",
+          "CTCF protein",
+          "DNA"
+        ],
+        "outputs": [
+          "two-pronged WAPL-cohesin interactions",
+          "cohesin release kinetics",
+          "CTCF-mediated stabilization",
+          "chromatin fiber looping"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "WAPL-driven cohesin release requires dual interaction surfaces on SA2-SCC1 that are absent in meiotic REC8",
+        "result": "REC8-cohesin is resistant to WAPL release, while SA2-SCC1-cohesin undergoes rapid release"
+      },
+      {
+        "hypothesis": "CTCF blocks WAPL-mediated cohesin release through competitive binding to stabilize DNA loops",
+        "result": "CTCF binding inhibits WAPL release and maintains cohesin-mediated DNA loops between CTCF sites"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11418-2": {
+    "category": "Cell Division/Cycle",
+    "task": "Determine CTCF and MCM3 roles in sister chromatid cohesion establishment and genome topology",
+    "key_results": "CTCF and MCM3 share YxF motifs that bind conserved SA2-SCC1 surface; both proteins promote cohesion by competitively inhibiting WAPL; CTCF aligns sister topologically associating domains; MCM3 controls close-range sister alignment and protects cohesion at replication forks",
+    "comments": "Structural-functional studies reveal convergent mechanisms for cohesin regulation, though the temporal coordination of CTCF and MCM3 activities during S-phase remains unclear.",
+    "model_io": [
+      {
+        "model": "Cohesin complex with CTCF, MCM3, SA2-SCC1, and WAPL",
+        "inputs": [
+          "CTCF protein",
+          "MCM3 helicase subunit",
+          "WAPL release factor",
+          "sister chromatids"
+        ],
+        "outputs": [
+          "YxF motif-SA2-SCC1 binding",
+          "WAPL inhibition",
+          "sister chromatid cohesion",
+          "topologically associating domain alignment"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "CTCF and MCM3 establish sister chromatid cohesion by using YxF motifs to competitively block WAPL-mediated cohesin release",
+        "result": "Both proteins bind conserved SA2-SCC1 surface via YxF motif; WAPL inhibition promotes cohesion establishment"
+      },
+      {
+        "hypothesis": "CTCF and MCM3 establish distinct cohesion domains with specialized functions in chromosome architecture",
+        "result": "CTCF aligns sister topologically associating domains along chromosome arms; MCM3 protects close-range sister alignment at replication forks"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11443-1": {
+    "category": "Other",
+    "task": "Elucidate metabolic function of O-acetyl-ADP-ribose in fatty acid oxidation",
+    "key_results": "OAADPr stabilizes ACADM protein by disrupting ACADM-ETF complex formation; MACROD1 loss increases OAADPr and impairs medium-chain fatty acid oxidation; hepatic MACROD1 depletion elevates circulating acyl-carnitines and drives dyslipidemia",
+    "comments": "Novel characterization of a sirtuin by-product as a metabolic regulator, though the physiological relevance of OAADPr-ACADM interaction under normal conditions requires clarification.",
+    "model_io": [
+      {
+        "model": "Proteome-wide protein thermal shift assay",
+        "inputs": [
+          "OAADPr",
+          "ACADM protein",
+          "ETF protein"
+        ],
+        "outputs": [
+          "ACADM stabilization",
+          "disrupted ACADM-ETF complex formation",
+          "inhibited ACADM activity"
+        ]
+      },
+      {
+        "model": "Cultured cells and mouse liver",
+        "inputs": [
+          "MACROD1 loss/depletion"
+        ],
+        "outputs": [
+          "increased OAADPr levels",
+          "impaired MCFA oxidation",
+          "elevated circulating acyl-carnitines",
+          "dyslipidemia"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "OAADPr acts as a metabolite-based regulator to suppress fatty acid oxidation via ACADM inhibition",
+        "result": "OAADPr binds ACADM and disrupts ETF complex formation, reducing MCFA oxidation activity"
+      },
+      {
+        "hypothesis": "MACROD1-mediated OAADPr hydrolysis is required for efficient fatty acid oxidation during fasting",
+        "result": "Hepatic MACROD1 downregulation during prolonged fasting increases OAADPr and reduces MCFA oxidation"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83640-x": {
+    "category": "Development",
+    "task": "Characterize MEK-ERK pathway engagement in Licochalcone A-induced neuronal differentiation and neuroprotection",
+    "key_results": "LA stimulates ERK1/2 phosphorylation and MAP2/Tuj1 upregulation dose-dependently (1.25\u20135 \u00b5M); MEK1/2 inhibitor U0126 blocks LA-induced differentiation; LA increases proneural genes (Wnt5a, Egr1, Fos, Neurod1) and decreases Sox2; LPS challenge shows LA restores viability and maintains neurite outgrowth",
+    "comments": "Comprehensive characterization of natural product effects on neurogenesis and neuroinflammation, though in vivo validation in aging models is needed.",
+    "model_io": [
+      {
+        "model": "P19 embryonal stem cells and N2a neuroblastoma cells",
+        "inputs": [
+          "Licochalcone A (LA)",
+          "MEK1/2 inhibitor U0126",
+          "lipopolysaccharide (LPS)"
+        ],
+        "outputs": [
+          "ERK1/2 phosphorylation",
+          "MAP2/Tuj1 upregulation",
+          "neurite extension",
+          "cytoskeletal remodeling",
+          "proneural gene expression",
+          "decreased Sox2",
+          "increased LC3-II and p62 degradation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LA promotes neuronal differentiation through MEK-ERK pathway activation and lineage commitment",
+        "result": "LA stimulates ERK1/2 phosphorylation and neuronal marker expression; U0126 co-treatment blocks differentiation; proneural gene upregulation and Sox2 downregulation"
+      },
+      {
+        "hypothesis": "LA provides neuroprotection against LPS-induced neuroinflammation through enhanced autophagy and antioxidant responses",
+        "result": "LA increases LC3-II and enhances p62 degradation; restores viability and neurite outgrowth in LPS-challenged cells"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84083-0": {
+    "category": "Other",
+    "task": "Profile transcriptomic remodeling of immunity, aging, and neurodegeneration by multi-component nutraceutical",
+    "key_results": "Solution-10 modulates cytokine-cytokine receptor, NF-\u03baB, MAPK, and PI3K-Akt signaling pathways; induces longevity-associated genes (TERT, HMOX1, VEGFA, CDKN1A, SESN2); modulates neurodegeneration-associated genes involved in mitochondrial homeostasis and oxidative stress",
+    "comments": "Transcriptomic profiling provides mechanistic insight into multi-component formulation effects, but functional validation and in vivo efficacy remain to be established.",
+    "model_io": [
+      {
+        "model": "HEK-293T and Caco-2 epithelial cell models",
+        "inputs": [
+          "Solution-10 multi-component formulation"
+        ],
+        "outputs": [
+          "immune signaling pathway modulation",
+          "longevity gene upregulation",
+          "neurodegeneration-associated gene changes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Solution-10 coordinates epithelial immune regulation with cellular aging and neurodegeneration pathways",
+        "result": "Shared cytokine signature (IL6R, TNFSF9, NGFR, CLCF1) across cell models; modulation of longevity and neurodegeneration-associated genes"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11461-9": {
+    "category": "Apoptosis/Cell Death",
+    "task": "Develop gene therapy approach for NF1-associated neurofibromas via NF1 restoration",
+    "key_results": "Inducible NF1 knockdown promotes neurofibroma development; NF1 re-expression ameliorates neurofibromas; AAV-NF1-GRD-C24 transduction increases apoptosis and inhibits MAPK signaling in Nf1-null cells and tissues",
+    "comments": "Proof-of-concept studies are promising, but efficacy in vivo and immune response to AAV vectors require further investigation.",
+    "model_io": [
+      {
+        "model": "Doxycycline-inducible NF1 shRNA system in mice",
+        "inputs": [
+          "doxycycline induction",
+          "neurofibromin knockdown/re-expression"
+        ],
+        "outputs": [
+          "neurofibroma development",
+          "neurofibroma amelioration"
+        ]
+      },
+      {
+        "model": "Nf1-null mouse and human neurofibroma cells and tissue",
+        "inputs": [
+          "AAV-NF1-GRD-C24 transduction"
+        ],
+        "outputs": [
+          "MAPK signaling inhibition",
+          "increased apoptosis"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Restoration of NF1 GAP-related domain activity suppresses neurofibromas through MAPK inhibition and apoptosis induction",
+        "result": "AAV-NF1-GRD-C24 transduction increased apoptosis and inhibited MAPK signaling in Nf1-null cells"
+      }
+    ]
+  },
+  "nature:10.1038/s42003-026-11462-8": {
+    "category": "Organelles",
+    "task": "Decipher how mitochondrial tRNA processing defects reprogram cellular stress responses and quality control",
+    "key_results": "m.4401 A>G mutation impairs RNase P-dependent processing and translation; reduced OXPHOS complex assembly and activity; mitochondrial fragmentation with increased MFF/FIS1 and altered OPA1; elevated PERK-eIF2\u03b1-ATF4 signaling and mitophagy",
+    "comments": "Comprehensive systems-level analysis links a single mitochondrial lesion to multiple cellular responses, establishing a framework for understanding RNA processing diseases.",
+    "model_io": [
+      {
+        "model": "Cybrids with m.4401 A>G homoplasmic mutation",
+        "inputs": [
+          "impaired mt-tRNA RNase P processing"
+        ],
+        "outputs": [
+          "reduced OXPHOS assembly/activity",
+          "elevated ROS",
+          "mitochondrial fragmentation",
+          "increased mitophagy receptor abundance",
+          "elevated PERK-eIF2\u03b1-ATF4 signaling",
+          "BAX recruitment and cytochrome c release"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Mitochondrial tRNA processing defects trigger coordinated remodeling of organelle maintenance, stress signaling, and cell-fate pathways",
+        "result": "m.4401 A>G mutation causes respiratory dysfunction, mitochondrial fragmentation, and engagement of PERK-IRE1\u03b1 stress pathways alongside intrinsic apoptosis"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79257-3": {
+    "category": "Genomics",
+    "task": "Sex-dimorphic fine-mapping of causal variants via Bayesian modeling of GWAS summary statistics",
+    "key_results": "sdSuSiE fine-mapping reduces putative causal variants by 17.4\u201396.1% vs. standard methods on 626 UK Biobank traits; 7.53% sex-dimorphic SNPs show sex-specific expression effects (esp. liver); enrichment in exonic regions and sex-hormone pathways",
+    "comments": "Methodologically rigorous Bayesian approach addressing important gap in sex-stratified fine-mapping; practical impact depends on reproducibility across cohorts and functional validation of identified variants.",
+    "model_io": [
+      {
+        "model": "sdSuSiE: Bayesian fine-mapping explicitly modeling sex differences in genetic effects",
+        "inputs": [
+          "sex-stratified GWAS summary statistics",
+          "LD correlation structure"
+        ],
+        "outputs": [
+          "credible sets of sex-dimorphic causal SNPs",
+          "sex-specific effect estimates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Explicit sex-effect modeling improves fine-mapping precision vs. pooled analysis",
+        "result": "Confirmed; 17.4\u201396.1% reduction in putative causal variants across traits"
+      },
+      {
+        "hypothesis": "Sex-dimorphic SNPs are enriched in sex-hormone-related pathways",
+        "result": "Confirmed via pathway overrepresentation analysis"
+      },
+      {
+        "hypothesis": "Sex-dimorphic SNPs show tissue-specific regulatory effects (esp. liver)",
+        "result": "Confirmed; 7.53% show sex-specific expression effects"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79597-0": {
+    "category": "Evolutionary Biology",
+    "task": "Phylogenetic reconstruction of copy-number alterations with uncertainty quantification",
+    "key_results": "SPICE generates 1000s of equally plausible CNA phylogenies; identifies late enrichment of progression events and parallel repair-defect signatures in 50 prostate and 15,877 breast/ovarian cancer cells",
+    "comments": "Novel approach to embrace rather than ignore phylogenetic uncertainty; practical impact depends on how often multiple equally-plausible trees yield divergent therapeutic insights.",
+    "model_io": [
+      {
+        "model": "Bayesian CNA phylogeny reconstruction with uncertainty sampling",
+        "inputs": [
+          "copy-number profiles from cancer genomes",
+          "single-cell CNA data"
+        ],
+        "outputs": [
+          "ensemble of plausible phylogenies",
+          "event timing probabilities",
+          "metastatic migration patterns"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Existing single-phylogeny methods underestimate uncertainty in CNA timing",
+        "result": "Confirmed; pervasive uncertainty identified in synthetic and real cancer genomes"
+      },
+      {
+        "hypothesis": "Ensemble approach reveals late enrichment of progression-associated mutations",
+        "result": "Confirmed across prostate and breast/ovarian cohorts"
+      }
+    ]
+  },
+  "nature:10.1038/s41540-026-00861-6": {
+    "category": "Single Cell",
+    "task": "Building digital twins via single-cell RNA-seq and perturbation analysis for personalized medicine",
+    "key_results": "Combines stable cellular states to define digital twins; in-silico perturbations identify therapeutic targets that shift disease trajectories",
+    "comments": "Conceptual framework for digital twin development with clear potential, but limited on concrete benchmarks or case studies demonstrating clinical utility.",
+    "model_io": [
+      {
+        "model": "Dynamic modeling integrating scRNA-seq states and in-silico perturbations",
+        "inputs": [
+          "single-cell RNA-seq data",
+          "disease phenotype perturbations"
+        ],
+        "outputs": [
+          "digital twin cellular state combinations",
+          "therapeutic target predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Stable cellular state combinations accurately model disease phenotypes",
+        "result": "Supported (specific quantitative results not provided in abstract)"
+      },
+      {
+        "hypothesis": "In-silico perturbations identify gene targets relevant to disease trajectory shifts",
+        "result": "Confirmed via perturbation-based analysis (details limited)"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11440-4": {
+    "category": "Structural Prediction",
+    "task": "Conformational ensemble prediction for multidomain proteins and intrinsically disordered regions",
+    "key_results": "IDPFold2 generative framework predicts conformational ensembles for folded/disordered domains and multidomain proteins; outperforms state-of-the-art on capturing functional states and fitting experimental observations; extends to protein assemblies",
+    "comments": "Important methodological advance addressing key limitation of deterministic structure prediction; mixture-of-experts routing is elegant, though computational cost and scalability to very large systems not detailed.",
+    "model_io": [
+      {
+        "model": "IDPFold2: mixture-of-experts flow-matching generative model",
+        "inputs": [
+          "protein sequence",
+          "optional experimental data"
+        ],
+        "outputs": [
+          "conformational ensemble",
+          "functional state predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Specialized expert networks can capture distinct heterogeneity of folded vs. disordered regions",
+        "result": "Confirmed; IDPFold2 outperforms single-pathway methods on multidomain proteins"
+      },
+      {
+        "hypothesis": "Ensemble predictions fit experimental observations across local and global scales",
+        "result": "Confirmed on benchmark datasets"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-55625-3": {
+    "category": "Network Biology",
+    "task": "Human-virus PPI mapping and drug repurposing via network analysis",
+    "key_results": "222,433 human-virus PPIs curated; 19 drugs prioritized as anti-viral candidates; 9 drug combinations identified via network-based module analysis",
+    "comments": "Comprehensive curation effort, but drug predictions remain computational hypotheses requiring experimental validation.",
+    "model_io": [
+      {
+        "model": "Network-based integration and topological analysis",
+        "inputs": [
+          "human-virus PPIs",
+          "drug-target interactions",
+          "transcriptomics data"
+        ],
+        "outputs": [
+          "virus-interacting protein hubs",
+          "functional enrichment pathways",
+          "ranked repurposable drugs"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Virus-interacting proteins localize to central hubs in human interactome",
+        "result": "Confirmed via topological feature analysis"
+      },
+      {
+        "hypothesis": "Prioritized drugs and combinations can reverse virus-induced transcriptional signatures",
+        "result": "Supported by transcriptomics analysis but requires experimental validation"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79698-2": {
+    "category": "Other",
+    "task": "Explainable AI for multi-class medical image diagnosis via attention-enhanced deep learning",
+    "key_results": "FDL-MCMID framework achieves 96.67% (ALL), 96.50% (kidney cancer), 96.74% (lymphoma) accuracy; Grad-CAM++ visualizations identify disease-relevant image regions; average performance 96.64%",
+    "comments": "Solid XAI implementation with meaningful attention visualizations, though external clinical validation remains critical before deployment; performance metrics comparable to recent literature.",
+    "model_io": [
+      {
+        "model": "FDL-MCMID: Wiener filter + CLAHE + DenseNet121+CBAM + Grad-CAM++",
+        "inputs": [
+          "medical images (Multi-Cancer Dataset: 9,000 images)"
+        ],
+        "outputs": [
+          "disease class (ALL/kidney cancer/lymphoma)",
+          "attention heatmaps"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "CBAM attention improves DenseNet121 feature discrimination in cancer image classification",
+        "result": "Confirmed; consistent high accuracy across cancer types"
+      },
+      {
+        "hypothesis": "Grad-CAM++ visualizations identify clinically relevant image regions",
+        "result": "Supported (qualitative assessment); external clinical validation needed"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81676-7": {
+    "category": "Statistical Methods",
+    "task": "Adaptive feature selection and dynamic ensemble learning for multiclass arboviral disease classification",
+    "key_results": "DynaRank-ML reduces features from 72\u219220 (72.22% reduction); internal validation: 99.14% accuracy, 98.91% precision, 98.76% recall, 99.21% ROC-AUC on retrospective Brazil Arbovirus dataset",
+    "comments": "Strong feature-selection and ensemble approach with graph-aware interpretation, but no external prospective validation; temporal misalignment of predictors limits early-diagnosis claims.",
+    "model_io": [
+      {
+        "model": "DynaRank-ML: adaptive mutual-information + graph-regularized biomarker modeling + dynamic ensemble (RF/XGBoost/LightGBM)",
+        "inputs": [
+          "demographic, epidemiological, clinical, lab, hospitalization data from Brazil Arbovirus Clinical Dataset"
+        ],
+        "outputs": [
+          "arbovirosis class",
+          "feature importance (graph-aware SHAP)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Adaptive feature optimization preserving variable dependencies outperforms standard feature selection",
+        "result": "Confirmed; 72% feature reduction with minimal accuracy loss"
+      },
+      {
+        "hypothesis": "Dynamic ensemble weighting improves multiclass classification vs. single classifier",
+        "result": "Supported (specific comparative results not detailed)"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81766-6": {
+    "category": "Other",
+    "task": "Multimodal LLM framework for early sepsis detection integrating EHR text, vitals, and biomarkers",
+    "key_results": "SepsisMamba-LLM achieves AUROC 0.967, AUPRC 0.814, F1 0.892 on MIMIC-IV; 1.8\u20138.3% AUROC and 1.6\u201312.0% AUPRC improvement over baselines; 41.6% latency reduction vs. Transformer; ECE 0.021 post-calibration",
+    "comments": "Strong multimodal integration with well-calibrated risk estimates; linear-complexity Mamba encoder enables inference in resource-limited ICUs; alarm burden (~9.9 false alerts/non-sepsis patient-day) requires threshold tuning before clinical deployment.",
+    "model_io": [
+      {
+        "model": "SepsisMamba-LLM: Clinical-Mamba Temporal Encoder + cross-modal gated fusion + Graph Attention Biomarker Network",
+        "inputs": [
+          "EHR clinical narratives",
+          "vital-sign sequences",
+          "laboratory biomarker profiles"
+        ],
+        "outputs": [
+          "sepsis risk probability",
+          "calibrated sepsis prediction (3/6/12 h horizon)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Mamba-based temporal encoder reduces inference latency vs. Transformer while preserving accuracy",
+        "result": "Confirmed; 41.6% latency reduction (57.6 vs. 98.7 ms per patient); 53.2% GPU memory reduction at sequence length 1,024"
+      },
+      {
+        "hypothesis": "Multimodal integration outperforms single-modality approaches",
+        "result": "Confirmed via ablation; each modality contributes complementary discriminative information"
+      },
+      {
+        "hypothesis": "Risk estimates are well-calibrated for clinical decision support",
+        "result": "Confirmed; post-calibration ECE 0.021, Brier Score 0.071"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83461-y": {
+    "category": "Other",
+    "task": "Hemodynamic comparison of coronary artery bypass graft conduits in stenosed vessel models",
+    "key_results": "Wall shear stress ordered IMA (17.1) > RA (8.2) > SVG (4.9) dyn/cm\u00b2 under prescribed flow; pressure-driven conditions: grafts carry 16.5\u201339.0 mL/min (33\u201377% distal flow); rigid vs. deformable walls agree within 2.2%",
+    "comments": "Detailed computational fluid dynamics study of clinically relevant grafts; findings characterize modeled configurations, not conduit biology or patency; computational assumptions (rigid walls, idealized geometry, 70% stenosis) may limit biological relevance.",
+    "model_io": [
+      {
+        "model": "Computational fluid dynamics: prescribed-flow and pressure-driven simulations with patient-derived LAD geometry",
+        "inputs": [
+          "idealized 2/3/4 mm graft diameters (IMA/RA/SVG)",
+          "70% diameter stenosis",
+          "aortic pressure and flow boundary conditions"
+        ],
+        "outputs": [
+          "wall shear stress",
+          "graft/native flows",
+          "anastomotic and oscillatory shear"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "IMA conduit maintains higher wall shear stress than RA and SVG",
+        "result": "Confirmed; shear stress ordered IMA > RA > SVG across both flow frameworks"
+      },
+      {
+        "hypothesis": "Pressure-driven outlet conditions produce physiologically realistic graft flows",
+        "result": "Supported; graft flows 33\u201377% of distal demand"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84025-w": {
+    "category": "Other",
+    "task": "Generative model for conditional apartment-complex building layout design via diffusion models",
+    "key_results": "Conditional diffusion model trained on 10,546 complexes (13,182 total dataset); on 1,318 test sites: recovered 82% across-class building-count variation (vs. 12% site-mask-only baseline); 1D-CNN 1D-ResNet evaluation",
+    "comments": "Novel application of conditional diffusion to architectural design; underrepresents high-count tail distribution and generalization to unseen design contexts unclear; application domain is non-biological.",
+    "model_io": [
+      {
+        "model": "Conditional denoising diffusion probabilistic model (cDDPM) with feature-wise conditioning",
+        "inputs": [
+          "site boundary mask",
+          "7 categorical planning conditions"
+        ],
+        "outputs": [
+          "apartment-complex building layout"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Conditional diffusion captures development-scale variation in building counts",
+        "result": "Confirmed; recovered 82% across-class variation"
+      },
+      {
+        "hypothesis": "Categorical conditioning adds response beyond site-mask baseline",
+        "result": "Confirmed; clearest signal for development scale"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84185-9": {
+    "category": "Other",
+    "task": "Federated learning for neonatal bilirubin classification via lightweight deep learning",
+    "key_results": "Federated Proximal (FedProx) achieves 98.36% accuracy, 96.50% precision, 97.87% F1 on neonatal bilirubin classification; preserves data privacy while enabling collaborative training",
+    "comments": "Strong performance on private datasets, but limited to 3 datasets and single disease; external validation and clinical deployment pathways unclear.",
+    "model_io": [
+      {
+        "model": "FedProx (Federated Proximal) aggregation with MobileNetV2 local model",
+        "inputs": [
+          "local neonatal bilirubin image datasets (independent sites)"
+        ],
+        "outputs": [
+          "globally trained classifier",
+          "per-patient bilirubin classification"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "FedProx outperforms other federated learning methods for bilirubin classification",
+        "result": "Confirmed; FedProx superior to FedAvg, performance-weighted FedAttention, SCAFFOLD"
+      },
+      {
+        "hypothesis": "Grad-CAM visualizations reveal clinically relevant activation regions",
+        "result": "Confirmed; predominant activation in exposed neonatal skin"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03591-5": {
+    "category": "Other",
+    "task": "Methodological framework for detecting and predicting episodic health events via digital health technologies",
+    "key_results": "Synthesizes best practices across fields; proposes generalized framework for EHE detection/prediction using digital health data capturing ecologically valid physiological and behavioral signals",
+    "comments": "Useful methodological synthesis and normative framework, but lacks concrete case studies or benchmarks demonstrating effectiveness on specific EHE prediction tasks.",
+    "model_io": [],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41746-026-03616-z": {
+    "category": "Statistical Methods",
+    "task": "Constructing pseudolongitudinal health scaffolds from deidentified cross-sectional records",
+    "key_results": "10.2M Korean NHIS records produce 1.32M pseudolongitudinal scaffolds; 97.59% inter-pass stability; 87\u201398.2% held-out predictive agreement (varies by observation count)",
+    "comments": "Clever identity-free reconstruction, but authors appropriately emphasize internal consistency only; independent validation in genuinely linked data mandatory before epidemiological interpretation.",
+    "model_io": [
+      {
+        "model": "Iterative pseudolongitudinal scaffold construction with velocity field estimation",
+        "inputs": [
+          "cross-sectional health examination records (8 coordinates)",
+          "temporal transition candidates"
+        ],
+        "outputs": [
+          "pseudolongitudinal health-state scaffolds",
+          "within-scaffold linkage probabilities"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Provisional scaffolds can be iteratively refined under temporal plausibility constraints",
+        "result": "Confirmed; 97.59% inter-pass stability achieved"
+      },
+      {
+        "hypothesis": "Scaffolds with 11+ observations show high predictive agreement (87\u201389%)",
+        "result": "Confirmed for d \u2264 1.0; improves to 92.3\u201398.2% with 13+ observations"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03663-6": {
+    "category": "Other",
+    "task": "Multimodal framework for biomarker-guided colorectal cancer regimen prioritization",
+    "key_results": "ADDS system identifies oxaliplatin/fluoropyrimidine-based Pritamab combinations as leading; model-based virtual cohort projects stronger signal in cellular prion protein-high/KRAS-mutant subgroup",
+    "comments": "Comprehensive multimodal integration, but all endpoints are model-derived projections without observed clinical outcomes; prospective validation essential before clinical deployment.",
+    "model_io": [
+      {
+        "model": "ADDS (Anticancer Drug Decision Support System) - mechanism-informed multimodal analytics",
+        "inputs": [
+          "cell imaging",
+          "transcriptomics",
+          "computed tomography",
+          "PK/PD parameters",
+          "biomarker and regimen features"
+        ],
+        "outputs": [
+          "progression-free survival estimates",
+          "efficacy-toxicity balance",
+          "regimen ranking"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Pritamab-chemotherapy combinations outperform chemotherapy alone in KRAS-mutant mCRC",
+        "result": "Supported by model-based virtual-cohort projection (not observed)"
+      },
+      {
+        "hypothesis": "Cellular prion protein-high/KRAS-mutant subgroup benefits most from Pritamab-based regimen",
+        "result": "Projected in virtual cohort; requires prospective clinical validation"
+      }
+    ]
+  },
+  "nature:10.1038/s41524-026-02264-x": {
+    "category": "ML Theory",
+    "task": "Disentanglement of multi-mechanism influences via deep encoders and Gaussian processes",
+    "key_results": "DIVIDE separates independently acting mechanisms (categorical, spatial); robust under noise; tested on synthetic image patches, FerroSIM spin lattices, experimental PFM hysteresis loops",
+    "comments": "Interpretable mechanism separation with calibrated uncertainty; real-world multifunctional applications demonstrated (mechanical, electromagnetic, optical).",
+    "model_io": [
+      {
+        "model": "DIVIDE (mechanism-specific encoders + structured GP in latent space)",
+        "inputs": [
+          "multi-mechanism datasets",
+          "categorical/spatial/structural factors"
+        ],
+        "outputs": [
+          "disentangled representations",
+          "combined effect prediction",
+          "uncertainty"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Mechanism-specific encoders + structured GP can disentangle independent generative factors and their combined effects",
+        "result": "Confirmed on synthetic and experimental data; additive/scaled interactions reproduced; noise-robust"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79475-1": {
+    "category": "ML Theory",
+    "task": "Hybrid tree-embeddings and neural networks for anti-money laundering detection",
+    "key_results": "DeepFusion BlendNet: 99.87% accuracy, 98.94% precision, 99.12% recall, 99.03% F1 (binary); 98.76% accuracy, 98.68% F1 (28-class typology) on SAML-D (9.5M transactions)",
+    "comments": "Addresses extreme class imbalance (0.1039% suspicious) via tree embeddings + MLP; 4.2% gain over XGBoost, 3.8% over shallow NN; interpretability potential via tree fusion.",
+    "model_io": [
+      {
+        "model": "DeepFusion BlendNet (XGBoost embeddings \u2192 MLP with batch norm + dropout)",
+        "inputs": [
+          "transaction features (9.5M records)",
+          "28 laundering typologies"
+        ],
+        "outputs": [
+          "suspicious flag",
+          "typology class",
+          "probability score"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Tree embeddings + neural fusion handles extreme class imbalance and complex typology patterns better than standalone XGBoost or shallow NN",
+        "result": "Confirmed; binary AUC-ROC 99.91%, multi-class F1 98.68%; ablation shows synergistic 4.2% gain"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83451-0": {
+    "category": "ML Theory",
+    "task": "Graph attention and deep reinforcement learning for multi-scale spatial decision-making",
+    "key_results": "Knowledge-guided GAT\u2013Double DQN outperforms single-scale and rule-based benchmarks on county-level territorial governance (Guangxi); cross-scale attention + RL + constraint screening drive gains",
+    "comments": "Bidirectional feedback among micro/meso/macro scales; hard constraints exclude infeasible actions; diagnostic tests verify component contributions.",
+    "model_io": [
+      {
+        "model": "GAT (cross-scale attention) + Double DQN (multi-objective RL) + hard constraints",
+        "inputs": [
+          "state variables (ecological, service, development)",
+          "spatial units at multiple scales"
+        ],
+        "outputs": [
+          "territorial allocation decision",
+          "multi-objective reward"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Cross-scale graph attention + constrained RL balances ecological protection, services, development better than single-scale rule-based methods",
+        "result": "Confirmed on county case; diagnostic tests verify synergy of attention, RL, and constraints"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83545-9": {
+    "category": "Algorithms",
+    "task": "Hybrid classical-quantum task scheduling for distributed systems",
+    "key_results": "QuantumCluster reduces makespan by 14% vs HEFT, 8% vs DRL; load variance reduced 27% vs HEFT; 10% gain on 100-node clusters; mean scheduling overhead 82 ms",
+    "comments": "Simulator-based results with modeled solver latency; real quantum hardware testing required; promising gains but practical deployment uncertain.",
+    "model_io": [
+      {
+        "model": "QuantumCluster (classical heuristic + QAOA/QUBO + fallback)",
+        "inputs": [
+          "task-node assignments",
+          "workload traces (synthetic, Google cluster)"
+        ],
+        "outputs": [
+          "optimized schedule",
+          "makespan",
+          "load variance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "QAOA refinement of imbalanced assignments improves makespan when load variance is high",
+        "result": "Confirmed on simulators; 20 fault-injection trials all completed successfully"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83752-4": {
+    "category": "ML Theory",
+    "task": "QPSO-optimized attention-BiGRU for multivariate meteorological forecasting",
+    "key_results": "Qe-BARN (QPSO-tuned Attention-BiGRU) outperforms ARIMA, XGBoost, LSTM, BiGRU, PSO-LSTM baselines; Attention weights + feature-importance scores inspected; hyperparameters (learning rate, batch size, hidden units, dropout) tuned via QPSO",
+    "comments": "Quantum-inspired QPSO search, not quantum hardware; coupling hyperparameter tuning to temporal learning; reproducible experimental protocol with chronological splits.",
+    "model_io": [
+      {
+        "model": "Qe-BARN (QPSO hyperparameter search \u2192 Attention-BiGRU with temporal attention)",
+        "inputs": [
+          "historical meteorological observations",
+          "time window"
+        ],
+        "outputs": [
+          "multivariate forecast",
+          "attention weights",
+          "feature importance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "QPSO-driven hyperparameter search improves attention-enhanced recurrent forecasting vs PSO and manual tuning",
+        "result": "Supported by experimental protocol with chronological splits and baseline comparisons; reproducibility claimed"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83838-z": {
+    "category": "Statistics/Probability",
+    "task": "Classifier combination and temporal distribution shift for solvency-ratio deterioration forecasting",
+    "key_results": "Logistic regression and linear SVM: AUC 0.727 on out-of-time test (3 features); with 8 features Dempster reaches AUC 0.735 (0.008 gain); Dempster isotonic calibration reduces Brier score 0.22\u21920.16",
+    "comments": "Dempster fusion benefit modest and feature-dependent; multimodel dependence (forest/boosting \u03c1=0.99) limits ensemble advantage; temporal validation on 2022\u20132023 shows context sensitivity.",
+    "model_io": [
+      {
+        "model": "Dempster fusion vs logistic regression, SVM, forest, boosting; isotonic calibration",
+        "inputs": [
+          "solvency-ratio, prior change, inflation (3 feat); 8-feature set",
+          "firm-year records (9,239 European insurers)"
+        ],
+        "outputs": [
+          "deterioration forecast (\u226520pp decline)",
+          "AUC, Brier score",
+          "calibration"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dempster fusion improves deterioration forecast over single classifiers, especially with expanded feature set",
+        "result": "Supported (AUC +0.008 with 8 features) but gains modest and inconsistent across feature sets; temporal shift and dependence noted"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83892-7": {
+    "category": "Analysis",
+    "task": "High-order cubic B-spline collocation method for viscous Burgers' equation",
+    "key_results": "Sixth-order spatial, second-order temporal convergence; numerical error decreases rapidly with mesh refinement; tested on 6 examples vs existing schemes",
+    "comments": "Theoretical convergence proven; practical advantage over lower-order methods not quantitatively demonstrated.",
+    "model_io": [
+      {
+        "model": "Cubic B-spline collocation (Crank\u2013Nicolson time, quasi-linearization of nonlinearity)",
+        "inputs": [
+          "nonlinear viscous Burgers' equation",
+          "initial/boundary conditions",
+          "mesh parameters"
+        ],
+        "outputs": [
+          "approximate solution",
+          "truncation error"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Sixth-order B-spline technique with quasi-linearization achieves sixth-order spatial and second-order temporal convergence",
+        "result": "Confirmed by consistency and truncation error analysis on 6 test cases"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84159-x": {
+    "category": "Analysis",
+    "task": "Oscillation-relaxation bounds for finite-state Markov jump processes",
+    "key_results": "Mode-resolved thermodynamic ORB identified; dimensionless sampled-dissipation factor varies above, near, or below unity; reduced to stationary entropy production rate in highly symmetric networks",
+    "comments": "Theoretical contribution extending thermodynamic inequalities; numerical examples illustrative but limited scope.",
+    "model_io": [
+      {
+        "model": "Oscillation-relaxation bounds (kinetic, entropy-production, worst-case)",
+        "inputs": [
+          "finite-state Markov networks",
+          "steady-state dissipation profiles"
+        ],
+        "outputs": [
+          "oscillation frequency",
+          "decay rate",
+          "sampled-dissipation factor"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Node-wise steady-state dissipation controls oscillation-decay ratio",
+        "result": "Confirmed; heterogeneous dissipation landscapes allow dimensionless factor to vary widely"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84163-1": {
+    "category": "Statistics/Probability",
+    "task": "Response surface modeling of heat exchanger fouling and corrosion",
+    "key_results": "Full quadratic RSM models fitted with R\u00b2 = 0.997 (Uoverall), R\u00b2 \u2248 1.000 (\u0394P), R\u00b2 = 0.60 (Rf); optimal operating conditions: 51.5 \u00b0C, 5.0 kg/s with composite desirability 0.681",
+    "comments": "Moderate fit for fouling resistance suggests unmodeled heterogeneity; results require plant-data validation despite interpretable directional guidance.",
+    "model_io": [
+      {
+        "model": "Full quadratic response surface models (ANOVA, residual diagnostics)",
+        "inputs": [
+          "inlet temperature (44.9\u2013130.1 \u00b0C)",
+          "mass flow rate (3\u20137 kg/s)",
+          "operating time (8\u20138,759 h)"
+        ],
+        "outputs": [
+          "fouling resistance Rf",
+          "overall heat transfer coefficient Uoverall",
+          "pressure drop \u0394P"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Inlet temperature dominates Rf; flow rate dominates Uoverall",
+        "result": "Confirmed by ANOVA; \u0394P depends on flow rate alone"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84229-0": {
+    "category": "ML Theory",
+    "task": "IMU-based trajectory estimation for dart throwing via machine learning",
+    "key_results": "General model RMSE 5.48 cm vs 12.71 cm (double-integration baseline); personalized model RMSE 1.65 cm; general model outperforms direct-position BiLSTM baseline (5.48 vs 6.23 cm)",
+    "comments": "Incremental position prediction more robust than direct integration of accelerations; participant-averaged gains substantive, but real-world deployment (IMU-only init) unvalidated.",
+    "model_io": [
+      {
+        "model": "Machine learning framework (general/global/personalized) predicting incremental position from IMU data",
+        "inputs": [
+          "IMU acceleration signals (n=1,255 dart throws, 18 participants)",
+          "Qualisys motion capture reference"
+        ],
+        "outputs": [
+          "estimated trajectory",
+          "RMSE vs ground truth"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Predicting incremental position rather than direct integration avoids error accumulation",
+        "result": "Confirmed; general ML RMSE 5.48 cm < baseline 12.71 cm; personalized model achieves 1.65 cm"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84647-0": {
+    "category": "ML Theory",
+    "task": "Dual-stream network (ResNet18 + Swin Transformer V2) for expert color and texture ratings of green jadeite-jade",
+    "key_results": "Pearson r: 0.87 (color), 0.84 (texture); RMSE: 0.98 (color), 0.97 (texture); 1,036 uniquely identified specimens under controlled lighting",
+    "comments": "Feature fusion from ResNet18 + Swin Transformer V2 improves texture prediction; acquisition-condition consistency required for external validation.",
+    "model_io": [
+      {
+        "model": "Dual-stream regression (ResNet18 + Swin Transformer V2 with feature fusion)",
+        "inputs": [
+          "photographs of 1,036 jadeite-jade specimens (controlled illumination)",
+          "expert color/texture ratings"
+        ],
+        "outputs": [
+          "predicted color and texture scores",
+          "Pearson r, RMSE"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Dual-stream feature fusion (CNN + Transformer) predicts expert visual ratings better than single backbone",
+        "result": "Confirmed; color r=0.87, texture r=0.84; feature fusion contributes especially to texture; independent external validation pending"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03658-3": {
+    "category": "Statistics/Probability",
+    "task": "Healthcare cost distribution reconstruction from summary statistics via neural distribution estimation",
+    "key_results": "NDE-MaxEnt reconstructs cost distributions from moments/quartiles/tail landmarks; outperforms Gamma and Log-Linear Quantile Interpolation; tested on schizophrenia and bipolar disorder outpatient data",
+    "comments": "Addresses data privacy by reconstructing distributions from aggregates; maximum entropy incorporation provides principled inference under uncertainty.",
+    "model_io": [
+      {
+        "model": "NDE-MaxEnt (Neural Distribution Estimation\u2013Prior-guided Net + max entropy)",
+        "inputs": [
+          "aggregate summary statistics (moments, quartiles, P95/P99 landmarks)",
+          "historical reference distribution"
+        ],
+        "outputs": [
+          "reconstructed cost probability distribution for Monte Carlo sampling"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Prior-guided neural estimation with max entropy reconstruction recovers empirical cost distributions better than parametric methods when only summary statistics available",
+        "result": "Confirmed on schizophrenia and bipolar disorder datasets using KS, Kuiper, CvM, AD tests"
+      }
+    ]
+  },
+  "nature:10.1038/s42005-026-02974-0": {
+    "category": "ML Theory",
+    "task": "Physics-informed emulation of gravitational-wave spectrum with Transformer (SageNet+)",
+    "key_results": "2000-fold speedup vs numerical integration; <10 ms prediction for 9 cosmological parameters with wide priors; subpercent accuracy on 180,000 test spectra; enabling efficient Bayesian parameter inference",
+    "comments": "Refined preprocessing maximizes physical information; proper metrics for nonuniform sequences; systematic, generalizable framework for sequential-data emulation in physical sciences.",
+    "model_io": [
+      {
+        "model": "SageNet+ (Transformer-based physics-informed emulator)",
+        "inputs": [
+          "9 cosmological parameters (wide priors)",
+          "refined spectral preprocessing"
+        ],
+        "outputs": [
+          "primordial gravitational-wave spectrum",
+          "prediction time <10 ms"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Physics-informed Transformer emulator achieves subpercent accuracy with 2000x speedup for large-scale Bayesian inference",
+        "result": "Confirmed on 180,000 test spectra; enables efficient parameter inference with subpercent accuracy maintained"
+      }
+    ]
+  },
+  "nature:10.1038/s44304-026-00300-w": {
+    "category": "ML Theory",
+    "task": "Transfer learning for storm surge forecasting with short-record adaptation",
+    "key_results": "Adaptation reduced RMSE 3.8\u20136.5%, high-surge RMSE 18.9\u201320.7% across two target years; benefits largest with shorter local records",
+    "comments": "Environmental similarity and tidal/geographic information insufficient for transfer; model-learned relationships drive transferability.",
+    "model_io": [
+      {
+        "model": "Coastal digital twin (long-record local vs direct transfer vs scratch vs adapted)",
+        "inputs": [
+          "observational records (1 year local for adaptation)",
+          "tidal/geographic covariates"
+        ],
+        "outputs": [
+          "surge forecast",
+          "RMSE",
+          "high-surge RMSE"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Transferred models adapted with local observations outperform direct transfer and scratch training",
+        "result": "Confirmed; benefits grow larger for shorter local records"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11366-x": {
+    "category": "Neural Circuits",
+    "task": "Relate single-neuron morphology and projections to mesoscale circuit organization",
+    "key_results": "Refined brain region boundaries; revealed subnetwork structure within mesoscale circuits; quantified selective projection motifs instantiating long-range integration",
+    "comments": "Bridges classical neuroanatomy with modern molecular approaches, suggesting future work should integrate synaptic-level mapping, periphery, and lifespan variation.",
+    "model_io": [
+      {
+        "model": "Mouse brain with 100,000+ single-neuron reconstructions",
+        "inputs": [
+          "axonal reconstructions",
+          "dendritic reconstructions",
+          "dense tracer data",
+          "transcriptomic atlases"
+        ],
+        "outputs": [
+          "mesoscale connectivity patterns",
+          "projection motifs",
+          "circuit organizational principles"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41586-026-11381-y": {
+    "category": "Neural Circuits",
+    "task": "Map comprehensive mouse brain circuit architecture with cell-type specificity",
+    "key_results": "Complete mouse brain mapping including projection patterns, >100,000 single-neuron reconstructions, cell-type-resolved connectivity; free public datasets released",
+    "comments": "Represents a major integrative effort consolidating multiple complementary mapping modalities; datasets will serve as essential reference for circuit neuroscience.",
+    "model_io": [
+      {
+        "model": "Mouse brain tissue (whole organ)",
+        "inputs": [
+          "projection tracers",
+          "morphological reconstructions",
+          "single-cell transcriptomics"
+        ],
+        "outputs": [
+          "projection maps",
+          "soma distributions",
+          "axonal/dendritic morphologies",
+          "cell-type identity",
+          "circuit connectivity"
+        ]
+      }
+    ],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41586-026-11394-7": {
+    "category": "Neurodegeneration",
+    "task": "Identify TDP-43 splicing dysfunction mechanism linking ALS, FTD, and AD",
+    "key_results": "TDP-43 drives elongated APP isoforms across ALS/FTD and AD; cytoplasmic TDP-43 sequesters splicing factors; mis-splicing signature conserved across diseases",
+    "comments": "Demonstrates cytoplasmic gain-of-function rather than purely nuclear loss-of-function, potentially unifying mechanistic understanding across three major neurodegenerative diseases.",
+    "model_io": [
+      {
+        "model": "AD, ALS/FTD-TDP, LATE patient tissue",
+        "inputs": [
+          "TDP-43 pathology",
+          "pTDP-43",
+          "mRNA splice variants"
+        ],
+        "outputs": [
+          "APP isoforms",
+          "STMN2 mis-splicing",
+          "amyloid-\u03b2 burden"
+        ]
+      },
+      {
+        "model": "Cell culture with TDP-43 manipulation",
+        "inputs": [
+          "TDP-43 knockdown",
+          "RNA-binding protein knockdown"
+        ],
+        "outputs": [
+          "disease-relevant splicing changes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "TDP-43 pathology causes disease-relevant splicing abnormalities via cytoplasmic gain of function",
+        "result": "Confirmed\u2014cytoplasmic TDP-43 sequesters splicing factors and drives mis-splicing"
+      },
+      {
+        "hypothesis": "APP isoform imbalance mediates TDP-43 pathology association with amyloid-\u03b2 burden",
+        "result": "Supported\u2014APP isoform imbalance correlates with and partially mediates this association"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11432-4": {
+    "category": "Cognition/Behavior",
+    "task": "Identify how FOS binding site evolution shapes human activity-dependent gene programs",
+    "key_results": "3,467 (54%) human FOS binding sites differ from chimpanzees; single nucleotide variants in FOS motifs create/destroy binding sites; disrupting human-biased FOS enhancers diminishes gene expression and alters neuronal firing dynamics",
+    "comments": "Elegant experimental design using tetraploid hybrid neurons isolates DNA sequence effects on gene regulation; suggests FOS motif evolution is a major mechanism for human-specific brain plasticity.",
+    "model_io": [
+      {
+        "model": "Human-chimpanzee tetraploid neurons",
+        "inputs": [
+          "species DNA sequences",
+          "neuronal activity/stimulation"
+        ],
+        "outputs": [
+          "activity-dependent gene expression",
+          "FOS binding patterns",
+          "neuronal firing dynamics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "FOS binding site sequences diverge between humans and chimpanzees and regulate species-biased activity-dependent genes",
+        "result": "Confirmed\u201454% of FOS sites differ; species-biased genes have altered FOS binding"
+      },
+      {
+        "hypothesis": "Single nucleotide variants in FOS motifs alter transcription factor binding sufficiently to change gene expression",
+        "result": "Confirmed\u2014individual human-biased FOS enhancer disruption diminishes nearby gene expression and alters firing dynamics"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11434-2": {
+    "category": "Development",
+    "task": "Co-profile transcriptome and translatome during brain ageing to identify translational regulatory shifts",
+    "key_results": "Translatome more perturbed than transcriptome with age, especially in neurons; decreased translation in cellular processes and increased signal recognition particles in aged somata; genes like Sox4, Ilf3 show substantial translational remodeling",
+    "comments": "Novel spatial multi-omics approach reveals translational changes may be more relevant to ageing than transcriptional changes alone, warranting further investigation of translation efficiency dynamics.",
+    "model_io": [
+      {
+        "model": "qRIBOmap platform on mouse brain tissue",
+        "inputs": [
+          "mRNA transcripts",
+          "80S ribosome complexes",
+          "competitive probes",
+          "tissue sections"
+        ],
+        "outputs": [
+          "transcriptome abundance (2,043 genes)",
+          "translatome abundance",
+          "translation efficiency per cell",
+          "age-related perturbations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Transcriptome and translatome respond equivalently to ageing",
+        "result": "Refuted\u2014translatome exhibits stronger age-associated perturbation than transcriptome"
+      },
+      {
+        "hypothesis": "Age-related changes affect synaptic function and immune pathways",
+        "result": "Confirmed\u2014identified substantial translational remodeling in synaptic and immune response pathways"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80296-z": {
+    "category": "Condensed Matter",
+    "task": "Atomic-scale imaging of oxygen-mediated nonpolar-to-polar phase transition in ZrO\u2082 via ptychography",
+    "key_results": "Sub-0.2-\u00c5 resolution reveals oxygen vacancy accumulation (~0.2 per unit cell) in ~1 nm interfacial region; 'shift-then-separate' oxygen displacement pathway identified; Vo-mediated kinetic mechanism lowers local barrier for polar ordering",
+    "comments": "First direct observation of oxygen dynamics driving ferroelectric symmetry breaking; mechanism may generalize to other defect-mediated phase transitions.",
+    "model_io": [
+      {
+        "model": "Deep sub-\u00e5ngstr\u00f6m multislice electron ptychography on ZrO\u2082 thin films",
+        "inputs": [
+          "electron beam",
+          "sample with N-P interface"
+        ],
+        "outputs": [
+          "atom-resolved structure",
+          "oxygen vacancy distribution",
+          "displacement field",
+          "phase evolution map"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Oxygen vacancies accumulate at interface and facilitate polar ordering via displacement mechanism",
+        "result": "Confirmed: ptychography directly resolves shift-then-separate pathway and Vo-mediated energy lowering"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80403-0": {
+    "category": "Applied Physics",
+    "task": "Bioinspired energy-efficient membrane modules via fish-school geometry and vortex synergy optimization",
+    "key_results": "Energy consumption reduction up to 59.5%; separation factor enhancement 10.3%; fouling suppression vs traditional disk arrays; identifies Vortex Synergy Principle (delayed boundary-layer separation + vortex capture coupling drag reduction with mixing enhancement)",
+    "comments": "Compelling bio-design demonstration; mechanism generalization to reactors and mixers requires systematic validation under varied operating conditions.",
+    "model_io": [
+      {
+        "model": "Bio-Design Intelligence (BDI) pipeline: biomimetic fish-tail design + CFD + machine-learning optimization",
+        "inputs": [
+          "flow rate",
+          "membrane specification",
+          "geometric parameters (tail curvature, spacing)"
+        ],
+        "outputs": [
+          "vortex structure maps",
+          "drag force",
+          "mass transfer flux",
+          "separation efficiency",
+          "energy consumption"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Fish-tail geometry with vortex capture couples drag reduction and mixing enhancement via boundary-layer separation delay",
+        "result": "Confirmed: optimized arrays achieve 59.5% energy reduction and 10.3% separation enhancement on disk-tube modules"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-80548-y": {
+    "category": "Optics/Photonics",
+    "task": "Noise characterization and design optimization for analog programmable-photonic computation systems",
+    "key_results": "Noise framework using generalized Bloch sphere (GBS) representation; identifies dominant noise sources in silicon PIP circuits via noise maps; quantitative design criteria for noise-adapted analog constellations; analytical predictions validated numerically and experimentally",
+    "comments": "Rigorous noise treatment essential for scaling optical analog computing; practical scalability to complex algorithms requires further exploration.",
+    "model_io": [
+      {
+        "model": "Silicon programmable integrated photonics (PIP) with anbit implementation and opto-electrical readout",
+        "inputs": [
+          "coherent optical superposition (anbits)",
+          "random photocurrent fluctuations",
+          "PIP circuit noise sources"
+        ],
+        "outputs": [
+          "noise statistics on GBS",
+          "noise maps per source",
+          "design criteria for noise-adapted constellations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Geometric GBS projection of photocurrent noise enables identification of dominant noise sources",
+        "result": "Confirmed: analytical predictions match numerical simulations and fabricated chip measurements"
+      }
+    ]
+  },
+  "nature:10.1038/s41526-026-00666-1": {
+    "category": "Mathematical Physics",
+    "task": "Time-dependent Casimir interaction under non-adiabatic conditions and applications to nanoscale devices",
+    "key_results": "Phenomenological relaxation model describes force recovery on characteristic timescale following perturbation; consistent with equilibrium QED while extending to driven systems; order-of-magnitude estimates define force (pN) and frequency (kHz\u2013MHz) scales; detectability depends on material, geometry, relaxation time, noise",
+    "comments": "Theoretical framework for non-equilibrium vacuum phenomena; direct experimental validation of claimed time-dependent effects still lacking.",
+    "model_io": [
+      {
+        "model": "Phenomenological relaxation model of Casimir force with non-adiabatic perturbations",
+        "inputs": [
+          "acceleration profile",
+          "time-dependent boundary conditions",
+          "material and geometry parameters"
+        ],
+        "outputs": [
+          "time-dependent Casimir force",
+          "relaxation timescale",
+          "detectability threshold"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Casimir force exhibits time-dependent response under non-adiabatic conditions via vacuum relaxation mechanism",
+        "result": "Hypothesis plausible; experimental validation required to establish physical reality of effect"
+      }
+    ]
+  },
+  "nature:10.1038/s41565-026-02317-8": {
+    "category": "Mathematical Physics",
+    "task": "Matrix-oriented framework for QFT-based quantum arithmetic circuits with graphical and tensor-product foundations",
+    "key_results": "Graphical construction method for QFT/IQFT matrices via unit-circle phase evolution; tensor-product derivations for different qubit layouts (top-down, bottom-up); modular and full arithmetic in Fourier basis avoiding explicit carry propagation; detailed 2\u20133 qubit implementations",
+    "comments": "Comprehensive pedagogical and practical framework; computational complexity comparison with conventional binary arithmetic not provided.",
+    "model_io": [
+      {
+        "model": "Quantum circuit ansatz for QFT and IQFT with controlled phase rotations in Fourier basis",
+        "inputs": [
+          "n-qubit binary strings",
+          "qubit layout specification"
+        ],
+        "outputs": [
+          "QFT/IQFT matrix representations",
+          "arithmetic operation (addition/multiplication) results",
+          "phase-rotation sequences"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "QFT-based arithmetic eliminates carry propagation and operates directly in Fourier basis via controlled phases",
+        "result": "Confirmed: matrix formalism demonstrates modular and full arithmetic without explicit carry logic"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11367-w": {
+    "category": "Condensed Matter",
+    "task": "Near-room-temperature superconductivity in pressurized La\u2013Sc hydride via focused-ion-beam synthesis and microstructured precursors",
+    "key_results": "Superconducting onset Tc 258\u2013267 K, zero-resistance Tc up to 243 K at 240\u2013260 GPa; zero resistance persists to 2 K over >280 days; vortex pinning (hysteretic magnetoresistance) confirms type-II superconductivity; possible Josephson interference effects observed",
+    "comments": "Reproducible near-room-temperature superconductivity in hydride confirmed; path to ambient-pressure room-temperature superconductor remains unclear.",
+    "model_io": [
+      {
+        "model": "Diamond anvil cell with laser heating for La\u2013Sc hydride synthesis; electrical transport and magnetic susceptibility measurements",
+        "inputs": [
+          "LaSc2 precursor (FIB-fabricated microstructure)",
+          "ammonia borane",
+          "240\u2013260 GPa pressure"
+        ],
+        "outputs": [
+          "resistance vs temperature",
+          "magnetoresistance curves",
+          "critical field",
+          "superconducting transition temperatures"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "La\u2013Sc hydride (LaSc2H24) exhibits superconductivity with onset Tc>270 K via phonon-mediated pairing at high pressure",
+        "result": "Confirmed: 14 independent samples show reproducible Tc 258\u2013267 K onset; type-II vortex pinning signature verified"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11382-x": {
+    "category": "Condensed Matter",
+    "task": "Atomic-scale imaging of spin-lattice, spin-scattering, spin-momentum, and spin-stripe locking in d-wave altermagnet RbV\u2082Se\u2082O",
+    "key_results": "Direct visualization of d-wave spin texture at sublattice level using spin-polarized STM; long-period stripe spin density wave with alternating spin contrast; spin-dependent quasiparticle interference exhibits pronounced modulations locked to stripe pattern",
+    "comments": "First atomic-scale evidence of multiple interlocked spin textures in altermagnets; mechanism coupling stripe order to spin scattering merits theoretical investigation.",
+    "model_io": [
+      {
+        "model": "Spin-polarized STM + quasiparticle interference mapping at sublattice resolution",
+        "inputs": [
+          "RbV\u2082Se\u2082O sample",
+          "spin-polarized probe tip",
+          "field tuning"
+        ],
+        "outputs": [
+          "real-space spin texture",
+          "stripe modulation pattern",
+          "quasiparticle scattering patterns"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "d-wave spin texture at sublattice level reflects spin-lattice locking in altermagnet",
+        "result": "Confirmed: alternating spin contrast in stripe pattern and spin-dependent QPI signature establish quadruple spin-texture locking"
+      }
+    ]
+  },
+  "nature:10.1038/s41586-026-11438-y": {
+    "category": "Condensed Matter",
+    "task": "Structure determination of beam-sensitive low-symmetry compounds via precession serial electron diffraction at room temperature",
+    "key_results": "Precession SerialED enables structure refinement of monoclinic and lower-symmetry materials at room temperature; improved reflection intensity quality avoids beam-damage averaging; successful application to inorganic and organic materials without advanced rescaling algorithms",
+    "comments": "Practical SerialED enhancement for fragile materials; broader comparison with 3DED and SerialXRD scalability not addressed.",
+    "model_io": [
+      {
+        "model": "Precession electron diffraction (SerialED) in TEM with single diffraction frame per crystal",
+        "inputs": [
+          "beam-sensitive sample crystals",
+          "precession angle/frequency",
+          "room-temperature environment"
+        ],
+        "outputs": [
+          "reflection intensity maps",
+          "unit cell parameters",
+          "atomic structure solution"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Precessing electron beam improves reflection intensity quality enabling structure determination of low-symmetry compounds without beam damage",
+        "result": "Confirmed: monoclinic and lower-symmetry structures solved at room temperature; no advanced intensity rescaling needed"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-79863-7": {
+    "category": "Optics/Photonics",
+    "task": "Single-photon detection using epitaxial NbN(111) superconducting microstrip arrays for large-active-area devices",
+    "key_results": "Single-photon response at 1550 nm observed for strip widths 3\u201312 \u03bcm at 2.4 K; magnetic penetration depth comparable to polycrystalline NbN despite higher Tc; ~2\u00d7 larger penetration depth than epitaxial NbN(100)",
+    "comments": "Demonstrates feasibility of epitaxial NbN(111) for scalable detectors; thermal and device-integration challenges for practical large-area implementations remain.",
+    "model_io": [
+      {
+        "model": "Superconducting microstrip detector array: epitaxial NbN(111) on AlN on sapphire",
+        "inputs": [
+          "infrared photons (1550 nm)",
+          "cryogenic temperature (2.4 K)"
+        ],
+        "outputs": [
+          "single-photon pulses",
+          "superconducting transition temperature",
+          "magnetic penetration depth",
+          "depairing current density"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Epitaxial NbN(111) maintains single-photon sensitivity while enabling larger active areas than polycrystalline films",
+        "result": "Confirmed: devices fabricated with widths up to 12 \u03bcm show single-photon response; scaling potential demonstrated"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-81125-5": {
+    "category": "Optics/Photonics",
+    "task": "Broadband dual-polarized magneto-electric dipole array antenna for 6G IBFD-MIMO with high isolation and wide-angle beam scanning",
+    "key_results": "Operating bandwidth 7\u201310 GHz (35.3%); isolation >40 dB (dual-pol), >20 dB (co-pol); beam scanning \u00b150\u00b0 (7.1 GHz), \u00b140\u00b0 (9.8 GHz); envelope correlation coefficient <0.003, diversity gain ~10, channel capacity loss <0.4 bits/s/Hz",
+    "comments": "Practical multi-port antenna meeting 6G IBFD requirements; integration complexity and thermal management in densely packed arrays may limit scalability.",
+    "model_io": [
+      {
+        "model": "Two-layer SIW differential feeding with notched baffle and bridge structure for ME dipole 1\u00d74 array",
+        "inputs": [
+          "RF input at 7\u201310 GHz",
+          "polarization control signals"
+        ],
+        "outputs": [
+          "radiation pattern",
+          "reflection coefficient",
+          "isolation",
+          "MIMO correlation metrics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Bridge structure between adjacent baffles suppresses mutual coupling and enables wide-angle scanning",
+        "result": "Confirmed: measured isolation >20 dB co-pol and beam scanning \u00b150\u00b0 achieved"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82351-7": {
+    "category": "Astrophysics/Cosmology",
+    "task": "PET imaging exploiting quantum entanglement of annihilation quanta via Compton polarimetry",
+    "key_results": "Single-pixel events: 2.5\u00b10.1 mm spatial resolution (68Ge, 45 MBq); polarization-correlated Compton events: 3.6\u20134.9 mm resolution; 20% higher signal-to-random ratio for correlated events; first NEMA NU-4 phantom imaging combining both event types; estimated 10% sensitivity increase preserving image quality",
+    "comments": "Novel exploitation of quantum correlations in PET; practical clinical translation requires improved detector efficiency and reduced event loss rate.",
+    "model_io": [
+      {
+        "model": "PET demonstrator with single-layer scintillator polarimeters measuring Compton-scattered annihilation quanta",
+        "inputs": [
+          "68Ge or 68Ga source",
+          "line sources and NEMA phantom"
+        ],
+        "outputs": [
+          "spatial resolution maps",
+          "signal-to-background ratio",
+          "image quality metrics (contrast, noise)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Polarization-correlated Compton events improve signal-to-background while maintaining spatial resolution >3 mm",
+        "result": "Confirmed: 20% higher average signal-to-random and up to 10% sensitivity gain in phantom imaging"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83062-9": {
+    "category": "Optics/Photonics",
+    "task": "AI-designed plasmonic metasurface biosensor with graphene tuning via deep neural networks",
+    "key_results": "Sensitivity 791.6 nm/RIU for Al-Si structure; forward DNN predicts optical response from geometry; inverse DNN determines geometry from target response; transfer learning reduces data requirements for graphene-enhanced designs",
+    "comments": "DNN acceleration promising but experimental validation of predicted sensor performance on real fabricated devices not yet demonstrated.",
+    "model_io": [
+      {
+        "model": "FDTD electromagnetic simulator + forward/inverse DNNs + transfer learning pipeline",
+        "inputs": [
+          "structural parameters (materials, geometry, graphene chemical potential)",
+          "target optical response"
+        ],
+        "outputs": [
+          "absorption spectrum",
+          "sensitivity",
+          "optimized design parameters"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Transfer learning adapts pre-trained forward model to graphene structures with minimal new data",
+        "result": "Confirmed: reduced computational cost and dataset size while maintaining prediction accuracy"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84023-y": {
+    "category": "Condensed Matter",
+    "task": "Room-temperature superconductivity in pressurized La\u2013Sc\u2013H with Tc>270 K via high-pressure synthesis and synchrotron characterization",
+    "key_results": "Superconductivity onset Tc 270+ K at 195\u2013268 GPa; zero-resistance Tc 262 K (cool) / 287 K (warm); hexagonal LaSc2H24 structure confirmed by X-ray diffraction; reproducibility across 14 independent samples; suggests phonon-mediated pairing in light-element hydrides",
+    "comments": "Landmark result claiming record-high superconductivity; high-pressure synthesis reproducibility encouraging but ambient-pressure realization remains distant.",
+    "model_io": [
+      {
+        "model": "Laser-heated diamond anvil cell synthesis of La\u2013Sc\u2013H from La\u2013Sc alloy and ammonia borane",
+        "inputs": [
+          "La\u2013Sc alloy",
+          "ammonia borane",
+          "195\u2013268 GPa pressure",
+          "laser heating"
+        ],
+        "outputs": [
+          "LaSc2H24 crystal structure",
+          "resistance vs temperature curves",
+          "critical field vs temperature",
+          "X-ray diffraction patterns"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LaSc2H24 exhibits phonon-mediated superconductivity with Tc>270 K under high pressure",
+        "result": "Confirmed: 14 samples show reproducible onset Tc 270+ K; synchrotron X-ray confirms hexagonal stoichiometry"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84047-4": {
+    "category": "Optics/Photonics",
+    "task": "Modal separation analysis in bent and straight trench-assisted ring-core fibers across 1530\u20131625 nm",
+    "key_results": "Trench increases minimum LP\u2080\u2081-LP\u2081\u2081 separation by 0.63% at 1550 nm; LP\u2081\u2081 power overlap in annulus 0.599\u20130.604% (trench) vs 0.241% for HE\u2081\u2081; bend-induced separation rise 32.6\u201338.6% at 3 mm bend; crosstalk predictions require coupling coefficient model",
+    "comments": "Detailed modal characterization limited to phase-mismatch analysis; crosstalk and coupling coefficient calculations remain incomplete.",
+    "model_io": [
+      {
+        "model": "Full-vector modal solver for depressed-index ring-core fiber (straight and bent at 3 mm radius)",
+        "inputs": [
+          "fiber geometry",
+          "bend radius",
+          "wavelength (1530\u20131625 nm)"
+        ],
+        "outputs": [
+          "eigenvalues (phase constants)",
+          "mode field distributions",
+          "modal overlap integrals",
+          "power distribution in annulus"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Trench depressed-index annulus increases LP\u2080\u2081-LP\u2081\u2081 separation while increasing LP\u2081\u2081 annulus overlap",
+        "result": "Partially confirmed: separation increased but overlap increase unclear; crosstalk prediction hindered by unresolved bend-mode assignment"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84113-x": {
+    "category": "Condensed Matter",
+    "task": "Comparative XPS analysis of epoxide depletion in graphene oxide under soft X-ray and electron irradiation",
+    "key_results": "Preferential epoxide reduction with graphitic carbon increase; characteristic dose 140\u00b110 MGy (Mg K\u03b1) vs 2310\u00b1235 MGy (500 eV electrons); dose-dependent saturation curves follow exponential model; intrinsic chemical efficiency comparison inconclusive due to dose-model dependence",
+    "comments": "Rigorous dose analysis reveals model-dependent interpretation issues; true dose-rate independence and intrinsic efficiency require independent measurement approach.",
+    "model_io": [
+      {
+        "model": "XPS depth profiling of GO sheets under Mg K\u03b1 X-rays and 500 eV electron irradiation",
+        "inputs": [
+          "GO sample",
+          "cumulative irradiation dose (model-dependent)",
+          "exposure time"
+        ],
+        "outputs": [
+          "C 1s and O 1s spectra",
+          "epoxide component fraction",
+          "graphitic carbon fraction",
+          "saturation dose values"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Epoxide depletion saturates exponentially with absorbed dose for both irradiation sources",
+        "result": "Confirmed: both sources exhibit saturation behavior; characteristic doses differ 16-fold (Mg K\u03b1 faster at fixed time)"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84499-8": {
+    "category": "Condensed Matter",
+    "task": "Mechanotransduction regulation via oxidation-induced talin dissociation and focal adhesion modulation",
+    "key_results": "Methionine-to-methionine-sulfone oxidation in talin R3 domain triggers rapid vinculin dissociation; reduced focal adhesion size and cellular traction forces; impaired YAP1 nuclear accumulation indicating mechanotransduction suppression; single-molecule magnetic tweezers enable spatiotemporal control",
+    "comments": "Elegant multiscale mechanobiology study linking chemistry to cell function; broader oxidative stress conditions and therapeutic implications warrant investigation.",
+    "model_io": [
+      {
+        "model": "Single-molecule magnetic tweezers with UV-induced oxidation on talin-vinculin complex",
+        "inputs": [
+          "full-length talin",
+          "vinculin protein",
+          "UV irradiation",
+          "applied force"
+        ],
+        "outputs": [
+          "unfolding force profile",
+          "vinculin binding lifetime",
+          "oxidation-induced dissociation kinetics"
+        ]
+      },
+      {
+        "model": "Fibroblast cell culture with oxidative perturbation readout",
+        "inputs": [
+          "oxidative stress conditions",
+          "focal adhesion markers",
+          "cytoskeletal tension"
+        ],
+        "outputs": [
+          "focal adhesion size",
+          "traction force maps",
+          "YAP1 nuclear localization"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Methionine oxidation in talin R3 reduces mechanical stability and vinculin binding affinity",
+        "result": "Confirmed: single-molecule studies show rapid dissociation; cellular assays verify reduced adhesion and mechanotransduction"
+      }
+    ]
+  },
+  "nature:10.1038/s42005-026-02987-9": {
+    "category": "Condensed Matter",
+    "task": "Magnon spin transport in spiral antiferromagnets via chiral excitations",
+    "key_results": "Long-range spin-superfluid transport enabled by chiral magnon-induced collective magnetic texture rotation; Dzyaloshinskii-Moriya interaction allows nonmonotonic tuning of transport efficiency",
+    "comments": "Theoretical prediction of spin superfluidity in noncollinear magnets; experimental validation of proposed mechanism remains outstanding.",
+    "model_io": [
+      {
+        "model": "Ferrimagnet/spiral-antiferromagnet heterostructure with Dzyaloshinskii-Moriya interaction",
+        "inputs": [
+          "chiral magnons",
+          "spin current"
+        ],
+        "outputs": [
+          "collective magnetic texture rotation",
+          "spin accumulation profile",
+          "spatial attenuation of spin current"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Chiral magnon injection induces slow rotation of magnetic spiral locked to magnon handedness",
+        "result": "Confirmed by current-phase relation and uniform spin accumulation across antiferromagnet"
+      }
+    ]
+  },
+  "nature:10.1038/s41467-026-79676-2": {
+    "category": "Evolutionary Dynamics",
+    "task": "Develop theory and algorithms for identifying and characterizing ghost attractors driving long transients",
+    "key_results": "Formal definition of ghosts in higher-dimensional center manifolds; algorithms identify bifurcations involving ghosts; application to ecology, neuroscience, and climate tipping dynamics",
+    "comments": "Addresses an underexplored theoretical gap in transient dynamics, though practical utility depends on computational scalability to high-dimensional biological systems.",
+    "model_io": [
+      {
+        "model": "Ghost attractor identification framework",
+        "inputs": [
+          "dynamical system parameters",
+          "center manifold structure",
+          "bifurcation diagrams"
+        ],
+        "outputs": [
+          "ghost attractor locations",
+          "transient duration estimates",
+          "bifurcation characteristics"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Ghost attractors are a primary cause of long transients in ecological, neuronal, and climate systems",
+        "result": "Formal algorithms characterize ghosts and reveal new bifurcation phenomena and tipping dynamics across living and climate models"
+      }
+    ]
+  },
+  "nature:10.1038/s41564-026-02553-7": {
+    "category": "Metabolic Networks",
+    "task": "Characterize metabolic interactions and evolutionary position of an algicidal ectosymbiont bacterium",
+    "key_results": "Ca. Ectophaeorickettsia switches from de novo biosynthesis to catabolism upon diatom killing; siphons photosynthetically fixed carbon and recently assimilated nitrogen; represents intermediate evolutionary step between free-living and obligate parasitic Rickettsiales",
+    "comments": "Integrative multi-omic study elegantly traces metabolic mode-switching, though the selective advantage and broader biogeochemical impact remain speculative.",
+    "model_io": [
+      {
+        "model": "Metabolic reconstruction + constraint-based modeling",
+        "inputs": [
+          "diatom transcriptomics",
+          "bacterial genomics",
+          "NanoSIMS isotope tracing",
+          "single-cell imaging"
+        ],
+        "outputs": [
+          "metabolic flux predictions",
+          "algicidal activity",
+          "carbon/nitrogen siphoning rates",
+          "evolutionary placement"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Ca. Ectophaeorickettsia exhibits dual-phase metabolism: biosynthesis while surface-attached, catabolism after diatom killing",
+        "result": "Transcriptomics and NanoSIMS confirm switch from de novo synthesis to consumption of diatom photosynthates and nitrogen"
+      }
+    ]
   }
 }
