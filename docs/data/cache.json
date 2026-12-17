@@ -819008,5 +819008,330 @@
       }
     ],
     "hypotheses": []
+  },
+  "hf:2612.25636": {
+    "category": "Agents/RL",
+    "task": "Post-training enterprise agents for workflow automation and customer service",
+    "key_results": "Outperforms peer-sized and larger open-weight models on workflow automation, enterprise operations, and customer service benchmarks; trained on ~12,500 GPU-hours",
+    "comments": "Practical enterprise-focused approach using synthetic task generation, though limited details on specific benchmark improvements are provided in abstract.",
+    "model_io": [
+      {
+        "model": "Apriel Agent (Gemma-26B-A4B-it post-trained)",
+        "inputs": [
+          "enterprise task descriptions",
+          "customer service queries",
+          "workflow specifications"
+        ],
+        "outputs": [
+          "agent actions",
+          "customer responses",
+          "automation decisions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Staged training with difficulty-controlled synthetic tasks maximizes learning signals for enterprise agents",
+        "result": "Apriel outperforms baseline Gemma and larger models on enterprise benchmarks"
+      }
+    ]
+  },
+  "hf:2612.25388": {
+    "category": "Vision",
+    "task": "Efficient image generation with magnitude-normalized discriminators",
+    "key_results": "FID 2.12 (17M params), 1.60 (61M), 1.52 (131M) on ImageNet-256; 10x fewer parameters than StyleGAN-XL for similar FID",
+    "comments": "Identifies a concrete discriminator pathology (activation magnitude growth) and shows this is a key efficiency bottleneck in GANs that prior work missed.",
+    "model_io": [
+      {
+        "model": "R3GAN2 (magnitude-preserving GAN)",
+        "inputs": [
+          "random noise",
+          "class labels (conditional)"
+        ],
+        "outputs": [
+          "generated images"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Discriminator activation magnitude growth without improved representation contributes to FID plateau",
+        "result": "Magnitude-preserving discriminator redesign achieves SOTA FID/parameter efficiency"
+      },
+      {
+        "hypothesis": "Pretrained discriminator features are unnecessary for efficient generation",
+        "result": "Training all models from scratch achieves competitive FIDs"
+      }
+    ]
+  },
+  "hf:2612.15943": {
+    "category": "Vision",
+    "task": "Latent reasoning distillation for long-horizon visual puzzle solving",
+    "key_results": "60% success on hard unseen puzzles with 10 latents/move vs 49% action-only and 32% text reasoning; memory improves performance from 34% to 72% on memory puzzles",
+    "comments": "Clever use of privileged information (solver plans) during training to guide latent bottleneck\u2014efficiency comes from structured lookahead rather than free-form reasoning tokens.",
+    "model_io": [
+      {
+        "model": "PLAR (Qwen3-VL-4B with latent bottleneck)",
+        "inputs": [
+          "visual puzzle frames",
+          "board state (privileged at train-time)"
+        ],
+        "outputs": [
+          "latent vectors (10 per move)",
+          "action decisions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Distilling optimal solver plans into latent multi-step lookahead improves generalization to harder puzzles",
+        "result": "PLAR reaches 60% on unseen hard puzzles vs 49% for action-only baseline"
+      },
+      {
+        "hypothesis": "Latent bottleneck forces action dependency on reasoning steps",
+        "result": "Attention mask enabling action-to-latent routing is critical for performance gains"
+      }
+    ]
+  },
+  "hf:2612.24873": {
+    "category": "Medical",
+    "task": "Continual improvement of biomedical AI agents through external memory without retraining",
+    "key_results": "Claude Opus 5.5 on BioMysteryBench: 85.6% (vs 83.7% best prior); DeepSeek V4.1 Flash: 76.7% (vs 67.8% baseline); learned principles improve analysis of unseen Crohn's disease data with expert preference",
+    "comments": "Addresses realistic challenge of delayed/noisy feedback in biomedical research by distilling readable principles from agent experience without ground truth labels.",
+    "model_io": [
+      {
+        "model": "DiME (external memory + fixed LLM agent)",
+        "inputs": [
+          "bioinformatics problem descriptions",
+          "prior agent attempts",
+          "LLM scoring of attempts"
+        ],
+        "outputs": [
+          "human-readable methodology principles",
+          "refined agent actions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Distilling well-supported experience into readable principles enables fixed agents to improve without retraining",
+        "result": "DiME improves Claude Opus to 85.6% and DeepSeek to 76.7% on BioMysteryBench"
+      },
+      {
+        "hypothesis": "Memory principles transfer between different agent models",
+        "result": "Gains hold on six additional benchmarks and transfer between Claude and DeepSeek"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83421-6": {
+    "category": "Development",
+    "task": "Compare iPSC-derived MSC differentiation strategies and assess functional quality",
+    "key_results": "iMSC_1 and iMSC_3 showed strong osteogenic potential and low senescence markers comparable to primary JPCs; iMSC_2 exhibited reduced differentiation capacity and increased P21 expression despite similar surface marker profile",
+    "comments": "Important demonstration that surface marker analysis is insufficient for MSC quality assessment; would benefit from functional studies on inflammatory properties and in vivo regenerative capacity.",
+    "model_io": [
+      {
+        "model": "iPSC-derived MSCs generated by three distinct protocols plus donor-matched primary jaw periosteum MSCs",
+        "inputs": [
+          "Three differentiation protocols: embryoid body formation (iMSC_1), direct plating (iMSC_2), cell aggregates with TGF-\u03b2 inhibitor SB431542 (iMSC_3)"
+        ],
+        "outputs": [
+          "Surface marker expression (CD73, CD90, CD105)",
+          "Multilineage differentiation potential",
+          "Proliferative capacity",
+          "Senescence-associated markers (P21, P16)",
+          "Morphology"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Differentiation strategy determines functional properties of iMSCs despite similar surface marker profiles",
+        "result": "iMSC_1 and iMSC_3 showed comparable osteogenic potential and low senescence; iMSC_2 showed limited differentiation and increased P21"
+      },
+      {
+        "hypothesis": "Surface marker expression alone is insufficient to predict iMSC functional competence",
+        "result": "All iMSC populations expressed CD73, CD90, CD105 at high levels, yet exhibited substantial functional differences"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-82497-4": {
+    "category": "Genomics",
+    "task": "Characterize cytogenotoxicity of \u03b2-cyfluthrin in plant cells",
+    "key_results": "\u03b2-cyfluthrin caused dose-dependent root inhibition, chromosomal aberrations, DNA strand breaks, and genomic instability; molecular docking predicts \u03b1/\u03b2-tubulin binding similar to colchicine",
+    "comments": "Multi-scale approach (cellular, molecular, computational) strengthens conclusions; tubulin-binding mechanism plausible but requires direct biochemical validation.",
+    "model_io": [
+      {
+        "model": "Cytogenetic and molecular assays",
+        "inputs": [
+          "\u03b2-cyfluthrin exposure",
+          "Allium cepa root cells"
+        ],
+        "outputs": [
+          "mitotic index",
+          "chromosomal aberrations",
+          "DNA damage",
+          "genomic polymorphism"
+        ]
+      },
+      {
+        "model": "Molecular docking",
+        "inputs": [
+          "cis/trans \u03b2-cyfluthrin",
+          "\u03b1/\u03b2-tubulin",
+          "DNA"
+        ],
+        "outputs": [
+          "docking scores",
+          "binding configurations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "\u03b2-cyfluthrin disrupts tubulin polymerization similar to colchicine",
+        "result": "Docking scores close to colchicine; qualitative support for tubulin-binding mechanism"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-83135-9": {
+    "category": "Statistical Methods",
+    "task": "Model hypertension care continuum using machine learning and interpretability",
+    "key_results": "Weighted prevalence 20.47%; awareness 54.30%, treatment 44.57%, control 19.29%; logistic regression matched or outperformed ML (AUC 0.78 for prevalence); SHAP identified age, BMI as key predictors",
+    "comments": "Limited discrimination for awareness/treatment/control (AUC 0.58\u20130.64) suggests behavioral/clinical predictors missing; interpretability via SHAP more valuable than complex models here.",
+    "model_io": [
+      {
+        "model": "Logistic regression + six ML algorithms + SHAP interpretation",
+        "inputs": [
+          "blood pressure",
+          "age",
+          "BMI",
+          "diabetes",
+          "education",
+          "wealth",
+          "division"
+        ],
+        "outputs": [
+          "hypertension stage predictions",
+          "feature importance"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Advanced ML algorithms outperform logistic regression for hypertension stage prediction",
+        "result": "Logistic regression performed comparably; little practical advantage from complex models"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84225-4": {
+    "category": "Other",
+    "task": "Object detection in human-robot interaction via multimodal attention fusion",
+    "key_results": "ODE-3D dataset includes 3D object positions from gaze, head pose, and pointing; model demonstrates feasibility of target object determination; real-time proof-of-concept achieved; validation in real-world environments remains future work",
+    "comments": "Dataset contribution valuable for HRI research; multimodal fusion strategy practical but evaluation limited to controlled setting.",
+    "model_io": [
+      {
+        "model": "Machine learning fusion of gaze, head pose, pointing",
+        "inputs": [
+          "gaze direction",
+          "head pose",
+          "pointing gestures",
+          "RGB images"
+        ],
+        "outputs": [
+          "target object identity",
+          "3D coordinates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Fusing gaze, head pose, and pointing improves target object determination",
+        "result": "Proof-of-concept real-time implementation demonstrated feasibility"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84634-5": {
+    "category": "Other",
+    "task": "Time-and-motion analysis of manual pathology workflows for automation prioritization",
+    "key_results": "Laboratory technicians perform 46% of manual work; reporting, embedding, cutting, molecular processing, and archiving are top time-consuming phases; technicians spend 4h 1m 32s, diagnostic professionals 3h 47m",
+    "comments": "Workflow mapping essential for identifying automation targets; embedding and reporting are dual bottlenecks across different professional roles.",
+    "model_io": [],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41598-026-81439-4": {
+    "category": "Algorithms",
+    "task": "Droop control tuning for islanded microgrids via hybrid HS\u2013TLBO metaheuristic",
+    "key_results": "Voltage unbalance factor 0.03%, total harmonic distortion 3.31%, equal power sharing with <1% error under feeder-impedance mismatch and DG changes; HS\u2013TLBO outperformed PSO, HS, TLBO, PSO\u2013HS on fitness score, mean and spread.",
+    "comments": "Real-time validation on OPAL-RT platform; HS\u2013TLBO hybrid shows better convergence than constituent algorithms and established alternatives.",
+    "model_io": [
+      {
+        "model": "Negative-sequence compensation + adaptive virtual impedance droop control",
+        "inputs": [
+          "voltage/current measurements from DG units, load conditions"
+        ],
+        "outputs": [
+          "proportional-integral gains for inner loops"
+        ]
+      },
+      {
+        "model": "Hybrid HS\u2013TLBO hyperparameter optimizer",
+        "inputs": [
+          "objective: minimize voltage unbalance factor + THD"
+        ],
+        "outputs": [
+          "optimized PI gains"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "HS\u2013TLBO hybrid optimization produces lower fitness and better convergence than individual metaheuristics",
+        "result": "Supported; lowest fitness, lowest mean, smallest spread over multiple runs vs. PSO, HS, TLBO, PSO\u2013HS"
+      },
+      {
+        "hypothesis": "Enhanced droop control maintains power sharing robustness under unbalanced loads and topology changes",
+        "result": "Supported; <1% error under feeder-impedance mismatch, DG disconnection/reconnection, unequal ratings"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-84912-2": {
+    "category": "ML Theory",
+    "task": "Lightweight YOLO detector gains under downstream task uncertainty (YOLO26n vs. YOLOv8n)",
+    "key_results": "On VOC: YOLOv26n led by 5.98 mAP@0.5:0.95; on floating debris: YOLOv26n trailed by 1.62; on VisDrone: trailed by 0.69. Output head matters: one-to-many 0.9\u20132.4 points above end-to-end. CPU speed: 1\u201312% reductions (YOLOv26n vs. YOLOv8n) vs. ~30% published claims. Model ranking reproducible in only 55.1% (floating debris), 16.4% (VOC) of resamples.",
+    "comments": "Critical finding: published relative gains may not transfer to target task/processor; output head choice materially affects reported metrics; ranking fragility highlights necessity for pairwise resampling confidence intervals vs. absolute rankings.",
+    "model_io": [
+      {
+        "model": "YOLO26n, YOLOv8n, YOLOv11n (6 nano generations total)",
+        "inputs": [
+          "floating debris, PASCAL VOC, VisDrone datasets (3 seeds each, 45 runs)"
+        ],
+        "outputs": [
+          "mAP@0.5:0.95 (end-to-end and one-to-many output heads)"
+        ]
+      },
+      {
+        "model": "CPU timing (3 processors, randomized interleaved protocol)",
+        "inputs": [
+          "YOLO models"
+        ],
+        "outputs": [
+          "latency per frame"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Published accuracy/speed gains from YOLO generation upgrades generalize to arbitrary downstream tasks",
+        "result": "Not supported; gains task- and output-head-dependent; ranking unstable across resamples (16\u201355% reproducibility)"
+      },
+      {
+        "hypothesis": "CPU speed gains match published relative improvements",
+        "result": "Not supported; measured 1\u201312% CPU reductions vs. ~30% claims; processor-dependent"
+      },
+      {
+        "hypothesis": "Output head choice (end-to-end vs. one-to-many) is inconsequential to reported metrics",
+        "result": "Not supported; 0.9\u20132.4 mAP point difference reverses some comparative conclusions"
+      }
+    ]
   }
 }
