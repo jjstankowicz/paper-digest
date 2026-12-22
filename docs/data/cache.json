@@ -832818,5 +832818,284 @@
         "result": "Identified specific motifs explaining initiation patterns across majority of promoters"
       }
     ]
+  },
+  "hf:2612.35377": {
+    "category": "Benchmark",
+    "task": "Evaluating accent bias in audio language models across English varieties",
+    "key_results": "Several LMs assign lower delivery scores to Chinese- and Nigerian-accented speakers; delivery scores correlate negatively with acoustic distance from American English (\u03c1 = -0.35 to -0.66, p < .05)",
+    "comments": "Demonstrates allocational harm risk in high-stakes audio LM applications despite successful transcription, highlighting hidden fairness issues in native audio processing.",
+    "model_io": [
+      {
+        "model": "Six audio language models (unnamed in abstract)",
+        "inputs": [
+          "English speech in five accents: American, British, Chinese, Indian, Nigerian"
+        ],
+        "outputs": [
+          "Speech delivery scores",
+          "Transcriptions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Audio LMs' assessment of speech quality is biased against non-American accents",
+        "result": "Confirmed: Chinese and Nigerian accents receive lower scores regardless of content quality"
+      },
+      {
+        "hypothesis": "LMs use implicit American acoustic norm for scoring",
+        "result": "Confirmed: Negative correlation between acoustic distance from American English and delivery scores"
+      }
+    ]
+  },
+  "hf:2612.34617": {
+    "category": "Benchmark",
+    "task": "Benchmarking and improving LLM performance on Southeast Asian Islamic scripts and Classical Arabic diacritization",
+    "key_results": "Pure LLM zero-shot accuracy 23.75% (SEA-LION) and 9.17% (Qwen3); neuro-symbolic guard raises accuracy to 82.08% (+58.33 pp) and 77.50% (+68.33 pp); Auto-Tashkeel DER reduced 21.4% overall and 32.6% on code-switched lines",
+    "comments": "Demonstrates critical value of deterministic symbolic constraints for handling complex script normalization and multilingual phenomena that LLMs hallucinate.",
+    "model_io": [
+      {
+        "model": "aisingapore/Qwen-SEA-LION-v5-9B (4-bit NF4), mlx-community/Qwen3-8B-4bit (MLX)",
+        "inputs": [
+          "Kitab Kuning Gundul, Pegon, Jawi, Makna Gandul texts (n=240)"
+        ],
+        "outputs": [
+          "OCR transcriptions",
+          "Diacritized Arabic",
+          "Grammatical glosses",
+          "Unicode 16.0 normalized scripts"
+        ]
+      },
+      {
+        "model": "Neuro-Symbolic Guarded Auto-Tashkeel pipeline",
+        "inputs": [
+          "LLM outputs",
+          "Unicode constraints"
+        ],
+        "outputs": [
+          "Corrected diacritized text with 100% consonant integrity"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLMs alone fail on Unicode 16.0 script preservation in multilingual Islamic texts",
+        "result": "Confirmed: 5.00% normalization accuracy, 23.3%-31.7% base consonant hallucination"
+      },
+      {
+        "hypothesis": "Neuro-symbolic guards enforce script integrity without sacrificing overall accuracy",
+        "result": "Confirmed: 100% consonant integrity achieved while raising accuracy by 58-68 pp"
+      }
+    ]
+  },
+  "hf:2612.31735": {
+    "category": "Systems",
+    "task": "Building sovereign Indonesian AI infrastructure with privacy-compliant, multilingual, domain-specific models",
+    "key_results": "NusaDoc: 3.01%\u219295.14% exact record accuracy; NusaDialek-4B: 11.25%\u219270.00% register accuracy; NusaMed-8B achieves 100% IGD triage recall; NusaAgent-4B: 99.76% accuracy; 4B edge models match BF16 at 99.76% with 87.65 tok/s",
+    "comments": "Comprehensive sovereign AI stack addressing data protection law, code-switching, domain specialization, and edge deployment constraints for production Indonesian enterprise systems.",
+    "model_io": [
+      {
+        "model": "NusaStack v2.4: 15 models including NusaDoc-v3.0, NusaVoice/NusaSpeak, NusaDialek-4B, NusaRAG, six vertical specialists (NusaEdu/Hukum/Med/Fin/Code/Agri-8B), NusaAgent-4B/8B, TamengNusa privacy guard",
+        "inputs": [
+          "Multimodal documents (OCR), speech (ASR/TTS), regional dialects with code-switching, domain-specific queries, PII text, retrieval queries, agent tool calls, sensitive text"
+        ],
+        "outputs": [
+          "Extracted records, speech transcriptions/synthesis, dialect-normalized text, retrieval rankings, domain predictions with metadata, PII redaction flags, agent tool selections, verification audit spans"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Sensitivity-guided DP GGUF quantization allows 4B models to match BF16 accuracy at edge scale",
+        "result": "Confirmed: 99.76% at 87.65 tok/s vs. 54.98-60.77 MB/tok I/O bottleneck of 35B MoE"
+      },
+      {
+        "hypothesis": "Domain specialization improves vertical task performance in regulated sectors",
+        "result": "Confirmed: NusaMed-8B achieves 100% IGD triage recall; domain models show 48-76% accuracy on specialized tasks"
+      }
+    ]
+  },
+  "hf:2612.31683": {
+    "category": "LLM/Reasoning",
+    "task": "Analyzing representational alignment between formal (Lean) and natural language mathematical statements",
+    "key_results": "Mean CKA = 0.406 (single observations), 0.636 (after reliability correction); replacing non-logical constants reduces CKA* by 0.367 (54.2% relative decrease); structural changes (quantifiers, hypotheses) have minimal effect (0.005-0.009 reduction)",
+    "comments": "Demonstrates that high linear alignment between Lean and English does not necessarily indicate sensitivity to logical structure, suggesting surface-level similarity masks deeper representational differences.",
+    "model_io": [
+      {
+        "model": "Five frozen encoders applied separately to Lean and English representations (25 encoder pairs total)",
+        "inputs": [
+          "8,000 mathlib theorems; main analysis on 4,000 theorems; intervention study on 1,713 theorems with fixed English descriptions"
+        ],
+        "outputs": [
+          "Representation vectors",
+          "Linear CKA alignment scores",
+          "CKA* (corrected for reliability)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Similar Lean representations correspond to similar English descriptions (Platonic Representation Hypothesis)",
+        "result": "Partially confirmed but weak: mean CKA* = 0.636, suggesting moderate but not strong agreement"
+      },
+      {
+        "hypothesis": "Non-logical constant names drive alignment between Lean and English; logical structure has minimal effect",
+        "result": "Confirmed: alias substitution reduces CKA* by 0.367; quantifier/hypothesis changes reduce it by 0.005-0.009"
+      },
+      {
+        "hypothesis": "Encoders trained on code/Lean data are more sensitive to logical structure",
+        "result": "Refuted: code-trained encoders showed same insensitivity to structural changes as others"
+      }
+    ]
+  },
+  "hf:2612.31846": {
+    "category": "Medical",
+    "task": "Forecasting changes in serial histology sections to preview specimens before cutting",
+    "key_results": "HistoDelta trained on only 1% of skin patients (four per draw) achieves lowest average error; on prostate biopsy volumes, beats reusing current section at 100-300 micrometer intervals",
+    "comments": "Cleverly addresses data scarcity and the trivial baseline problem through pretraining on 3D volumes and change-focused prediction with zero-initialization, though absolute performance metrics are not provided.",
+    "model_io": [
+      {
+        "model": "HistoDelta: change-forecasting world model on frozen pathology features",
+        "inputs": [
+          "Current histology section",
+          "Previous 3D prostate volume (pretraining)"
+        ],
+        "outputs": [
+          "Predicted change vectors to frozen feature space",
+          "Forecasted next section features"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Forecasting only deltas (changes) rather than full images reduces bias toward no-change predictions",
+        "result": "Confirmed: change-focused scoring removes error from reusing current section as trivial baseline"
+      },
+      {
+        "hypothesis": "Zero-initialized learned changes prevent unrealistically large predictions compared to direct generators",
+        "result": "Confirmed: predictions stay closer to true section in feature space than reusing current section"
+      },
+      {
+        "hypothesis": "Pretraining on 3D volumes compensates for scarcity of registered 2D section pairs",
+        "result": "Confirmed: HistoDelta outperforms baselines trained on same limited 2D data"
+      }
+    ]
+  },
+  "nature:10.1038/s41746-026-03614-1": {
+    "category": "Statistical Methods",
+    "task": "Governance framework for synthetic clinical data with privacy and bias considerations",
+    "key_results": "Recommends treating high-fidelity synthetic data as non-personal only when residual identifiability risk is contextually low; proportionate governance required outside data-protection law",
+    "comments": "Policy-oriented synthesis highlighting persistent risks in synthetic data despite generative advances; practical adoption depends on regulatory clarity.",
+    "model_io": [],
+    "hypotheses": []
+  },
+  "nature:10.1038/s41524-026-02454-7": {
+    "category": "Applied Physics",
+    "task": "Discover closed-form equations for materials property prediction via physics-templated symbolic regression",
+    "key_results": "Four-parameter closed-form equations match black-box models on high-entropy alloys; equations reveal element coefficient ratios and functional channels; remain equivalent under LODO cross-validation",
+    "comments": "Bridges interpretability and accuracy by templating on candidate physics laws, enabling inverse design and understanding unavailable from SHAP alone.",
+    "model_io": [
+      {
+        "model": "physics-templated symbolic regression (PT-SR) with Bayesian selection",
+        "inputs": [
+          "high-entropy alloy composition",
+          "temperature",
+          "structural features"
+        ],
+        "outputs": [
+          "closed-form equations",
+          "mechanical properties",
+          "phase predictions"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Physics-templated symbolic regression yields interpretable equations matching black-box accuracy",
+        "result": "Confirmed; enables inverse alloy design via differentiable equations"
+      }
+    ]
+  },
+  "nature:10.1038/s41598-026-85057-y": {
+    "category": "Condensed Matter",
+    "task": "Calculate thermodynamic and thermoelectric properties of shurikagome Dy2Ti6Bi9",
+    "key_results": "ZT reaches 2.0 at 400 K (increases monotonically with temperature); Seebeck coefficient changes sign across Fermi level; lattice thermal conductivity 9.20 W m\u207b\u00b9 K\u207b\u00b9 at 300 K",
+    "comments": "First-principles DFT study identifies promising thermoelectric candidate with coupled electronic-vibrational properties and no thermal anomalies.",
+    "model_io": [
+      {
+        "model": "Dy2Ti6Bi9 (DFT with Boltzmann transport)",
+        "inputs": [
+          "temperature",
+          "chemical potential"
+        ],
+        "outputs": [
+          "Seebeck coefficient",
+          "thermal conductivity",
+          "ZT",
+          "heat capacity",
+          "entropy",
+          "Gibbs free energy"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Shurikagome structure exhibits promising thermoelectric potential",
+        "result": "Confirmed; ZT=2.0 at 400 K with monotonic temperature increase"
+      }
+    ]
+  },
+  "nature:10.1038/s42005-026-02984-y": {
+    "category": "Optics/Photonics",
+    "task": "Explore topological effects in thin-film X-ray cavities via Su-Schrieffer-Heeger model",
+    "key_results": "Non-Hermitian Su-Schrieffer-Heeger model with long-range couplings realized in cavity geometry; topological edge states identifiable in reflectivity spectra",
+    "comments": "Platform enables topological control of X-ray photons for quantum information processing, extending topological physics to X-ray regime.",
+    "model_io": [
+      {
+        "model": "thin-film X-ray cavity with resonant nuclei and tunable geometry",
+        "inputs": [
+          "cavity structure design",
+          "geometric tuning"
+        ],
+        "outputs": [
+          "reflectivity spectra",
+          "topological edge state signatures"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Tunable geometry realizes different topological phases in Su-Schrieffer-Heeger model",
+        "result": "Confirmed; topological edge states visible in reflectivity"
+      }
+    ]
+  },
+  "nature:10.1038/s42005-026-03001-y": {
+    "category": "Condensed Matter",
+    "task": "Study superconductor-to-insulator transition in electron-doped cuprate",
+    "key_results": "Two-step SIT: Cooper pairs percolate at low Tc, then superfluid stiffness rises sharply above 17 K threshold; superfluid stiffness ~60 mK when Tc<17 K",
+    "comments": "Direct observation of percolation scenario via finite-size scaling suggests phase coherence emerges after puddle formation.",
+    "model_io": [
+      {
+        "model": "Sr0.9La0.1CuO2+\u03b4 films with oxygen removal",
+        "inputs": [
+          "annealing time",
+          "carrier density"
+        ],
+        "outputs": [
+          "resistance vs temperature",
+          "superfluid stiffness \u03c1s"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "SIT follows quantum percolation scenario",
+        "result": "Supported by finite-size scaling of resistance curves"
+      },
+      {
+        "hypothesis": "Superfluid stiffness increases sharply above Tc=17 K",
+        "result": "Confirmed by mutual inductance measurements"
+      }
+    ]
   }
 }
