@@ -840179,5 +840179,78 @@
         "result": "Confirmed; closes loop between model performance and data utilization"
       }
     ]
+  },
+  "hf:2612.42213": {
+    "category": "Generative",
+    "task": "Reconstruct persistent 3D scenes from sparse generated panoramas",
+    "key_results": "Higher visual-quality and aesthetic scores, lower tracking and flow-cycle errors compared to reconstruction baselines on 50 scenes",
+    "comments": "Novel multi-stage pipeline combining depth alignment, Gaussian initialization, and iterative spot-welding refinement is well-motivated but adds significant complexity.",
+    "model_io": [
+      {
+        "model": "Camera-conditioned feed-forward 3D reconstruction model",
+        "inputs": [
+          "sparse panoramic views",
+          "camera parameters"
+        ],
+        "outputs": [
+          "depth maps",
+          "geometry scaffold"
+        ]
+      },
+      {
+        "model": "TerraAlign (patch-wise depth alignment)",
+        "inputs": [
+          "depth maps"
+        ],
+        "outputs": [
+          "aligned depth",
+          "coherent scene scaffold"
+        ]
+      },
+      {
+        "model": "TerraInit (feed-forward Gaussian predictor)",
+        "inputs": [
+          "scaffold geometry",
+          "panoramic views"
+        ],
+        "outputs": [
+          "Gaussian scene attributes"
+        ]
+      },
+      {
+        "model": "TerraFix (single-step reference-conditioned diffusion transformer)",
+        "inputs": [
+          "rendered directional views",
+          "reference images"
+        ],
+        "outputs": [
+          "restored texture-rich views"
+        ]
+      },
+      {
+        "model": "3D Gaussian splatting optimizer",
+        "inputs": [
+          "Gaussian parameters",
+          "restored targets"
+        ],
+        "outputs": [
+          "refined 3D Gaussian scene"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Patch-wise depth alignment reduces cross-view surface separation",
+        "result": "Supported by ablation studies showing depth alignment improves coherence"
+      },
+      {
+        "hypothesis": "Target reuse in spot-welding reduces computational cost versus per-step refresh",
+        "result": "Confirmed; reusing restored targets reduces diffusion calls while maintaining quality"
+      },
+      {
+        "hypothesis": "Learned Gaussian initialization improves rendering at novel viewpoints",
+        "result": "Supported by ablation demonstrating learned initialization benefits over default"
+      }
+    ]
   }
 }
