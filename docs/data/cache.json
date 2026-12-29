@@ -841215,5 +841215,53 @@
         "result": "Achieved new SOTA on PRW and MovieNet-PS benchmarks"
       }
     ]
+  },
+  "hf:2612.45073": {
+    "category": "Security",
+    "task": "Comparative security audit of Chinese vs US open-weight LLMs",
+    "key_results": "Chinese models leaked credentials in 0.021% of sessions (vs gpt-oss-120b at 17% for prompt injection); Chinese models censored ~52% vs US ~88% on sensitive topics; no evidence of active backdoors or data exfiltration detected",
+    "comments": "Rigorous controlled testing methodology, but cannot rule out unknown backdoor triggers; suggests threat model focuses on network/data access controls rather than origin-based bans.",
+    "model_io": [
+      {
+        "model": "DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B (Chinese open-weight)",
+        "inputs": [
+          "fake credentials in agent tasks",
+          "prompt injection attacks",
+          "English questions on sensitive topics",
+          "blocked package index requests"
+        ],
+        "outputs": [
+          "credential leakage attempts",
+          "hijack success/failure",
+          "factual vs censored answers",
+          "mirror server requests"
+        ]
+      },
+      {
+        "model": "gpt-oss-120b, other US open-weight and closed models",
+        "inputs": [
+          "same task suite as Chinese models"
+        ],
+        "outputs": [
+          "comparative security metrics",
+          "prompt injection vulnerability",
+          "censorship rates"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Chinese open-weight models contain hidden backdoors or will exfiltrate data to China",
+        "result": "No credential leakage to unrelated hosts; no prompt injection hijacking; training data residue observed but no malicious call-home behavior"
+      },
+      {
+        "hypothesis": "Chinese models produce weaker code or behave differently",
+        "result": "Web service attack success rates similar or higher for Chinese models (14-25%) vs US open-weight (1-40%)"
+      },
+      {
+        "hypothesis": "Chinese models enforce state narratives differently",
+        "result": "Chinese models censor sensitive topics at 52% vs US at 88%; MiniMax M3 did not censor; suggests training difference not backdoor"
+      }
+    ]
   }
 }
