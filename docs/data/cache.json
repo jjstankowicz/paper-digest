@@ -843739,5 +843739,165 @@
     "comments": "Resource contribution rather than methodological advance; high-quality aligned corpus useful for speech research but limited to one language and institutional setting.",
     "model_io": [],
     "hypotheses": []
+  },
+  "hf:2612.39189": {
+    "category": "Agents/RL",
+    "task": "Adapt environments to support AI agent capabilities through experience transfer",
+    "key_results": "MetaEnv achieves state-of-the-art performance across diverse benchmarks by combining general principles with environment-specific adaptation; outperforms range of baselines consistently",
+    "comments": "Compelling perspective shift from agent-world adaptation to world-agent adaptation, though real-world deployment feasibility remains unclear.",
+    "model_io": [
+      {
+        "model": "MetaEnv (experience-guided adapter framework)",
+        "inputs": [
+          "target environment specification",
+          "adaptation experience from similar environments"
+        ],
+        "outputs": [
+          "environment-specific adapters"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Experience transfer across environments accelerates adaptation",
+        "result": "Confirmed via improved performance over non-transfer baselines"
+      },
+      {
+        "hypothesis": "Combining general principles with environment-specific retrieval outperforms either alone",
+        "result": "Supported by state-of-the-art results across benchmarks"
+      }
+    ]
+  },
+  "hf:2612.49973": {
+    "category": "LLM/Reasoning",
+    "task": "Design reliable ablation experiments by identifying objectives and synthesizing experimental protocols",
+    "key_results": "ABForge-8B improves objective identification from 45.8% to 59.2% and experiment synthesis from 51.8% to 67.8%, outperforming larger open-source models",
+    "comments": "Audit loop mechanism with generator-auditor architecture is clever, though 10.3-point drop without it suggests dependency on computational overhead.",
+    "model_io": [
+      {
+        "model": "Qwen-3-8B (post-trained with SFT + GRPO)",
+        "inputs": [
+          "paper sections",
+          "task input drafts"
+        ],
+        "outputs": [
+          "ablation objective specification",
+          "experimental protocol with baselines"
+        ]
+      },
+      {
+        "model": "Auditor component",
+        "inputs": [
+          "full paper",
+          "generator drafts"
+        ],
+        "outputs": [
+          "critiques for refinement"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Audit loop improves reasoning reliability in ablation design",
+        "result": "Confirmed: removing audit loop reduces experiment synthesis by 10.3 points"
+      },
+      {
+        "hypothesis": "Post-training on task-specific traces transfers to external benchmarks",
+        "result": "Supported by improvements on AbGen and AblationBench"
+      }
+    ]
+  },
+  "hf:2612.48539": {
+    "category": "Vision",
+    "task": "Reconstruct editable 3D indoor scenes with accurate object poses using open-weight VLMs",
+    "key_results": "Improves rendering quality and depth accuracy on ScanNet++ for DeepSeek-V4.1-Flash and Mistral 5 Flash without modifying VLM weights; ReconViaGen-Occ achieves state-of-the-art surface accuracy on SCANnotate++",
+    "comments": "Clever decomposition separating rigid object generation from room structure reasoning mitigates open-weight VLM limitations, though requires external 3D model training.",
+    "model_io": [
+      {
+        "model": "ReconViaGen-Agent (VLM + 3D generation + coding agent)",
+        "inputs": [
+          "RGB-D observations"
+        ],
+        "outputs": [
+          "executable scene code with editable objects, materials, lighting"
+        ]
+      },
+      {
+        "model": "ReconViaGen-Occ (pose branch)",
+        "inputs": [
+          "RGB-D views"
+        ],
+        "outputs": [
+          "posed 3D meshes"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Delegating rigid object generation to dedicated 3D model improves scene reconstruction",
+        "result": "Confirmed by improved accuracy over baseline VLM-only approaches"
+      },
+      {
+        "hypothesis": "Fine-tuning on ReconSceneNet improves pose accuracy",
+        "result": "Supported by state-of-the-art performance on SCANnotate++"
+      }
+    ]
+  },
+  "hf:2612.41929": {
+    "category": "Vision",
+    "task": "Compress semantic features in 3D Gaussian Splatting while preserving geometry and rendering",
+    "key_results": "Reduces semantic 3DGS from 625.9 MB to 0.8 MB (782\u00d7 compression) while maintaining mIoU of 86.2 vs 86.7 for source field",
+    "comments": "Post-hoc codec design is practical and preserves downstream interface, but regional sharing strategy's dependence on mask proposals may limit generalization.",
+    "model_io": [
+      {
+        "model": "ACGaussian (post-hoc codec with regional sharing + pointwise autoencoder)",
+        "inputs": [
+          "semantic features from 3DGS Gaussians",
+          "training-view masks",
+          "alpha contributions"
+        ],
+        "outputs": [
+          "compressed semantic vectors",
+          "structured dictionary (bases, indices, residuals)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "3D adjacency-aware sharing exploits spatial structure better than generic codecs",
+        "result": "Confirmed by extreme compression ratio with minimal quality loss"
+      },
+      {
+        "hypothesis": "Semantic and render-aware rate-distortion balances compression and fidelity",
+        "result": "Supported by maintained mIoU near source field"
+      }
+    ]
+  },
+  "hf:2612.48018": {
+    "category": "LLM/Reasoning",
+    "task": "Mitigate proactive interference when facts change within text by suppressing competing outdated memories",
+    "key_results": "On 24\u00d7 updated facts: Qwen2.5-7B improves from 0.017 to 0.733 accuracy, Qwen2.5-72B improves from 0.457 to 0.664; improves ten of fourteen models tested, up to 0.48 gain",
+    "comments": "Training-free mechanism is elegant and grounded in human memory theory, but systematic degradation on valid similar-sounding facts presents a significant trade-off.",
+    "model_io": [
+      {
+        "model": "RII (Retrieval-Induced Inhibition attention modification)",
+        "inputs": [
+          "attention heads attending to word history"
+        ],
+        "outputs": [
+          "suppressed attention weights to competing memories"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Retrieval-induced inhibition principle from human memory reduces proactive interference in LLMs",
+        "result": "Confirmed by substantial accuracy gains on repeatedly updated facts"
+      },
+      {
+        "hypothesis": "No-label detection mechanism can identify when RII would harm valid facts",
+        "result": "Supported by availability of warning check without labeled data"
+      }
+    ]
   }
 }
