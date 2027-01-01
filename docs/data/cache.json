@@ -843319,5 +843319,425 @@
         "result": "Real-time performance at 6-34x lower cost than alternatives"
       }
     ]
+  },
+  "hf:2612.51192": {
+    "category": "Agents/RL",
+    "task": "Self-improving robotic manipulation via video dreaming",
+    "key_results": "DreamOne improves generalization to unseen tasks in Franka manipulation; iterative self-improvement further boosts performance without action labels",
+    "comments": "Clever insight that video correctness is easier to evaluate than action correctness, but limited to simulation + one real robot platform.",
+    "model_io": [
+      {
+        "model": "Unified World-Action Model (WAM)",
+        "inputs": [
+          "task description",
+          "visual observations"
+        ],
+        "outputs": [
+          "imagined video trajectories",
+          "action predictions"
+        ]
+      },
+      {
+        "model": "Video understanding module",
+        "inputs": [
+          "imagined videos"
+        ],
+        "outputs": [
+          "success/failure scores"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Adapting WAMs to imagine successful futures improves action predictions",
+        "result": "Confirmed\u2014video dreaming + test-time finetuning substantially improves unseen task generalization"
+      },
+      {
+        "hypothesis": "Video correctness is easier to assess than action correctness without physical execution",
+        "result": "Confirmed\u2014multimodal video understanding enables self-rewarded finetuning"
+      }
+    ]
+  },
+  "hf:2612.44359": {
+    "category": "Benchmark",
+    "task": "Evaluating LLM ability to reconstruct real-world web applications from scratch",
+    "key_results": "No frontier LLM reaches 95% test pass rate on any application; GPT-6-Astra and others fail on complete real-world reconstruction despite recent progress",
+    "comments": "Rigorous execution-based benchmark with cross-layer verification prevents frontend-only solutions; 14,302 automated tests across 40 applications.",
+    "model_io": [
+      {
+        "model": "Various LLMs (GPT-4o, Claude 3.5, etc.)",
+        "inputs": [
+          "black-box interactions with live reference application"
+        ],
+        "outputs": [
+          "reconstructed web application implementation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Frontier LLMs can reconstruct real-world applications through black-box interaction",
+        "result": "Rejected\u2014none achieve near-complete reconstruction (95% test pass rate)"
+      }
+    ]
+  },
+  "hf:2612.47935": {
+    "category": "Agents/RL",
+    "task": "Efficient hierarchical robot use agents via fast-slow mixture and co-evolved wrappers",
+    "key_results": "Reflex-RUA-Turbo: 80.1% success, 83.5% progress, 86.9% cost reduction vs RoboProbe; Reflex-RUA-Flash: 71.5% success, 77.6% progress, 69.7% cost reduction",
+    "comments": "Practical hierarchical design combining ReflexWAM (fast) with VLM (slow) via learnable wrappers and co-evolution; strong empirical gains.",
+    "model_io": [
+      {
+        "model": "ReflexWAM (world-action model)",
+        "inputs": [
+          "visual state",
+          "task instruction"
+        ],
+        "outputs": [
+          "routine manipulation actions"
+        ]
+      },
+      {
+        "model": "VLM-driven 3D-grounded branch",
+        "inputs": [
+          "visual observations",
+          "task description"
+        ],
+        "outputs": [
+          "recovery/precision actions"
+        ]
+      },
+      {
+        "model": "Advisor + Judge (lightweight VLM wrappers)",
+        "inputs": [
+          "task instruction",
+          "execution state"
+        ],
+        "outputs": [
+          "in-distribution phrasing",
+          "execution monitoring signals"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Mixture-of-policies routing improves efficiency without sacrificing accuracy",
+        "result": "Confirmed\u2014Turbo/Flash modes achieve cost/performance trade-offs superior to baselines"
+      },
+      {
+        "hypothesis": "Co-evolution refines system iteratively via external failure diagnosis",
+        "result": "Confirmed\u2014offline recursive co-evolution improves both wrapper models and ReflexWAM"
+      }
+    ]
+  },
+  "hf:2612.49296": {
+    "category": "Generative",
+    "task": "Unbiased historical regularization for long-horizon autoregressive video generation",
+    "key_results": "Dropout Forcing improves visual quality, motion dynamics, and temporal stability at 60\u2013240s horizons; 11.1% inference latency reduction via historical token dropping",
+    "comments": "Elegant solution to error propagation in autoregressive video: resampling masks per step + inverted dropout on values preserves attention weights while preventing over-reliance.",
+    "model_io": [
+      {
+        "model": "Autoregressive video diffusion model",
+        "inputs": [
+          "previous video frames (cached KV tokens)",
+          "noise level"
+        ],
+        "outputs": [
+          "next video chunk"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Fixed historical token dropout during training causes permanent exclusion bias",
+        "result": "Confirmed\u2014resampling masks per step and using inverted dropout on values fixes the bias"
+      },
+      {
+        "hypothesis": "Models trained with historical dropout become robust to incomplete history at inference",
+        "result": "Confirmed\u2014allows inference-time historical KV dropping for latency gains"
+      }
+    ]
+  },
+  "hf:2612.48314": {
+    "category": "Generative",
+    "task": "Unified omni-modal content synthesis via executable programmatic representation",
+    "key_results": "UniPR matches dedicated generative models in semantic quality; achieves stronger synergy than unified models; preserves content across modalities and turns",
+    "comments": "Novel approach treating omni-modal content as executable programs; training-free with one pretrained model, though scalability to larger systems unclear.",
+    "model_io": [
+      {
+        "model": "UniPR (unified programmatic representation + one pretrained multimodal model)",
+        "inputs": [
+          "omni-modal input content"
+        ],
+        "outputs": [
+          "executable program (declarative + realization layers)",
+          "omni-modal outputs in each modality"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Unified programmatic representation aligns understanding and generation semantically",
+        "result": "Confirmed\u2014outperforms agentic systems in synergy; preserves content across modalities"
+      }
+    ]
+  },
+  "hf:2612.51119": {
+    "category": "Agents/RL",
+    "task": "Learning from failed robot trials via proactive and reactive takeovers",
+    "key_results": "RoboITT raises success on RoboTwin 2.0 from 70.68% \u2192 83.28% (Clean) and 43.74% \u2192 57.14% (Random) in two rounds; hardware: 14% \u2192 67% \u2192 84%",
+    "comments": "Practical post-training method leveraging failed trajectories as learning signals; shows substantial gains but limited to 50 simulation + 5 physical tasks.",
+    "model_io": [
+      {
+        "model": "Vision-language-action (VLA) policy",
+        "inputs": [
+          "visual observations",
+          "task description"
+        ],
+        "outputs": [
+          "actions"
+        ]
+      },
+      {
+        "model": "Replay system (with proactive/reactive takeovers)",
+        "inputs": [
+          "failed trajectory",
+          "simulation/program/human takeover"
+        ],
+        "outputs": [
+          "corrected action sequences"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Proactive and reactive takeovers at different error stages improve learning efficiency",
+        "result": "Confirmed\u2014two rounds of iterative replay + correction substantially boost success rates"
+      }
+    ]
+  },
+  "hf:2612.47348": {
+    "category": "LLM/Reasoning",
+    "task": "Benchmarking hybrid causal discovery combining LLM priors and numerical evidence",
+    "key_results": "GPT-6-Astra F\u2081: 53.32% (metadata only) \u2192 62.63% (+ samples), outperforming GIES (59.48%) on full budget; accuracy drops sharply on large graphs",
+    "comments": "Well-designed benchmark isolating semantic vs. numerical contributions; reveals LLMs struggle with large graphs and revising prior knowledge when evidence contradicts.",
+    "model_io": [
+      {
+        "model": "Various LLMs (GPT-6-Astra, GPT-4o, etc.)",
+        "inputs": [
+          "variable names/descriptions (semantic info)",
+          "observational/interventional samples (numerical evidence)"
+        ],
+        "outputs": [
+          "causal graph structure"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLMs improve causal graph recovery when numerical evidence supplements semantic metadata",
+        "result": "Confirmed on mid-sized graphs; fails on large graphs exceeding context window"
+      },
+      {
+        "hypothesis": "LLMs rely on variable names and revise edges conservatively when evidence contradicts",
+        "result": "Confirmed\u2014recovers only 52.13% of new edges when relationships change; interventional samples help distinguish causality"
+      }
+    ]
+  },
+  "hf:2612.43762": {
+    "category": "Benchmark",
+    "task": "Evaluating dataset distillation consistency for hyperparameter and architecture search",
+    "key_results": "Distilled data rank hyperparameters consistently (median Spearman \u03c1=0.83 at 50 img/cls) but architectures less so (\u03c1=0.52); cost savings ~50% vs full-data search",
+    "comments": "Rigorous testbed revealing that DD accuracy alone is insufficient; consistency metric is critical for practical search, though architectural ranking remains weak.",
+    "model_io": [
+      {
+        "model": "13 dataset distillation methods",
+        "inputs": [
+          "full dataset (ImageNet, CIFAR, etc.)"
+        ],
+        "outputs": [
+          "compact synthetic dataset"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Distilled data are sufficient proxies for ranking hyperparameters and architectures",
+        "result": "Partially confirmed\u2014strong for hyperparameters (\u03c1=0.83), weak for architectures (\u03c1=0.52)"
+      },
+      {
+        "hypothesis": "Accuracy and consistency are independent and both matter for practical search",
+        "result": "Confirmed\u2014proposes two-stage search strategy balancing cost and reliability"
+      }
+    ]
+  },
+  "hf:2612.51060": {
+    "category": "Systems",
+    "task": "Adversarial training in federated learning with adaptive vertex mixup",
+    "key_results": "ARM-FAT systematically outperforms baselines on MNIST, Fashion-MNIST, CIFAR-10/100 under IID and non-IID; robust across FedAvg, FedProx, varying client densities",
+    "comments": "Solid federated adversarial defense combining AVmixup with adaptive scaling; extensive evaluation but incremental advance over existing methods.",
+    "model_io": [
+      {
+        "model": "Federated learning with ARM-FAT adversarial training",
+        "inputs": [
+          "client data (IID/non-IID)",
+          "adversarial perturbations"
+        ],
+        "outputs": [
+          "globally aggregated robust model"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Adaptive vertex mixup with dynamic coefficient scaling improves robustness over fixed strategies",
+        "result": "Confirmed\u2014outperforms state-of-the-art defense baselines across diverse attack types"
+      }
+    ]
+  },
+  "hf:2612.47860": {
+    "category": "LLM/Reasoning",
+    "task": "Learning hierarchical block-size policy for cross-domain generalization in diffusion LLMs",
+    "key_results": "HiBlock via GRPO learns adaptive block-size selection; improves cross-domain generalization on 13 benchmarks vs. fixed and heuristic-based block sizes",
+    "comments": "Transforms block size from hyperparameter to learnable action; effective but limited details on specific performance gains in abstract.",
+    "model_io": [
+      {
+        "model": "Diffusion LLM with hierarchical policy (high-level block-size selection + low-level generation)",
+        "inputs": [
+          "task input"
+        ],
+        "outputs": [
+          "block-size action",
+          "response under selected block size"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Different domains favor different block-size strategies; learning adaptive selection improves generalization",
+        "result": "Confirmed\u2014HiBlock via GRPO learns domain-aware block-size policies outperforming fixed strategies"
+      }
+    ]
+  },
+  "hf:2612.50249": {
+    "category": "Medical",
+    "task": "Medical image segmentation via LLM-guided discovery of classical operator algorithms",
+    "key_results": "ReClassic matches or exceeds 7 deep networks on Dice (ultrasound, microscopy, laparoscopy); runs at 15\u201332 ms/img on CPU; surpasses all networks with 1\u20135 annotated images",
+    "comments": "Elegant framework rediscovering classical operators via LLM guidance + complexity regularization; transparent, fast, and data-efficient but limited to specific imaging domains.",
+    "model_io": [
+      {
+        "model": "LLM (guided algorithm search)",
+        "inputs": [
+          "medical image modality",
+          "annotation examples"
+        ],
+        "outputs": [
+          "classical operator algorithm (extract evidence \u2192 form regions \u2192 adjust boundaries)"
+        ]
+      },
+      {
+        "model": "Complexity-regularized optimizer",
+        "inputs": [
+          "algorithm draft from LLM",
+          "training images"
+        ],
+        "outputs": [
+          "fitted coefficients + pruned formula terms"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "LLM-guided classical operators can match or exceed deep networks in medical segmentation",
+        "result": "Confirmed\u2014ReClassic competitive with/superior to 7 DNNs; further gains with few annotated examples"
+      },
+      {
+        "hypothesis": "Classical algorithms are transparent, fast, and lightweight without sacrificing accuracy",
+        "result": "Confirmed\u2014no neural networks or LLM calls at inference; CPU execution 15\u201332 ms/img"
+      }
+    ]
+  },
+  "hf:2609.37656": {
+    "category": "Vision",
+    "task": "Faithful multimodal token attribution for vision-language model explanations",
+    "key_results": "VTrace demonstrates superior attribution faithfulness vs. 7 baselines on 6 visual reasoning benchmarks; traces intermediate reasoning and calibrates cross-modal scores",
+    "comments": "Addresses real limitations of prior text-only attribution methods when applied to multimodal; closed-form aggregation of all forward paths is principled.",
+    "model_io": [
+      {
+        "model": "Vision-language model (LVLM)",
+        "inputs": [
+          "image",
+          "text prompt"
+        ],
+        "outputs": [
+          "text response"
+        ]
+      },
+      {
+        "model": "VTrace attribution framework",
+        "inputs": [
+          "input tokens (image + text)",
+          "intermediate reasoning states",
+          "response"
+        ],
+        "outputs": [
+          "token-level attribution scores (unified cross-modal ranking)"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Joint image-text attribution underrepresents visual evidence in multimodal settings",
+        "result": "Confirmed\u2014VTrace's cross-modal calibration corrects modality bias"
+      },
+      {
+        "hypothesis": "Tracing multiple intermediate reasoning paths improves attribution completeness",
+        "result": "Confirmed\u2014closed-form aggregation of all forward paths captures direct and indirect contributions"
+      }
+    ]
+  },
+  "hf:2612.49350": {
+    "category": "Medical",
+    "task": "Efficient multi-modal medical image representation learning via asymmetric views and mixture-of-experts",
+    "key_results": "PAVE outperforms DINOv3 on all 4 single-modality benchmarks (MRI, CT, ultrasound, X-ray); 60% GPU memory reduction, 22% faster; PAVE-MoE surpasses 4 modality-specific encoders with 47.5% fewer total parameters",
+    "comments": "Clever asymmetric view design (masked global + full-context) eliminates expensive local crops; MoE routing learns modality-to-content transition naturally without explicit supervision.",
+    "model_io": [
+      {
+        "model": "PAVE (masked global view + full-context view with teacher targets)",
+        "inputs": [
+          "high-resolution medical images (768\u00d7768)"
+        ],
+        "outputs": [
+          "visual representations"
+        ]
+      },
+      {
+        "model": "PAVE-MoE (mixture-of-experts routing)",
+        "inputs": [
+          "image tokens from 65 multi-modal datasets"
+        ],
+        "outputs": [
+          "expert-routed representations"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis": "Paired asymmetric views eliminate local crops while maintaining SSL effectiveness",
+        "result": "Confirmed\u2014PAVE outperforms DINOv3 on benchmarks; 60% memory, 22% speed gains"
+      },
+      {
+        "hypothesis": "MoE routing learns cross-modal correspondence from within-modality SSL losses alone",
+        "result": "Confirmed\u2014progressive shift from modality identity to token content; CT/MRI routing profiles align on 8/11 structures"
+      }
+    ]
+  },
+  "hf:2612.49429": {
+    "category": "Benchmark",
+    "task": "Serbian parliamentary speech dataset with fine-grained temporal alignment",
+    "key_results": "2,150.7 hours of speech (457,865 pieces) from 2013\u20132022 with word and letter timestamps; 95% word alignment rate; 283.2 hours excluded (mainly formulaic chair speech)",
+    "comments": "Resource contribution rather than methodological advance; high-quality aligned corpus useful for speech research but limited to one language and institutional setting.",
+    "model_io": [],
+    "hypotheses": []
   }
 }
